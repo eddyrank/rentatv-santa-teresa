@@ -109,6 +109,7 @@ const routeStops = [
   title="ATV Rental Mal País | Rent ATV Santa Teresa"
   description={`Rent an ATV in Mal País, Costa Rica. Free delivery to your hotel skips the long walk to shops and cafés up the coast. From $${atvFromRate}/day.`}
   schema={schema}
+  mobileBar={{ message: "Hi! I'd like to rent an ATV in Mal País." }}
 >
   <Breadcrumb items={[{ label: 'Mal País', href: '/atv-rentals-mal-pais' }]} />
 
@@ -160,7 +161,7 @@ const routeStops = [
         </dl>
       </div>
       <div>
-        <BookingWidget />
+        <BookingWidget intro="Hi! I'd like to request a quad rental in Mal País." />
       </div>
     </div>
   </section>
@@ -321,6 +322,6 @@ const routeStops = [
   <CtaBand
     title="Reserve a quad in Mal País"
     body="Tell us your dates, how many riders, and where you are staying. We will check availability and bring the ATV to you."
-    message="Hi! I'd like to book an ATV rental in Mal País."
+    message="Hi! I'd like to rent an ATV in Mal País."
   />
 </BaseLayout>

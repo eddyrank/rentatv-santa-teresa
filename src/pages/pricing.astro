@@ -88,6 +88,7 @@ const extras = [
   title="ATV Rental Prices Santa Teresa (2026) | Rent ATV Santa Teresa"
   description={`What an ATV rental costs in Santa Teresa, Costa Rica in 2026: from $${atvFromRate}/day by quad, 8-hour rates, ${weeklyDiscount.percent}% off over 7 days, the $500 deposit explained, plus side-by-side and tour prices.`}
   schema={schema}
+  mobileBar={{ message: "Hi! I was checking your pricing page and I'd like to rent an ATV in Santa Teresa." }}
 >
   <Breadcrumb items={[{ label: 'Pricing', href: '/pricing' }]} />
   <PageHero
@@ -226,7 +227,7 @@ const extras = [
           Not sure of your dates yet?
         </p>
         <a
-          href={whatsappLink('Hi! I have a question about ATV rental rates in Santa Teresa.')}
+          href={whatsappLink("Hi! I was checking your pricing page and have a question about renting an ATV.")}
           data-cta="pricing_page"
           class="btn-secondary mt-5 inline-flex"
           rel="noopener"
@@ -235,7 +236,7 @@ const extras = [
           Message us directly
         </a>
       </div>
-      <BookingWidget compact={true} />
+      <BookingWidget compact={true} intro="Hi! I was checking your pricing page and I'd like to request a quad rental in Santa Teresa." />
     </div>
   </section>
 
@@ -267,6 +268,6 @@ const extras = [
   <CtaBand
     title="Get a quote"
     body="Rates shift slightly between high and green season. Send your dates and we will confirm the exact price."
-    message="Hi! I'd like to book an ATV rental in Santa Teresa."
+    message="Hi! I was checking your pricing page and I'd like to rent an ATV in Santa Teresa."
   />
 </BaseLayout>

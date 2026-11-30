@@ -81,6 +81,7 @@ const all = [...booking, ...riding, ...practical];
   title="ATV Rental FAQ | Rent ATV Santa Teresa"
   description="Answers to common questions about renting an ATV in Santa Teresa: licence requirements, minimum age, road conditions, insurance and delivery."
   schema={faqSchema(all)}
+  mobileBar={{ message: "Hi! I was reading your FAQ and have a question about renting an ATV in Santa Teresa." }}
 >
   <Breadcrumb items={[{ label: 'FAQ', href: '/faq' }]} />
   <PageHero
@@ -122,6 +123,6 @@ const all = [...booking, ...riding, ...practical];
   <CtaBand
     title="Still have a question?"
     body="Message us directly. We answer within minutes during opening hours and we would rather sort it out before you book than after."
-    message="Hi! I have a question about renting an ATV in Santa Teresa."
+    message="Hi! I was reading your FAQ and have a question about renting an ATV in Santa Teresa."
   />
 </BaseLayout>

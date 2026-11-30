@@ -16,8 +16,10 @@ import { site, atvFleet, utvFleet, atvTours, weeklyDiscount } from '../data/site
 interface Props {
   compact?: boolean; // true = sidebar / card variant, false = full-width
   kind?: 'atv' | 'utv' | 'tour';
+  /** First line of the WhatsApp message. Pages set their own so the owner can tell which page a lead came from. */
+  intro?: string;
 }
-const { compact = false, kind = 'atv' } = Astro.props;
+const { compact = false, kind = 'atv', intro } = Astro.props;
 
 const isUtv = kind === 'utv';
 const isTour = kind === 'tour';
@@ -104,7 +106,7 @@ const scriptData = {
   fixed: config.fixed,
   discount: config.discount,
   countNoun: config.countNoun,
-  intro: config.intro,
+  intro: intro ?? config.intro,
   cta: config.cta,
 };
 ---

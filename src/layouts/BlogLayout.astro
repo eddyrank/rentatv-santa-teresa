@@ -48,6 +48,10 @@ const articleSchema = {
   mainEntityOfPage: canonicalUrl,
   keywords: tags.join(', '),
 };
+
+// Names the post in the WhatsApp message, so the owner can see which article
+// the lead read. Title only up to any colon, to keep the message short.
+const leadMessage = `Hi! I just read your "${title.split(':')[0].trim()}" article and I'd like to rent an ATV.`;
 ---
 
 <BaseLayout
@@ -59,6 +63,7 @@ const articleSchema = {
   canonical={canonicalUrl}
   schema={articleSchema}
   ogImage={ogImage}
+  mobileBar={{ message: leadMessage }}
 >
   <!-- Breadcrumb: shared component emits both the visual trail and
        BreadcrumbList JSON-LD, matching every other inner page on the site. -->
@@ -154,7 +159,7 @@ const articleSchema = {
           Send your dates and we will confirm availability within minutes.
         </p>
         <a
-          href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("Hi! I'd like to rent an ATV in Santa Teresa.")}`}
+          href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(leadMessage)}`}
           data-cta="blog_post_cta"
           class="btn-primary mt-6 inline-flex"
           rel="noopener"
