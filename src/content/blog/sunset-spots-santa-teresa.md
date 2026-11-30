@@ -95,7 +95,7 @@ A couple of things matter more at sunset than during the day. Bring a physical d
   />
 </div>
 
-If you are still deciding whether a quad makes sense for your stay at all, I cover that question directly in [whether an ATV is necessary in Santa Teresa](/blog/is-an-atv-necessary-for-getting-around-santa-teresa), and the short version for sunset trips specifically is that it almost always does. You are not locked into one beach, and you are not waiting on a ride home.
+If you are still deciding whether a quad makes sense for your stay at all, I cover that question directly in [whether an ATV is necessary in Santa Teresa](/blog/is-an-atv-necessary-for-getting-around-santa-teresa), and the short version for sunset trips specifically is that it almost always does. You are not locked into one beach, and you are not waiting on a ride home. Sunset is also just one entry on a longer list of [non-surfing activities around Santa Teresa](/blog/non-surfing-activities-santa-teresa) worth building a day around.
 
 ## Conclusion
 

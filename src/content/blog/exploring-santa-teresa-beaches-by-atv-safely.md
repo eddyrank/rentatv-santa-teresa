@@ -168,7 +168,7 @@ Ask whether the rental includes roadside help and a replacement if something mec
 
 An easy day can start at Playa Carmen, continue into Santa Teresa for lunch and supplies, and finish with [an afternoon stop at Playa Hermosa](/blog/playa-hermosa-atv-santa-teresa). That keeps the riding distances manageable and leaves room to reassess the weather and traffic along the way.
 
-For something quieter, ride from Santa Teresa toward Manzanillo and check your fuel and daylight before heading back. If Mal País and Mar Azul interest you, make that coast its own half-day trip with slower riding and more stops. For more on how the roads connect across town, see my guide to <a href="/blog/getting-around-santa-teresa">getting around Santa Teresa</a>.
+For something quieter, ride from Santa Teresa toward Manzanillo and check your fuel and daylight before heading back. If Mal País and Mar Azul interest you, make that coast its own half-day trip with slower riding and more stops. For more on how the roads connect across town, see my guide to <a href="/blog/getting-around-santa-teresa">getting around Santa Teresa</a>, and if the beach itself is not the point of your trip, here is <a href="/blog/non-surfing-activities-santa-teresa">what else there is to do in Santa Teresa besides surfing</a>.
 
 Free delivery and pickup at the main Santa Teresa-area spots can simplify the start and end of a multi-day rental. Whatever the delivery arrangement, inspect the vehicle and go over the controls before your first trip.
 

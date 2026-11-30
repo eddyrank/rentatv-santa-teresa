@@ -2,7 +2,7 @@
 title: "Getting Around Santa Teresa: Why Most Visitors Rent an ATV"
 description: "Santa Teresa stretches several kilometres along the Pacific coast. Here is how visitors get around and why an ATV is the most practical option."
 pubDate: 2026-08-19
-updatedDate: 2026-11-23
+updatedDate: 2026-11-30
 tags: ["santa teresa", "getting around", "atv rental", "travel tips"]
 image: "/photos/jungle-tunnel-road-1200.webp"
 imageAlt: "An unpaved jungle road near Santa Teresa, the kind of side road an ATV handles easily"
@@ -163,6 +163,10 @@ Only around low tide, and only when the swell cooperates. The rocky shoreline at
 ### Where is the best place to watch the sunset?
 
 It depends on whether you want open sand, rock that catches the color, or a chair and a drink within reach of the water. My guide to [the best sunset spots in Santa Teresa](/blog/sunset-spots-santa-teresa) covers the beaches, the tide pools, and a few beachfront spots worth checking, plus how to time the ride home.
+
+### What is there to do here if you don't surf?
+
+More than people expect. Tide pools, a waterfall day trip, wildlife further up the peninsula, horseback rides, yoga and a food scene that goes well past fish tacos. My guide to [things to do in Santa Teresa besides surfing](/blog/non-surfing-activities-santa-teresa) covers all of it, plus which of it a quad gets you to directly.
 
 ## What you need to rent
 
