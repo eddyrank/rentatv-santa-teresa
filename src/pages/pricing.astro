@@ -5,7 +5,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
-import { site, whatsappLink, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount } from '../data/site';
+import { site, whatsappLink, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, bikeFromRate } from '../data/site';
 import { fleetOffersSchema, faqSchema } from '../data/schema';
 import BookingWidget from '../components/BookingWidget.astro';
 
@@ -137,6 +137,8 @@ const extras = [
       <a href="/" class="link-inline">ATV rental in Santa Teresa</a> page. Need
       room for more people? <a href="/utv-rentals-santa-teresa" class="link-inline">Side-by-side rentals</a> start
       at $180 for 8 hours, and <a href="/atv-tours-santa-teresa" class="link-inline">guided ATV tours</a> start at $180 per ATV.
+      Riding solo? <a href="/scooter-rental-santa-teresa" class="link-inline">Scooter and motorbike rentals</a> start
+      at ${bikeFromRate} for 8 hours.
     </p>
   </section>
 

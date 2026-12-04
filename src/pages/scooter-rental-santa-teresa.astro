@@ -1,0 +1,362 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Photo from '../components/Photo.astro';
+import { site, whatsappLink, bikeFleet, bikeFromRate, bikeLicence, atvFromRate } from '../data/site';
+import { serviceSchema, faqSchema } from '../data/schema';
+
+/**
+ * Scooter and motorbike rental. One page for all four bikes on purpose:
+ * search volume is too small to split by model, and "scooter" out-searches
+ * "motorcycle" about 3 to 1, so scooter leads the title and H1.
+ * Unconfirmed bike terms (deposit, insurance, passengers, weekly rate) are
+ * left to "we confirm on WhatsApp" rather than stated as fact.
+ */
+const url = `${site.url}/scooter-rental-santa-teresa`;
+const navi = bikeFleet.find((b) => b.id === 'navi')!;
+const xr = bikeFleet.find((b) => b.id === 'xr150')!;
+const crf = bikeFleet.find((b) => b.id === 'crf250')!;
+const message = "Hi! I'd like to rent a scooter in Santa Teresa.";
+
+const faqs = [
+  {
+    q: 'How much does it cost to rent a scooter in Santa Teresa?',
+    a: `A Honda Navi scooter is $${navi.rate8h} for 8 hours or $${navi.rate24h} for 24 hours. The Honda XR 150 is $${xr.rate8h} / $${xr.rate24h}, and the Honda CRF 250 and 300 dirt bikes are $${crf.rate8h} / $${crf.rate24h}. Fuel is not included: the bike comes with a full tank and goes back full.`,
+  },
+  {
+    q: 'What licence do I need to rent a scooter in Costa Rica?',
+    a: 'A valid scooter or motorcycle licence, for every bike including the Honda Navi. A car licence on its own is not enough. Bring the physical card; a photo on your phone is not accepted.',
+  },
+  {
+    q: 'Is the Honda Navi easy to ride if I have never ridden a scooter?',
+    a: 'Yes. It is fully automatic, with no gears and no clutch, and it is light and sits low. If you can ride a bicycle, most people get the hang of it in a few minutes. We show you the controls before you set off.',
+  },
+  {
+    q: 'Scooter or ATV: which is better in Santa Teresa?',
+    a: `A scooter is cheaper and easier to park, and it is fine for one person on the main road. An ATV, from $${atvFromRate} a day, is more stable in rainy-season mud, carries two people comfortably and has a locking box for bags and shopping.`,
+  },
+  {
+    q: 'Can I ride a dirt bike in Santa Teresa?',
+    a: 'Yes, if you are an experienced rider with a valid motorcycle licence. The Honda CRF 250 and 300 handle the steep hill roads and rough tracks above Santa Teresa and Mal País. If you have never ridden a manual motorbike, start with the Navi.',
+  },
+  {
+    q: 'Can I ride at night?',
+    a: 'It is not a good idea. Most roads have no street lights and potholes are hard to see. The sun sets around 5:30 to 6pm, so plan to be back before dark.',
+  },
+];
+
+const schema = [
+  serviceSchema({
+    name: 'Scooter and motorcycle rental in Santa Teresa, Costa Rica',
+    description: `Rent a Honda Navi scooter in Santa Teresa, Costa Rica, from $${bikeFromRate} for 8 hours, or a Honda XR 150 or CRF 250/300 dirt bike.`,
+    url,
+    serviceType: 'Scooter rental',
+    offers: bikeFleet.flatMap((b) => [
+      { price: b.rate8h, description: `${b.name} ${b.engine} ${b.type.toLowerCase()}, 8 hours` },
+      { price: b.rate24h, description: `${b.name} ${b.engine} ${b.type.toLowerCase()}, 24 hours` },
+    ]),
+  }),
+  faqSchema(faqs),
+];
+
+const conditions = [
+  { title: 'Dust in the dry season', body: 'Roughly December to April. Passing cars throw up clouds of dust, so keep your distance and wear sunglasses or a buff.' },
+  { title: 'Mud and potholes in the rainy season', body: 'Roughly May to November. Puddles hide holes. Ride through slowly, in a straight line, and brake gently.' },
+  { title: 'Steep, loose hills', body: 'Some side roads climb fast and are gravel on the way down. Use both brakes gently and keep the speed low.' },
+  { title: 'Everyone shares the road', body: 'Surfers carrying boards, dogs, cyclists, ATVs and trucks. Take the main road through town slowly.' },
+  { title: 'Back before dark', body: 'The sun sets around 5:30 to 6pm and most roads have no lights. Plan your day around it.' },
+  { title: 'No riding on the beach', body: 'Protected beaches and turtle nesting areas are off limits to all vehicles. Park up and walk down.' },
+];
+---
+
+<BaseLayout
+  title="Scooter Rental Santa Teresa | Honda Navi from $45 | Motorbikes Too"
+  description={`Rent a Honda Navi scooter in Santa Teresa, Costa Rica from $${bikeFromRate}, or a Honda XR or CRF dirt bike. Delivered to where you're staying. Book on WhatsApp.`}
+  schema={schema}
+  mobileBar={{
+    title: 'Scooter rental',
+    detail: `From $${bikeFromRate} for 8 hours · Honda Navi`,
+    message,
+  }}
+>
+  <Breadcrumb items={[{ label: 'Scooter rental', href: '/scooter-rental-santa-teresa' }]} />
+
+  <section class="page-x pt-6 pb-4 lg:pt-12" aria-labelledby="bike-hero">
+    <div class="grid items-start gap-8 lg:grid-cols-[6fr_5fr] lg:gap-12">
+      <div>
+        <p class="eyebrow">Scooters & motorbikes · Santa Teresa</p>
+        <h1 id="bike-hero" class="mt-3 max-w-3xl text-h2 sm:text-h1">Scooter and motorcycle rental in Santa Teresa, Costa Rica</h1>
+        <div class="photo-card mt-6 hidden lg:block">
+          <Photo name="bike-navi-beach" alt="Honda Navi scooter with a surfboard on its side rack, parked under the palms at a beach near Santa Teresa" sizes="(min-width: 1024px) 50vw, 100vw" eager />
+        </div>
+        <p class="mt-4 max-w-2xl text-lead text-muted lg:mt-6">
+          The easy way to get between your stay, the beach, the surf and dinner. Rent a fully automatic
+          Honda Navi scooter, or take a Honda dirt bike if you want to ride the hill roads.
+          We bring it to where you are staying and show you the controls.
+        </p>
+        <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-hairline pt-6">
+          <div>
+            <dt class="text-body text-muted">From</dt>
+            <dd class="stat-num">${bikeFromRate}<span class="text-h4 font-normal text-muted">/8h</span></dd>
+          </div>
+          <div>
+            <dt class="text-body text-muted">Bikes</dt>
+            <dd class="stat-num">{bikeFleet.length}</dd>
+          </div>
+          <div>
+            <dt class="text-body text-muted">Brand</dt>
+            <dd class="stat-num">Honda</dd>
+          </div>
+        </dl>
+      </div>
+      <div id="book-now">
+        <BookingWidget kind="bike" />
+      </div>
+    </div>
+  </section>
+
+  <!-- The bikes -->
+  <section class="page-x section-y" aria-labelledby="the-bikes">
+    <SectionHeading
+      eyebrow="The bikes"
+      title="One scooter, three Honda dirt bikes"
+      subtitle="From the easiest scooter in town to a proper trail bike. Prices are per bike."
+    />
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <article class="rounded-media border border-hairline p-6">
+        <div class="photo-card mb-5">
+          <Photo name={navi.photo} alt={navi.alt} widths={[800]} ratio="1/1" sizes="(min-width: 1024px) 33vw, 100vw" />
+        </div>
+        <p class="eyebrow">Most popular · Automatic</p>
+        <h3 class="mt-2 text-h4">Honda Navi 110cc scooter</h3>
+        <p class="mt-1 text-base font-semibold text-ink-2">${navi.rate8h} for 8 hours · ${navi.rate24h} for 24 hours</p>
+        <p class="mt-4 text-base text-muted">
+          The one most people pick. No gears and no clutch: twist the throttle to go and brake with
+          the two hand levers, like a bicycle. It sits low, so most riders can put both feet flat on the
+          ground at a stop, which helps on dusty, uneven roads.
+        </p>
+        <p class="mt-3 text-base text-muted"><strong class="text-ink-2">Best for:</strong> the beach, a surf break, dinner and the supermarket. Easy to park outside a café, and a side rack carries a shortboard.</p>
+      </article>
+      <article class="rounded-media border border-hairline p-6">
+        <div class="photo-card mb-5">
+          <Photo name="bike-xr150-sq" alt={xr.alt} widths={[800]} ratio="1/1" sizes="(min-width: 1024px) 33vw, 100vw" />
+        </div>
+        <p class="eyebrow">Step up · Manual, 5 gears</p>
+        <h3 class="mt-2 text-h4">Honda XR 150cc</h3>
+        <p class="mt-1 text-base font-semibold text-ink-2">${xr.rate8h} for 8 hours · ${xr.rate24h} for 24 hours</p>
+        <p class="mt-4 text-base text-muted">
+          A small dual-sport bike: road-legal, but made for dirt. Bigger wheels, more ground clearance and
+          longer suspension make potholes and loose gravel feel much calmer than on a scooter. It has gears
+          and a clutch, so you need to know how to ride a manual motorbike.
+        </p>
+        <p class="mt-3 text-base text-muted"><strong class="text-ink-2">Best for:</strong> riders with some manual experience who want to explore past the main road.</p>
+      </article>
+      <article class="rounded-media border border-hairline p-6">
+        <figure class="mb-5">
+          <div class="photo-card">
+            <Photo name="bike-crf250-sq" alt="Red and white Honda CRF250L dirt bike, the model we rent in Santa Teresa" ratio="1/1" sizes="(min-width: 1024px) 33vw, 100vw" />
+          </div>
+          <!-- CC BY-SA requires this visible credit. Generic model photo, not our bike. -->
+          <figcaption class="mt-1 text-[7px] leading-tight text-muted opacity-60">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Honda_CRF250L_Mekong_Thailand.jpg" class="underline" rel="noopener" target="_blank">Takeaway</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/" class="underline" rel="noopener" target="_blank">CC BY-SA 3.0</a>, cropped.
+          </figcaption>
+        </figure>
+        <p class="eyebrow">Experienced riders · Manual</p>
+        <h3 class="mt-2 text-h4">Honda CRF 250cc and 300cc</h3>
+        <p class="mt-1 text-base font-semibold text-ink-2">${crf.rate8h} for 8 hours · ${crf.rate24h} for 24 hours</p>
+        <p class="mt-4 text-base text-muted">
+          Full-size dirt bikes, tall and powerful, built for steep climbs and rough tracks. If you already
+          ride off-road at home, these are the bikes for the hill roads above Santa Teresa and Mal País.
+          The seat is high and the power comes on fast, so they are too much bike for a beginner.
+        </p>
+        <p class="mt-3 text-base text-muted"><strong class="text-ink-2">Best for:</strong> off-road riders, viewpoints and back roads.</p>
+      </article>
+    </div>
+    <p class="mt-6 max-w-3xl text-base text-muted">
+      <strong class="text-ink-2">Licence:</strong> every bike, including the Navi, needs {bikeLicence}. Bring the physical card.
+    </p>
+
+    <div class="mt-10 overflow-x-auto rounded-media border border-hairline">
+      <table class="w-full min-w-[640px] border-collapse text-left text-base">
+        <caption class="sr-only">Scooter and motorbike rental rates in Santa Teresa</caption>
+        <thead class="bg-surface text-body text-muted">
+          <tr>
+            {['Bike', 'Type', 'Gears', '8 hours', '24 hours'].map((h) => (
+              <th scope="col" class="px-4 py-3 font-semibold">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {bikeFleet.map((b) => (
+            <tr class="border-t border-hairline">
+              <th scope="row" class="px-4 py-3 font-semibold text-ink-2">{b.name} {b.engine}</th>
+              <td class="px-4 py-3 text-muted">{b.type}</td>
+              <td class="px-4 py-3 text-muted">{b.gears}</td>
+              <td class="px-4 py-3 text-muted">${b.rate8h}</td>
+              <td class="px-4 py-3"><span class="font-semibold text-ink-2">${b.rate24h}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 max-w-3xl text-base text-muted">
+      Prices are per bike, in US dollars. Fuel is not included: you get a full tank and bring it back full.
+      Staying a week or longer? Ask us for a multi-day rate. Send your dates on WhatsApp and we will confirm
+      availability, the deposit and delivery before you book.
+    </p>
+    <a href={whatsappLink(message)} data-cta="bike_rates" class="btn-primary mt-6" rel="noopener" target="_blank">Ask about a scooter</a>
+  </section>
+
+  <!-- Which bike -->
+  <section class="band-sand" aria-labelledby="which-bike">
+    <div class="page-x section-y">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+        <div>
+          <SectionHeading eyebrow="Which bike?" title="Two questions to pick the right one" />
+          <h3 class="mt-6 text-h4">1. Have you ridden a manual motorbike before?</h3>
+          <ul class="mt-3 space-y-2 text-base text-muted">
+            <li><strong class="text-ink-2">No:</strong> the Honda Navi. It is the safest way to learn these roads.</li>
+            <li><strong class="text-ink-2">A little:</strong> the Honda XR 150.</li>
+            <li><strong class="text-ink-2">Yes, including off-road:</strong> the Honda CRF 250 or 300.</li>
+          </ul>
+          <h3 class="mt-6 text-h4">2. Where are you going?</h3>
+          <ul class="mt-3 space-y-2 text-base text-muted">
+            <li><strong class="text-ink-2">Town, beaches, restaurants and surf spots along the main road:</strong> the Navi does everything you need.</li>
+            <li><strong class="text-ink-2">Hill roads, viewpoints and the back roads to Mal País:</strong> the XR or a CRF. Bigger wheels and suspension make a real difference on loose gravel.</li>
+            <li><strong class="text-ink-2">Montezuma, Cabuya or a long day trip:</strong> the XR or a CRF, or an ATV for more stability and a locking box for your things.</li>
+          </ul>
+          <p class="mt-6 text-base text-muted">
+            Not sure? Message us your plans and how much you have ridden. We will tell you straight which bike fits.
+          </p>
+        </div>
+        <Photo
+          name="dirt-side-road"
+          alt="A dirt side road through the trees near Santa Teresa, where a dual-sport or dirt bike is easier than a scooter"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          ratio="4/3"
+          class="rounded-media"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Scooter vs ATV -->
+  <section class="page-x section-y" aria-labelledby="scooter-vs-atv">
+    <SectionHeading
+      eyebrow="Scooter or ATV?"
+      title="An honest comparison"
+      subtitle="We rent both, so here is how they differ on these roads."
+    />
+    <div class="mt-8 overflow-x-auto rounded-media border border-hairline">
+      <table class="w-full min-w-[560px] border-collapse text-left text-base">
+        <caption class="sr-only">Honda Navi scooter compared with an ATV for getting around Santa Teresa</caption>
+        <thead class="bg-surface text-body text-muted">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold"><span class="sr-only">Feature</span></th>
+            <th scope="col" class="px-4 py-3 font-semibold">Honda Navi scooter</th>
+            <th scope="col" class="px-4 py-3 font-semibold">ATV (quad)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ['Price, 24 hours', `$${navi.rate24h}`, `From $${atvFromRate}`],
+            ['Learning curve', 'Easy if you can ride a bicycle', 'Easy, automatic options'],
+            ['Riders', 'Best for one', 'One or two'],
+            ['Rainy-season mud', 'Can slide in deep mud', 'Much more stable'],
+            ['Licence', 'Scooter or motorcycle', 'Car licence is enough'],
+            ['Storage', 'Side rack for a shortboard', 'Locking cargo box'],
+            ['Parking in town', 'Very easy', 'Takes more room'],
+          ].map(([label, scooter, atv]) => (
+            <tr class="border-t border-hairline">
+              <th scope="row" class="px-4 py-3 font-semibold text-ink-2">{label}</th>
+              <td class="px-4 py-3 text-muted">{scooter}</td>
+              <td class="px-4 py-3 text-muted">{atv}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 max-w-3xl text-base text-muted">
+      <strong class="text-ink-2">Pick the scooter</strong> if you are on your own, mostly riding the main road and want the lowest price.
+      <strong class="text-ink-2">Pick an ATV</strong> if you are two people, visiting in the rainy months, carrying
+      shopping or a beach bag, or you only have a car licence. Compare the quads on the <a href="/" class="link-inline">ATV rentals in Santa Teresa</a> page,
+      or for a group of 3 to 5, see <a href="/utv-rentals-santa-teresa" class="link-inline">side-by-side rentals</a>.
+    </p>
+  </section>
+
+  <!-- Riding conditions -->
+  <section class="band-sand" aria-labelledby="riding-here">
+    <div class="page-x section-y">
+      <SectionHeading
+        eyebrow="Riding here"
+        title="What it is like to ride a scooter in Santa Teresa"
+        subtitle="It is not a city ride, but it has its own quirks. Here is what to expect."
+      />
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {conditions.map((c) => (
+          <div class="rounded-media border border-hairline bg-canvas p-6">
+            <h3 class="text-h4">{c.title}</h3>
+            <p class="mt-2 text-base text-muted">{c.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 max-w-3xl text-base text-muted">
+        For more on the roads, read our guide to <a href="/blog/getting-around-santa-teresa" class="link-inline">getting around Santa Teresa</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- What you need -->
+  <section class="page-x section-y" aria-labelledby="what-you-need">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <SectionHeading eyebrow="Before you ride" title="What you need to rent" />
+        <ul class="mt-6 space-y-3 text-base text-muted">
+          <li><strong class="text-ink-2">Age 18 or over.</strong></li>
+          <li>
+
+            <strong class="text-ink-2">A valid scooter or motorcycle licence</strong>, for every bike including the Navi.
+            Bring the physical card, not a photo. A car licence on its own is not enough.
+          </li>
+          <li><strong class="text-ink-2">A card or cash for the security deposit</strong>, refunded when you return the bike. We confirm the amount on WhatsApp.</li>
+          <li><strong class="text-ink-2">Closed shoes</strong> are a good idea. Flip-flops slip off the footrest.</li>
+        </ul>
+        <p class="mt-6 text-base text-muted">
+          No scooter or motorcycle licence? An <a href="/" class="link-inline">ATV</a> only needs a standard car licence.
+        </p>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Booking" title="How it works" />
+        <ol class="mt-6 space-y-3 text-base text-muted">
+          <li>
+            <strong class="text-ink-2">1. Fill in the <a href="#book-now" class="link-inline">booking form</a>.</strong> Pick your bike, dates and
+            where you are staying, and it writes the WhatsApp message for you. Easier than typing it all out.
+          </li>
+          <li><strong class="text-ink-2">2. We confirm</strong> availability, the deposit and delivery.</li>
+          <li><strong class="text-ink-2">3. We bring the bike</strong> to where you are staying, check your licence and show you the controls.</li>
+          <li><strong class="text-ink-2">4. Ride.</strong> Bring it back with a full tank and we collect it from the same place.</li>
+        </ol>
+        <p class="mt-6 text-base text-muted">
+          Prefer to call? {site.phoneDisplay}, every day {site.hours[0].time}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-x section-y pt-0" aria-labelledby="bike-faq">
+    <SectionHeading eyebrow="Before you book" title="Scooter rental questions" />
+    <div class="mt-8 max-w-3xl">
+      <Faq items={faqs} />
+    </div>
+    <p class="mt-8 max-w-3xl text-base text-muted">
+      See every rate on the <a href="/pricing" class="link-inline">pricing page</a>, or more answers in the <a href="/faq" class="link-inline">FAQ</a>.
+    </p>
+  </section>
+
+  <CtaBand title="Book a scooter" body="Send your dates and where you are staying, and we will let you know what is available." message={message} />
+</BaseLayout>

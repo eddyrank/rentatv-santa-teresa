@@ -127,6 +127,43 @@ export const utvFleet = [
   },
 ];
 
+/**
+ * Scooter and motorbikes, from the same price sheet. Every bike needs a valid
+ * scooter or motorcycle licence: a car licence is not enough, even for the
+ * Navi. No weekly discount confirmed for bikes. `photo` lives in public/photos.
+ */
+export const bikeLicence = 'a valid scooter or motorcycle licence';
+
+export const bikeFleet = [
+  {
+    id: 'navi', name: 'Honda Navi', engine: '110cc', type: 'Scooter', gears: 'Automatic',
+    rate8h: 45, rate24h: 55,
+    bestFor: 'Beginners, the beach, dinner and the supermarket',
+    photo: 'bike-navi-jungle', alt: 'Green Honda Navi 110cc scooter with a side surf rack, parked on a sandy track in Santa Teresa',
+  },
+  {
+    id: 'xr150', name: 'Honda XR', engine: '150cc', type: 'Dual-sport', gears: 'Manual',
+    rate8h: 60, rate24h: 70,
+    bestFor: 'Riders with some manual experience heading onto the dirt roads',
+    photo: 'bike-xr150-sq', alt: 'Black Honda XR 150cc dual-sport motorbike for rent in Santa Teresa',
+  },
+  {
+    id: 'crf250', name: 'Honda CRF', engine: '250cc', type: 'Dirt bike', gears: 'Manual',
+    rate8h: 70, rate24h: 80,
+    bestFor: 'Experienced off-road riders, hill roads and rough tracks',
+    photo: 'bike-crf250-sq', alt: 'Red and white Honda CRF 250cc dirt bike for rent in Santa Teresa',
+  },
+  {
+    id: 'crf300', name: 'Honda CRF', engine: '300cc', type: 'Dirt bike', gears: 'Manual',
+    rate8h: 70, rate24h: 80,
+    bestFor: 'Experienced off-road riders who want the extra power',
+    photo: 'bike-crf250-sq', alt: 'Red and white Honda CRF dirt bike, the model we rent in Santa Teresa',
+  },
+];
+
+/** Cheapest 8-hour bike rate: the "from $X" figure. */
+export const bikeFromRate = Math.min(...bikeFleet.map((b) => b.rate8h));
+
 /** Guided ATV tours. Price is per ATV, 1 or 2 riders. */
 export const atvTours = [
   {
@@ -166,11 +203,12 @@ export function whatsappLink(message = "Hi! I'd like to rent an ATV in Santa Ter
 /* Sentence case, matching the reference's written voice. */
 export const nav = [
   {
-    label: 'ATV rentals',
+    label: 'Rentals',
     children: [
-      { label: 'Santa Teresa', href: '/' },
-      { label: 'Mal País', href: '/atv-rentals-mal-pais' },
+      { label: 'ATVs in Santa Teresa', href: '/' },
+      { label: 'ATVs in Mal País', href: '/atv-rentals-mal-pais' },
       { label: 'UTV / side-by-side', href: '/utv-rentals-santa-teresa' },
+      { label: 'Scooters & motorbikes', href: '/scooter-rental-santa-teresa' },
     ],
   },
   { label: 'Tours', href: '/atv-tours-santa-teresa' },

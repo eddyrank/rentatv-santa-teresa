@@ -11,11 +11,11 @@
  * always quotes the correct price. The owner still confirms — this is a
  * request, not a confirmed booking. Only one widget per page (fixed ids).
  */
-import { site, atvFleet, utvFleet, atvTours, weeklyDiscount } from '../data/site';
+import { site, atvFleet, utvFleet, bikeFleet, atvTours, weeklyDiscount } from '../data/site';
 
 interface Props {
   compact?: boolean; // true = sidebar / card variant, false = full-width
-  kind?: 'atv' | 'utv' | 'tour';
+  kind?: 'atv' | 'utv' | 'tour' | 'bike';
   /** First line of the WhatsApp message. Pages set their own so the owner can tell which page a lead came from. */
   intro?: string;
 }
@@ -23,6 +23,7 @@ const { compact = false, kind = 'atv', intro } = Astro.props;
 
 const isUtv = kind === 'utv';
 const isTour = kind === 'tour';
+const isBike = kind === 'bike';
 
 // Everything that differs between the ATV, side-by-side and tour versions.
 // `fixed: true` means one date and one fixed price per vehicle (stored in rate8h).
@@ -48,6 +49,28 @@ const config = isTour
       intro: "Hi! I'd like to book an ATV tour from Santa Teresa.",
       cta: 'booking_widget_tour',
       note: 'Price is per ATV, 1 or 2 riders. Final price and start time confirmed by the owner on WhatsApp.',
+    }
+  : isBike
+  ? {
+      vehicleLabel: 'Bike',
+      vehicles: bikeFleet.map((b) => ({
+        id: b.id,
+        name: `${b.name} ${b.engine}`,
+        option: `${b.name} ${b.engine}, ${b.gears.toLowerCase()} ($${b.rate8h} for 8h · $${b.rate24h}/day)`,
+        rate8h: b.rate8h,
+        rate24h: b.rate24h,
+      })),
+      riderOptions: [1, 2, 3, 4],
+      countLabel: 'Number of bikes',
+      countNoun: ['bike', 'bikes'],
+      countMax: 4,
+      allow8h: true,
+      fixed: false,
+      dateLabel: 'Pickup date',
+      discount: null,
+      intro: "Hi! I'd like to rent a scooter or motorbike in Santa Teresa.",
+      cta: 'booking_widget_bike',
+      note: 'Final price, deposit and delivery confirmed by the owner on WhatsApp.',
     }
   : isUtv
   ? {
@@ -122,7 +145,7 @@ const scriptData = {
     Check availability
   </h2>
   <p class="mt-1 text-body text-muted">
-    Select your dates and we will confirm on WhatsApp within minutes.
+    Select your dates and we will confirm on WhatsApp.
   </p>
 
   <div class="mt-6 space-y-4">
