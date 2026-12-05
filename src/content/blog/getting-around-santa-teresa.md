@@ -2,7 +2,7 @@
 title: "Getting Around Santa Teresa: Why Most Visitors Rent an ATV"
 description: "Santa Teresa stretches several kilometres along the Pacific coast. Here is how visitors get around and why an ATV is the most practical option."
 pubDate: 2026-08-19
-updatedDate: 2026-11-30
+updatedDate: 2026-12-05
 tags: ["santa teresa", "getting around", "atv rental", "travel tips"]
 image: "/photos/jungle-tunnel-road-1200.webp"
 imageAlt: "An unpaved jungle road near Santa Teresa, the kind of side road an ATV handles easily"
@@ -57,6 +57,10 @@ For reaching Mal País to the south, Playa Hermosa to the north, or anything inv
 ### Renting a car
 
 Some visitors [rent a car](/blog/atv-vs-rental-car-in-santa-teresa-how-to-choose). The practical problem is that the roads leading to many accommodations, and the routes between beaches, are better suited to higher clearance vehicles. A standard rental car struggles on the rougher sections, and the cost of a daily car rental often exceeds the cost of an ATV rental, with less flexibility and more difficulty parking.
+
+### Renting a scooter or motorbike
+
+If you ride alone and mostly stick to the paved main road, a scooter is the cheapest way to have your own wheels. A [scooter rental in Santa Teresa](/scooter-rental-santa-teresa) starts at $45 for 8 hours on a fully automatic Honda Navi, and it parks anywhere. Two catches: you need a valid scooter or motorcycle licence, and a scooter is far less stable than a quad on the side roads once the green-season mud arrives.
 
 ### Renting an ATV
 

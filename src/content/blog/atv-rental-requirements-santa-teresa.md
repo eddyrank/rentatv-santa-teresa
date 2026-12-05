@@ -17,7 +17,7 @@ The most common snag on rental day is a licence that only exists as a photo on s
 
 ## What you need before you ride
 
-The licence has to be physical. A photo on your phone, a scan in an email, or a description of the number does not count. Bring the actual card. A standard car licence from your home country is enough. You do not need a motorcycle endorsement to ride a quad here.
+The licence has to be physical. A photo on your phone, a scan in an email, or a description of the number does not count. Bring the actual card. A standard car licence from your home country is enough. You do not need a motorcycle endorsement to ride a quad here. That is one of the big differences from [renting a scooter or motorbike](/scooter-rental-santa-teresa), which does need a valid scooter or motorcycle licence.
 
 Closed shoes are the other thing worth sorting out. Flip-flops and sandals do nothing to protect your feet if the quad tips at low speed on a loose corner, and they slip off the footrests on rough ground. Sneakers or old trainers are plenty, and a cheap pair in town works if you only packed sandals.
 

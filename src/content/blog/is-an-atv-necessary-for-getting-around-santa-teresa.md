@@ -106,7 +106,7 @@ Night riding adds risk you don't need, because potholes, animals, road edges, an
 
 ## Compare an ATV With Other Transport Options
 
-A self-drive ATV rental gives you flexible departure times, compact parking, and practical handling on most unpaved local roads. Other options include a UTV, a bicycle, the local bus where it runs, or a guided ATV tour.
+A self-drive ATV rental gives you flexible departure times, compact parking, and practical handling on most unpaved local roads. Other options include a UTV, a scooter or motorbike, a bicycle, the local bus where it runs, or a guided ATV tour.
 
 A UTV offers side-by-side seating and more carrying space, though its larger footprint can make narrow access and parking harder. A bicycle costs less to run but takes more effort in heat, rain, dust, and hills.
 
@@ -134,7 +134,9 @@ A quad has a compact footprint and suits narrow entrances or limited parking. A 
 
 Think about luggage, passenger needs, and accommodation access. Features vary by model, but available ATVs can include 4x4 capability, locking cargo boxes, and passenger seating.
 
-### ATV Versus Bicycles and Local Buses
+### ATV Versus Scooters, Bicycles and Local Buses
+
+A [scooter rental](/scooter-rental-santa-teresa) is the closest alternative to a quad: cheaper, easy to park, and fine for one rider on the paved main road. It needs a valid scooter or motorcycle licence, though, and it is much less stable than an ATV on loose gravel or in green-season mud.
 
 A bicycle gives you independence for short trips but not much weather protection or cargo space. A local bus takes the driving off your hands, though routes and schedules may not line up with every beach, property, or evening plan.
 
