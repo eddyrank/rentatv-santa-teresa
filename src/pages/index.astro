@@ -11,7 +11,8 @@ import Photo from '../components/Photo.astro';
 import StatBand from '../components/StatBand.astro';
 import StickyCta from '../components/StickyCta.astro';
 import InfoCard from '../components/InfoCard.astro';
-import { site, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, utvFleet, atvTours, bikeFromRate } from '../data/site';
+import { site, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, utvFleet, atvTours } from '../data/site';
+import TwoWheelsBlock from '../components/TwoWheelsBlock.astro';
 import { localBusinessSchema, websiteSchema, faqSchema, serviceSchema } from '../data/schema';
 
 const faqs = [
@@ -236,11 +237,7 @@ const bring = [
         <span class="link-inline mt-3 text-base">See ATV tours</span>
       </a>
     </div>
-    <p class="mt-8 max-w-3xl text-base text-muted">
-      <strong class="text-ink-2">Prefer two wheels?</strong> Riding solo on the main road, you can
-      <a href="/scooter-rental-santa-teresa" class="link-inline">rent a Honda Navi scooter from ${bikeFromRate}</a>,
-      or a Honda XR or CRF dirt bike. You will need a valid scooter or motorcycle licence.
-    </p>
+    <TwoWheelsBlock />
   </section>
 
   <!-- Why a quad -->

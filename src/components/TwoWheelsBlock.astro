@@ -1,0 +1,27 @@
+---
+/**
+ * "Prefer two wheels?" cross-sell from the ATV pages to the scooter page.
+ * Shown on ATV pages because "atv rental santa teresa" searchers are the
+ * likeliest scooter renters. Rates come from site.ts.
+ */
+import Photo from './Photo.astro';
+import { bikeFleet, bikeFromRate } from '../data/site';
+
+const navi = bikeFleet.find((b) => b.id === 'navi')!;
+---
+
+<div class="mt-10 grid items-center gap-6 rounded-media border border-hairline p-6 sm:grid-cols-[200px_1fr] lg:p-8">
+  <a href="/scooter-rental-santa-teresa" class="photo-card block" tabindex="-1" aria-hidden="true">
+    <Photo name={navi.photo} alt="" widths={[800]} ratio="1/1" sizes="200px" />
+  </a>
+  <div>
+    <p class="eyebrow">Prefer two wheels?</p>
+    <h3 class="mt-2 text-h4">Rent a Honda Navi scooter from ${bikeFromRate}</h3>
+    <p class="mt-2 max-w-2xl text-base text-muted">
+      Riding solo on the main road? The fully automatic Navi is cheaper than a quad and easy to park at the
+      beach. Experienced riders can take a Honda XR or CRF dirt bike. You will need a valid scooter or
+      motorcycle licence.
+    </p>
+    <a href="/scooter-rental-santa-teresa" class="link-inline mt-3 inline-block text-base">See scooters and motorbikes</a>
+  </div>
+</div>

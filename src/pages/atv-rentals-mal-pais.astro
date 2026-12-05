@@ -7,6 +7,7 @@ import RouteStrip from '../components/RouteStrip.astro';
 import BookingWidget from '../components/BookingWidget.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Photo from '../components/Photo.astro';
+import TwoWheelsBlock from '../components/TwoWheelsBlock.astro';
 import { site, whatsappLink, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount } from '../data/site';
 import { serviceSchema, faqSchema } from '../data/schema';
 
@@ -212,6 +213,7 @@ const routeStops = [
       ))}
     </div>
     <p class="mt-8 max-w-3xl text-base text-muted">{fleetShared}</p>
+    <TwoWheelsBlock />
   </section>
 
   <!-- Included / bring -->
