@@ -61,7 +61,7 @@ These are not swimming pools. They are shallow pockets of seawater trapped in vo
   />
 </div>
 
-Wet rock here is slippery and sharp in places. Wear closed shoes for the ride down and switch to reef shoes or an old pair of trainers once you are moving across the rocks themselves. Flip-flops are a bad idea on this terrain, same as they are on the quad. If you want the full list of what you need to rent in the first place, it is in [ATV rental requirements in Santa Teresa](/blog/atv-rental-requirements-santa-teresa).
+Wet rock here is slippery and sharp in places. Wear closed shoes for the ride down and switch to reef shoes or an old pair of trainers once you are moving across the rocks themselves. Flip-flops are a bad idea on this terrain, same as they are on the quad. If you want the full list of what you need to rent in the first place, it is in [ATV rental requirements in Santa Teresa](/blog/atv-rental-requirements-santa-teresa), and if you are still working out [how you are getting here at all](/blog/santa-teresa-airport-transfer), that is worth sorting first.
 
 <aside class="checklist" aria-labelledby="tidepools-checklist">
   <p id="tidepools-checklist" class="checklist-title">Before you go: 6 checks</p>

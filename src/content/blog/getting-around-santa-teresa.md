@@ -2,7 +2,7 @@
 title: "Getting Around Santa Teresa: Why Most Visitors Rent an ATV"
 description: "Santa Teresa stretches several kilometres along the Pacific coast. Here is how visitors get around and why an ATV is the most practical option."
 pubDate: 2026-08-19
-updatedDate: 2026-12-05
+updatedDate: 2026-12-07
 tags: ["santa teresa", "getting around", "atv rental", "travel tips"]
 image: "/photos/jungle-tunnel-road-1200.webp"
 imageAlt: "An unpaved jungle road near Santa Teresa, the kind of side road an ATV handles easily"
@@ -44,7 +44,7 @@ This is not a complaint. It is part of what makes Santa Teresa feel the way it d
 
 ### Taxis
 
-[Taxis exist in Santa Teresa](/blog/santa-teresa-atv-vs-taxi-which-is-better-for-getting-around) and are useful for one-off trips, particularly airport transfers or late-night rides. For daily movement around town they become expensive quickly. If you are moving between the beach, your accommodation, a restaurant, and a surf spot several times a day, taxi costs add up to more than a rental over a multi-day stay.
+[Taxis exist in Santa Teresa](/blog/santa-teresa-atv-vs-taxi-which-is-better-for-getting-around) and are useful for one-off trips, particularly [airport transfers](/blog/santa-teresa-airport-transfer) or late-night rides. For daily movement around town they become expensive quickly. If you are moving between the beach, your accommodation, a restaurant, and a surf spot several times a day, taxi costs add up to more than a rental over a multi-day stay.
 
 There is also the waiting time. Taxis here are not like ordering an Uber. You call, you wait, sometimes you wait a long time.
 
@@ -119,6 +119,10 @@ These are reasonable day-trip distances on an ATV, not marathon rides. Most visi
 ## My guides for each decision
 
 Most of the planning comes down to a handful of decisions, plus the inevitable "where should we ride?" There is a full guide for each, so you can go straight to the one you are stuck on.
+
+### How do you actually get to Santa Teresa?
+
+There is no airport here, so the trip starts with a flight into San José or Liberia and finishes by domestic flight, car and ferry, shuttle, or bus. My guide to [getting to Santa Teresa from the airport](/blog/santa-teresa-airport-transfer) breaks down the options and the one thing that matters most: arriving before dark.
 
 ### Do you actually need an ATV?
 

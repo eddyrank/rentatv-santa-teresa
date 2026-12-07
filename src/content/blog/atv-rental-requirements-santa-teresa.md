@@ -13,7 +13,7 @@ tags: ["atv rental requirements", "santa teresa", "driver's licence", "travel ti
 featured: false
 ---
 
-The most common snag on rental day is a licence that only exists as a photo on someone's phone, usually while the actual card sits in the hotel safe. So before you book anything, here are the ATV rental requirements in Santa Teresa that actually matter, not the boilerplate nobody reads.
+The most common snag on rental day is a licence that only exists as a photo on someone's phone, usually while the actual card sits in the hotel safe after [the trip in from the airport](/blog/santa-teresa-airport-transfer). So before you book anything, here are the ATV rental requirements in Santa Teresa that actually matter, not the boilerplate nobody reads.
 
 ## What you need before you ride
 

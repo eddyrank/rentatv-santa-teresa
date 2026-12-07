@@ -13,7 +13,7 @@ tags: ["playa hermosa", "atv routes", "santa teresa", "beaches"]
 featured: false
 ---
 
-Playa Hermosa is close enough that you can ride up, look at the surf and be back in town before your coffee goes cold. It sits about 5 km north of Santa Teresa, and it is the obvious first afternoon after you [rent an ATV in Santa Teresa](/): long beach, a lot of palms, far fewer people than the main stretch in town, and a ride short enough to get comfortable on the machine before trying anything longer.
+Playa Hermosa is close enough that you can ride up, look at the surf and be back in town before your coffee goes cold. It sits about 5 km north of Santa Teresa, and it is the obvious first afternoon after you [rent an ATV in Santa Teresa](/), once [the trip in from the airport](/blog/santa-teresa-airport-transfer) is behind you: long beach, a lot of palms, far fewer people than the main stretch in town, and a ride short enough to get comfortable on the machine before trying anything longer.
 
 ## Make sure it is the right Playa Hermosa
 

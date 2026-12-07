@@ -26,7 +26,7 @@ Delivery matters too. Some options for [ATV rental in Santa Teresa](/) include f
 
 ### When a Taxi Is Usually the Simpler Choice
 
-Choose a taxi for an airport transfer, a short one-off journey, or an evening when nobody in your group should drive. It is also the appropriate option if the intended ATV driver does not meet the provider's age or documentation requirements.
+Choose a taxi for an [airport transfer](/blog/santa-teresa-airport-transfer), a short one-off journey, or an evening when nobody in your group should drive. It is also the appropriate option if the intended ATV driver does not meet the provider's age or documentation requirements.
 
 A taxi leaves navigation and vehicle control to someone familiar with local dust, mud, ruts, junctions, and changing access conditions. That can be valuable after heavy rain or when your accommodation is difficult to find.
 

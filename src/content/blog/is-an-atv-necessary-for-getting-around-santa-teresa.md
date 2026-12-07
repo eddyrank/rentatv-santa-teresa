@@ -13,7 +13,7 @@ tldr:
   - "Green-season rain turns unpaved roads muddy and slick, so plan unfamiliar rides in daylight and slow down."
 ---
 
-Your accommodation may look close to the beach on a map, yet sit above a steep, deeply rutted access road. If you're asking yourself whether you need an ATV in Santa Teresa, the answer depends on your location, daily plans, riding confidence, and the season. Here's how I'd think it through, and what to check before renting one in Costa Rica.
+Your accommodation may look close to the beach on a map, yet sit above a steep, deeply rutted access road. If you're asking yourself whether you need an ATV in Santa Teresa, the answer depends on your location, daily plans, riding confidence, and the season. Here's how I'd think it through, and what to check before renting one in Costa Rica, once you've worked out [how you're actually getting here from the airport](/blog/santa-teresa-airport-transfer).
 
 ## The Short Answer: It Depends on Where You Stay
 

@@ -13,7 +13,7 @@ tags: ["santa teresa", "things to do", "travel tips", "day trips"]
 featured: false
 ---
 
-Not everyone who flies into the Nicoya Peninsula owns a board bag. Plenty of visitors come for the beach towns, the jungle, and the slower pace, and never paddle out once. Surfing is only one layer of what is here. Tide pools, a waterfall, a wildlife refuge, horseback rides, and a food scene that goes well past fish tacos are all within reach, and most of them are a short ride rather than a full day's commitment.
+Not everyone who flies into the Nicoya Peninsula owns a board bag, whatever combination of flights, ferries or shuttles got them here from [the airport](/blog/santa-teresa-airport-transfer). Plenty of visitors come for the beach towns, the jungle, and the slower pace, and never paddle out once. Surfing is only one layer of what is here. Tide pools, a waterfall, a wildlife refuge, horseback rides, and a food scene that goes well past fish tacos are all within reach, and most of them are a short ride rather than a full day's commitment.
 
 ## Beach days that do not involve a board
 

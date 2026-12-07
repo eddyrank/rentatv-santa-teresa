@@ -13,7 +13,7 @@ tags: ["sunset spots", "santa teresa beaches", "things to do", "atv routes"]
 featured: false
 ---
 
-Around sunset, half of Santa Teresa ends up at the edge of the sand watching the same thing. The town faces almost due west into open Pacific, so the sunset is not a bonus. It is part of the day, and finding the best sunset spots in Santa Teresa is mostly about picking the mood you want and getting there before the light goes.
+Around sunset, half of Santa Teresa ends up at the edge of the sand watching the same thing. The town faces almost due west into open Pacific, so the sunset is not a bonus. It is part of the day, and finding the best sunset spots in Santa Teresa is mostly about picking the mood you want and getting there before the light goes, often on the first evening after however you [made the trip in from the airport](/blog/santa-teresa-airport-transfer).
 
 ## Where to watch from the sand
 

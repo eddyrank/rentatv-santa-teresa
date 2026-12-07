@@ -19,7 +19,7 @@ Montezuma sits on the other side of the peninsula, about 22 km from Santa Teresa
 
 ## The route from Santa Teresa to Montezuma
 
-Take the main road. From Santa Teresa it is paved all the way inland to Cóbano, which is also where you will find the gas station, so it is the natural place to top up. From Cóbano the road drops toward the coast and Montezuma. That last stretch is steep and winding, the surface changes, and in the green season it gets muddy and rutted. Take the descent slowly and stay in low speed on the bends.
+Take the main road. From Santa Teresa it is paved all the way inland to Cóbano, which is also where you will find the gas station, so it is the natural place to top up, and the same town you likely passed through [on the way in from the airport](/blog/santa-teresa-airport-transfer). From Cóbano the road drops toward the coast and Montezuma. That last stretch is steep and winding, the surface changes, and in the green season it gets muddy and rutted. Take the descent slowly and stay in low speed on the bends.
 
 Door to door it is roughly 50 minutes at a relaxed pace. On the Yamaha 450 that is a comfortable ride, and because it is fully automatic there are no gears to think about on the hills. If you would rather not ride it yourself, there is also a [guided ATV tour to the Montezuma waterfall](/atv-tours-santa-teresa).
 

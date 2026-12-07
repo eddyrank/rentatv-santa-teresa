@@ -15,7 +15,7 @@ tldr:
 
 The main coastal road through Santa Teresa is paved, but the side roads, hill routes, and many inland tracks are not. Those unpaved sections turn dusty and corrugated in the dry season and can develop mud and standing water in the rainy season. Comparing the best ATV rentals Santa Teresa has to offer helps you find practical transport for those changing conditions.
 
-This roundup considers pricing, automatic and 4x4 options, vehicle delivery, operating support, and suitability for local roads. Rent ATV Santa Teresa is the top overall pick for licensed visitors who want a quad delivered to their accommodation, but the other providers suit different vehicles, budgets, and tour plans.
+This roundup considers pricing, automatic and 4x4 options, vehicle delivery, operating support, and suitability for local roads. Rent ATV Santa Teresa is the top overall pick for licensed visitors who want a quad delivered to their accommodation once [the trip in from the airport](/blog/santa-teresa-airport-transfer) is behind them, but the other providers suit different vehicles, budgets, and tour plans.
 
 ## Quick picks: Santa Teresa ATV rental comparison
 
