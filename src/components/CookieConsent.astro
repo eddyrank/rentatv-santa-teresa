@@ -1,0 +1,76 @@
+---
+/**
+ * Cookie consent banner. Works with Google Consent Mode v2: BaseLayout sets
+ * every storage type to "denied" before GTM loads, so GA4 sets no cookies
+ * until the visitor clicks Accept here. The choice lives in localStorage
+ * under `cookie-consent` ("granted" | "denied"), and BaseLayout's head script
+ * re-applies it on every page before GTM starts.
+ *
+ * Accept and Decline carry equal weight on purpose: refusing has to be as
+ * easy as accepting. The footer's "Cookie settings" button
+ * ([data-cookie-settings]) reopens the banner so a choice can be changed.
+ */
+---
+
+<div id="cookie-banner" class="fixed inset-x-0 bottom-0 z-50 px-4 pt-4 lg:px-6" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));" role="region" aria-label="Cookie consent" hidden>
+  <div class="mx-auto flex max-w-content flex-col gap-4 rounded-media border border-hairline bg-canvas p-5 shadow-card md:flex-row md:items-center md:justify-between">
+    <p class="text-body text-muted md:max-w-2xl">
+      We use analytics cookies to see which pages help people plan their
+      ride. They're off unless you accept. Read our
+      <a href="/privacy-policy" class="link-inline">Privacy Policy</a>.
+    </p>
+    <div class="flex shrink-0 gap-3">
+      <button type="button" data-consent="denied" class="btn-outline min-h-[44px] flex-1 px-5 py-2 text-body md:flex-none">Decline</button>
+      <button type="button" data-consent="granted" class="btn-outline min-h-[44px] flex-1 px-5 py-2 text-body md:flex-none">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'cookie-consent';
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    function stored() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function gtag() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(arguments);
+    }
+    // Withdrawing consent should also remove cookies GA already set.
+    function clearAnalyticsCookies() {
+      var host = location.hostname;
+      var domains = ['', host, '.' + host, '.' + host.replace(/^www\./, '')];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (!/^(_ga|_gid|_gat)/.test(name)) return;
+        domains.forEach(function (d) {
+          document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    }
+    function choose(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+      gtag('consent', 'update', { analytics_storage: value });
+      window.dataLayer.push({ event: 'cookie_consent_update', consent: value });
+      if (value === 'denied') clearAnalyticsCookies();
+      banner.hidden = true;
+    }
+
+    banner.querySelectorAll('[data-consent]').forEach(function (btn) {
+      btn.addEventListener('click', function () { choose(btn.dataset.consent); });
+    });
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest && e.target.closest('[data-cookie-settings]');
+      if (!trigger) return;
+      e.preventDefault();
+      banner.hidden = false;
+      banner.querySelector('[data-consent]').focus();
+    });
+
+    if (stored() !== 'granted' && stored() !== 'denied') banner.hidden = false;
+  })();
+</script>

@@ -3,21 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site } from '../data/site';
+import { site, bikeLicence } from '../data/site';
 
 // PLACEHOLDER: this is a working draft, not legal advice. Costa Rican rental
 // law and liability terms should be reviewed by a local attorney before this
 // page is relied on for protection — flagged the same way in chat.
 // The cancellation policy below is deliberately non-committal because no
 // specific cancellation terms have been confirmed with the owner yet.
-const lastUpdated = 'August 27, 2026';
+const lastUpdated = 'December 9, 2026';
 ---
 
 <BaseLayout
   title="Terms &amp; Conditions | Rent ATV Santa Teresa"
-  description="Booking, payment, deposit, delivery and liability terms for ATV rentals arranged through Rent ATV Santa Teresa."
+  description="Booking, payment, deposit, delivery and liability terms for ATV, side-by-side, scooter and motorbike rentals and guided ATV tours arranged through Rent ATV Santa Teresa."
   robots="index, follow"
-  mobileBar={{ message: "Hi! I was reading your rental terms and have a question before booking an ATV." }}
+  mobileBar={{ message: "Hi! I was reading your rental terms and have a question before booking." }}
 >
   <Breadcrumb items={[{ label: 'Terms & Conditions', href: '/terms-and-conditions' }]} />
   <PageHero
@@ -31,7 +31,7 @@ const lastUpdated = 'August 27, 2026';
       <p class="text-base font-semibold text-ink-2">Our role, in short</p>
       <p class="mt-2 text-base text-muted">
         Rent ATV Santa Teresa is a booking and coordination service. We
-        connect riders with independently owned and operated local ATV
+        connect riders with independently owned and operated local rental
         vendors in the Santa Teresa area — we do not own, manufacture, or
         directly maintain the vehicles ourselves. Each rental is provided and
         equipped by the local operator we match you with. See "Our role" below
@@ -45,8 +45,10 @@ const lastUpdated = 'August 27, 2026';
       <h2>Our role</h2>
       <p>
         Rent ATV Santa Teresa acts as a booking service connecting visitors
-        with independent, locally owned and operated ATV rental vendors
-        ("Partner Vendors") in and around Santa Teresa, Costa Rica. When you
+        with independent, locally owned and operated rental and tour vendors
+        ("Partner Vendors") in and around Santa Teresa, Costa Rica. These
+        terms cover every booking made through us: ATVs (quads),
+        side-by-sides (UTVs), scooters and motorbikes, and guided ATV tours. When you
         book through us, your rental agreement for the vehicle itself is with
         the Partner Vendor who supplies it — not with Rent ATV Santa Teresa
         directly. We coordinate the booking, delivery, pricing and
@@ -57,11 +59,15 @@ const lastUpdated = 'August 27, 2026';
 
       <h2>Eligibility</h2>
       <p>
-        To rent an ATV you must be at least 18 years old and hold a valid
-        driver's licence from your home country — a standard car licence is
-        enough. Bring the physical card; a photo on your phone is not
-        accepted.
+        Every driver or rider in control of a vehicle must be at least 18
+        years old and carry their physical licence; a photo on your phone is
+        not accepted.
       </p>
+      <ul>
+        <li><strong>ATVs and side-by-sides:</strong> a valid driver's licence from your home country. A standard car licence is enough. Passengers do not need one.</li>
+        <li><strong>Scooters and motorbikes:</strong> {bikeLicence}, for every bike including the Honda Navi. A car licence on its own is not enough.</li>
+        <li><strong>Guided ATV tours:</strong> whoever drives each ATV needs a valid driver's licence. A passenger riding behind them does not.</li>
+      </ul>
 
       <h2>Bookings &amp; payment</h2>
       <p>
@@ -75,10 +81,11 @@ const lastUpdated = 'August 27, 2026';
 
       <h2>Security deposit</h2>
       <p>
-        A security deposit starting from $500, held on card or in cash, is
-        required at pickup and refunded on return, less the cost of any
-        damage beyond normal wear. The exact amount depends on the quad you
-        rent.
+        A security deposit, held on card or in cash, is required at pickup
+        and refunded on return, less the cost of any damage beyond normal
+        wear. For ATVs it starts from $500 and depends on the quad you rent.
+        For side-by-sides, scooters and motorbikes we confirm the amount on
+        WhatsApp before you book.
       </p>
 
       <h2>Delivery &amp; collection</h2>
@@ -89,9 +96,19 @@ const lastUpdated = 'August 27, 2026';
         applicable fee.
       </p>
 
+      <h2>Guided tours</h2>
+      <p>
+        Tour prices are per ATV, for one or two riders. Follow your guide's
+        instructions at all times and stay with the group. Routes and stops
+        can change on the day for safety, weather or the tide (Cabuya Island
+        can only be reached at low tide), and a changed stop is not grounds
+        for a refund. The rider responsibilities below apply on tours too.
+      </p>
+
       <h2>Assumption of risk</h2>
       <p>
-        Riding an ATV is an inherently hazardous activity, made more so by
+        Riding an ATV, side-by-side, scooter or motorbike is an inherently
+        hazardous activity, made more so by
         Santa Teresa's unpaved, uneven and sometimes muddy roads. By renting,
         you acknowledge this risk and agree that you ride at your own risk.
         Neither Rent ATV Santa Teresa nor the Partner Vendor supplying your
@@ -109,14 +126,14 @@ const lastUpdated = 'August 27, 2026';
         <li>Never ride on protected beach sections or through nesting areas.</li>
         <li>Avoid riding after dark — the coast road is partially unpaved and unlit, and animals are more active and harder to see.</li>
         <li>Do not operate the ATV under the influence of alcohol or drugs.</li>
-        <li>Carry no more than two riders on an ATV, the driver included.</li>
-        <li>Do not lend the ATV to anyone not named on the rental agreement.</li>
+        <li>Carry no more than two riders on an ATV, the driver included, and no more people in a side-by-side than it has seats. Passenger rules for scooters and motorbikes are confirmed when you book.</li>
+        <li>Do not lend the vehicle to anyone not named on the rental agreement.</li>
         <li>You are personally responsible for any traffic fines or penalties incurred during your rental.</li>
       </ul>
 
       <h2>Vehicle condition</h2>
       <p>
-        Each ATV is provided by the Partner Vendor who owns it, and that
+        Each vehicle is provided by the Partner Vendor who owns it, and that
         vendor is responsible for its mechanical condition, servicing and
         roadworthiness. If you believe a vehicle is unsafe at pickup, tell us
         immediately and do not ride it — we will arrange a replacement or a
@@ -125,13 +142,15 @@ const lastUpdated = 'August 27, 2026';
 
       <h2>Insurance &amp; damage</h2>
       <p>
-        Basic liability coverage is included with every rental, arranged
+        Basic liability coverage is included with every ATV rental, arranged
         through the Partner Vendor; ask us about its limits before you sign.
         Optional damage cover is available for a daily fee and reduces what
-        you are liable for if the ATV is returned damaged. Where damage cover
+        you are liable for if the ATV is returned damaged. For side-by-sides,
+        scooters and motorbikes, what cover is included is confirmed on
+        WhatsApp before you book. Where damage cover
         is not taken, you are responsible for the cost of repairs, up to the
         value of your security deposit and beyond it if repair costs exceed
-        that amount.
+        that amount. This applies to every vehicle type.
       </p>
 
       <h2>Cancellations</h2>
@@ -153,7 +172,7 @@ const lastUpdated = 'August 27, 2026';
       <p>
         You agree to be responsible for, and to reimburse Rent ATV Santa
         Teresa and the relevant Partner Vendor for, any loss, fine or claim
-        arising from your own negligent, reckless or unlawful use of the ATV,
+        arising from your own negligent, reckless or unlawful use of the vehicle,
         to the extent permitted by Costa Rican law.
       </p>
 
@@ -161,11 +180,20 @@ const lastUpdated = 'August 27, 2026';
       <p>
         To the maximum extent permitted by law, Rent ATV Santa Teresa's role
         is limited to coordinating your booking. Any claim relating to the
-        ATV itself — its mechanical condition, an accident, or an injury
+        vehicle itself — its mechanical condition, an accident, or an injury
         arising from its use — should be directed to the Partner Vendor who
         supplied the vehicle and, where applicable, their insurance. Rent ATV
         Santa Teresa is not liable for indirect, incidental or consequential
         damages arising from your rental.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        The rates, photos and information on this site are given in good
+        faith and may change without notice; the price confirmed to you on
+        WhatsApp is the one that applies. How we handle your information and
+        cookies is set out in our{' '}
+        <a href="/privacy-policy" class="link-inline">Privacy Policy</a>.
       </p>
 
       <h2>Governing law</h2>
@@ -192,6 +220,6 @@ const lastUpdated = 'August 27, 2026';
   <CtaBand
     title="Ready to book?"
     body="Send your dates and how many riders. We reply in minutes during opening hours."
-    message="Hi! I was reading your rental terms and have a question before booking an ATV."
+    message="Hi! I was reading your rental terms and have a question before booking."
   />
 </BaseLayout>
