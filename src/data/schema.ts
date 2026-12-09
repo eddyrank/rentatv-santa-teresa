@@ -1,4 +1,4 @@
-import { site, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount } from './site';
+import { site, atvFleet, atvFromRate } from './site';
 
 /**
  * AutoRental is a schema.org subtype of LocalBusiness and is the closest
@@ -11,7 +11,7 @@ export const localBusinessSchema = {
   '@id': `${site.url}/#business`,
   additionalType: 'https://www.wikidata.org/wiki/Q188841',
   name: site.name,
-  description: `Self-drive ATV rentals in Santa Teresa, Costa Rica, from $${atvFromRate} per day, with ${weeklyDiscount.percent}% off rentals over 7 days. Kymco, Honda and Yamaha quads with locking cargo boxes, plus side-by-side (UTV) rentals and guided ATV tours. Helmets included. Free hotel delivery in Santa Teresa, Mal País, Playa Carmen and Playa Hermosa, with an extra fee to Cóbano or Cabuya.`,
+  description: `Self-drive ATV rentals in Santa Teresa, Costa Rica, from $${atvFromRate} per day. Kymco, Honda and Yamaha quads with locking cargo boxes, plus side-by-side (UTV) rentals and guided ATV tours. Helmets included. Free hotel delivery in Santa Teresa, Mal País, Playa Carmen and Playa Hermosa, with an extra fee to Cóbano or Cabuya.`,
   url: site.url,
   telephone: site.phoneDisplay,
   // Google uses this in rich results, so it must resolve. Points at the real
@@ -85,22 +85,14 @@ export function fleetOffersSchema(url: string) {
         // No itemOffered: Google read the nested per-model entity as a Product
         // missing offers/review/aggregateRating (Search Console, Oct 2026).
         // Keeping the offer flat leaves Google nothing to classify as a product.
-        priceSpecification: [
-          { label: '1 to 7 days', minDays: 1, maxDays: weeklyDiscount.minDays - 1 },
-          { label: 'Over 7 days', minDays: weeklyDiscount.minDays, maxDays: undefined },
-        ].map((tier) => ({
+        priceSpecification: {
           '@type': 'UnitPriceSpecification',
-          price: atvDailyRate(model.rate24h, tier.minDays),
+          price: model.rate24h,
           priceCurrency: 'USD',
           unitCode: 'DAY',
-          name: tier.label,
-          eligibleQuantity: {
-            '@type': 'QuantitativeValue',
-            unitCode: 'DAY',
-            minValue: tier.minDays,
-            ...(tier.maxDays !== undefined ? { maxValue: tier.maxDays } : {}),
-          },
-        })),
+          name: 'Per 24-hour day',
+          eligibleQuantity: { '@type': 'QuantitativeValue', unitCode: 'DAY', minValue: 1 },
+        },
       })),
     },
   };

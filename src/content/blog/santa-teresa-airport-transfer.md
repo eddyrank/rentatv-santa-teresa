@@ -82,7 +82,7 @@ Whichever route you take, aim to reach your accommodation while there is still d
 
 ## Conclusion
 
-However you get here, [getting around once you arrive](/blog/getting-around-santa-teresa) is the simpler part of the trip. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, so you are not left arranging one more vehicle on top of the journey you just had. Rates start at $70 for 24 hours, with 10% off rentals over a week. Bring your [physical driver's licence](/blog/atv-rental-requirements-santa-teresa), since a photo on your phone is not accepted, and you will be ready to start exploring as soon as the quad shows up.
+However you get here, [getting around once you arrive](/blog/getting-around-santa-teresa) is the simpler part of the trip. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, so you are not left arranging one more vehicle on top of the journey you just had. Rates start at $70 for 24 hours. Bring your [physical driver's licence](/blog/atv-rental-requirements-santa-teresa), since a photo on your phone is not accepted, and you will be ready to start exploring as soon as the quad shows up.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img

@@ -8,7 +8,7 @@ import BookingWidget from '../components/BookingWidget.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Photo from '../components/Photo.astro';
 import TwoWheelsBlock from '../components/TwoWheelsBlock.astro';
-import { site, whatsappLink, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount } from '../data/site';
+import { site, whatsappLink, atvFleet, atvFromRate } from '../data/site';
 import { serviceSchema, faqSchema } from '../data/schema';
 
 const faqs = [
@@ -50,7 +50,7 @@ const schema = [
   serviceSchema({
     name: 'ATV rentals in Mal País, Costa Rica',
     description:
-      `Rent a Kymco, Honda or Yamaha ATV in Mal País, Costa Rica, with free delivery to your hotel or Airbnb. Helmets included, full tank at pickup. From $${atvFromRate}/day, ${weeklyDiscount.percent}% off over 7 days.`,
+      `Rent a Kymco, Honda or Yamaha ATV in Mal País, Costa Rica, with free delivery to your hotel or Airbnb. Helmets included, full tank at pickup. From $${atvFromRate}/day.`,
     url: `${site.url}/atv-rentals-mal-pais`,
     offers: atvFleet.map((q) => ({ price: q.rate24h, description: `${q.name} ATV, 24-hour rate` })),
   }),
@@ -250,10 +250,10 @@ const routeStops = [
 
   <!-- Rates -->
   <section class="page-x section-y" aria-labelledby="multi-day">
-    <SectionHeading eyebrow="Staying a while?" title="10% off rentals over a week" subtitle="Many visitors choose Mal País specifically to stay put for a week or longer. If you're here for several days, renting day by day adds up fast, and a longer rental means you always have a way to reach Santa Teresa without arranging transportation every time." />
+    <SectionHeading eyebrow="Staying a while?" title="Keep a quad for your whole stay" subtitle="Many visitors choose Mal País specifically to stay put for a week or longer. If you're here for several days, keeping one quad for the whole stay means you always have a way to reach Santa Teresa without arranging transportation every time." />
     <div class="mt-8 grid gap-6 sm:grid-cols-3">
       {atvFleet.map((q) => (
-        <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={`$${atvDailyRate(q.rate24h, weeklyDiscount.minDays)}/day over 7 days`} />
+        <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={q.transmission} />
       ))}
     </div>
     <p class="mt-6 text-base text-muted">One security deposit covers the whole rental period regardless of length. If your quad develops a fault during your rental, we will bring a replacement rather than leave you without transportation. Full rates on the <a href="/pricing" class="link-inline">pricing page</a>.</p>

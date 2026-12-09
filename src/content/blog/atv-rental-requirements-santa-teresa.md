@@ -71,7 +71,7 @@ Rentals here mostly come down to three models, and which one you need depends mo
   />
 </div>
 
-Rates start at $70 a day for the Kymco, with the Honda and Yamaha a little more, and 10 percent off any of them once you are renting for eight days or longer. Delivery to your hotel in Santa Teresa, Playa Carmen, or Mal País is included, with a full tank, whichever model you pick.
+Rates start at $70 a day for the Kymco, with the Honda and Yamaha a little more. Delivery to your hotel in Santa Teresa, Playa Carmen, or Mal País is included, with a full tank, whichever model you pick.
 
 ## Where you can't ride, no matter what
 

@@ -70,7 +70,7 @@ Leave Santa Teresa by early-to-mid afternoon at the latest if Manzanillo is the 
   />
 </div>
 
-With a quad delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, the Manzanillo run can start right from your door. The locking cargo box on the back is enough for towels, water and a dry shirt, which is all you really need for a beach you are mostly visiting to sit on. Rates start at $70 a day, with 10% off if you are renting for more than seven days, and the [Santa Teresa ATV rental page](/) compares the three quads. If this is your first time renting, check the [licence and gear you need](/blog/atv-rental-requirements-santa-teresa) before you book.
+With a quad delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, the Manzanillo run can start right from your door. The locking cargo box on the back is enough for towels, water and a dry shirt, which is all you really need for a beach you are mostly visiting to sit on. Rates start at $70 a day, and the [Santa Teresa ATV rental page](/) compares the three quads. If this is your first time renting, check the [licence and gear you need](/blog/atv-rental-requirements-santa-teresa) before you book.
 
 ## Conclusion
 

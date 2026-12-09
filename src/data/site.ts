@@ -65,13 +65,11 @@ export const site = {
 /**
  * ATV fleet and rates, per quad (not per person), from the operator's 2026
  * price sheet. Rates differ by machine and are per 24-hour day: there is no
- * shorter rental, one day is the minimum. Rentals longer than 7 days get
- * `weeklyDiscount` off every 24-hour day. Home page, pricing
+ * shorter rental, one day is the minimum, and the rate is the same however
+ * long the rental (no multi-day discount). Home page, pricing
  * page, booking widget and the Offer schema all read these, so change a rate
  * here and nowhere else. Never name the operator on the site.
  */
-export const weeklyDiscount = { minDays: 8, percent: 10 };
-
 export const atvFleet = [
   {
     id: 'kymco',
@@ -108,11 +106,6 @@ export const atvFleet = [
 /** Cheapest 24-hour ATV rate: the "from $X/day" figure. */
 export const atvFromRate = Math.min(...atvFleet.map((q) => q.rate24h));
 
-/** Per-day rate for a quad whose 24h rate is `rate24h`, over a rental of `days` days. */
-export function atvDailyRate(rate24h: number, days: number) {
-  return days >= weeklyDiscount.minDays ? Math.round(rate24h * (1 - weeklyDiscount.percent / 100)) : rate24h;
-}
-
 /** Side-by-sides (UTVs), from the same price sheet. Per 24-hour day. */
 export const utvFleet = [
   {
@@ -131,7 +124,7 @@ export const utvFromRate = Math.min(...utvFleet.map((u) => u.rate24h));
 /**
  * Scooter and motorbikes, from the same price sheet. Every bike needs a valid
  * scooter or motorcycle licence: a car licence is not enough, even for the
- * Navi. No weekly discount confirmed for bikes. `photo` lives in public/photos.
+ * Navi. No multi-day discount for bikes. `photo` lives in public/photos.
  */
 export const bikeLicence = 'a valid scooter or motorcycle licence';
 

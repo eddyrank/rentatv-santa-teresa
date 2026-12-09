@@ -96,7 +96,7 @@ Because Hermosa is so close, it works well as the first stop of a longer afterno
   />
 </div>
 
-Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank (see [how ATV rentals in Santa Teresa work](/)), so the ride to Playa Hermosa starts at your door, once you have sorted the [licence and gear you need to rent](/blog/atv-rental-requirements-santa-teresa). The locking cargo box takes a towel, water and a dry layer, and your board fits on the rack once it is strapped down properly. Rates start at $70 a day, with 10% off if you rent for more than seven days.
+Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank (see [how ATV rentals in Santa Teresa work](/)), so the ride to Playa Hermosa starts at your door, once you have sorted the [licence and gear you need to rent](/blog/atv-rental-requirements-santa-teresa). The locking cargo box takes a towel, water and a dry layer, and your board fits on the rack once it is strapped down properly. Rates start at $70 a day.
 
 ## Conclusion
 

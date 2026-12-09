@@ -5,16 +5,15 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
-import { site, whatsappLink, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, bikeFromRate, utvFromRate } from '../data/site';
+import { site, whatsappLink, atvFleet, atvFromRate, bikeFromRate, utvFromRate } from '../data/site';
 import { fleetOffersSchema, faqSchema } from '../data/schema';
 import BookingWidget from '../components/BookingWidget.astro';
 
 // Worked totals per machine, computed from the rate data so they can never disagree with it.
 const exampleTotals = [1, 3, 5, 7, 10, 14].map((days) => ({
   days,
-  totals: atvFleet.map((q) => days * atvDailyRate(q.rate24h, days)),
+  totals: atvFleet.map((q) => days * q.rate24h),
 }));
-const lowestWeekly = Math.min(...atvFleet.map((q) => atvDailyRate(q.rate24h, weeklyDiscount.minDays)));
 const highestDaily = Math.max(...atvFleet.map((q) => q.rate24h));
 
 // Deliberately no fares for the other options: they vary by operator, season
@@ -22,7 +21,7 @@ const highestDaily = Math.max(...atvFleet.map((q) => q.rate24h));
 const comparison = [
   {
     option: 'ATV rental',
-    cost: `$${lowestWeekly}–$${highestDaily} per day depending on the quad, per quad, not per person`,
+    cost: `$${atvFromRate}–$${highestDaily} per day depending on the quad, per quad, not per person`,
     roads: 'Handles the unpaved side roads, hill driveways and green-season mud',
     bestFor: 'Stays of a few days or more with several trips a day',
   },
@@ -86,7 +85,7 @@ const extras = [
 
 <BaseLayout
   title="ATV Rental Prices Santa Teresa (2026) | Rent ATV Santa Teresa"
-  description={`What an ATV rental costs in Santa Teresa, Costa Rica in 2026: from $${atvFromRate}/day by quad, ${weeklyDiscount.percent}% off over 7 days, the $500 deposit explained, plus side-by-side and tour prices.`}
+  description={`What an ATV rental costs in Santa Teresa, Costa Rica in 2026: from $${atvFromRate}/day by quad, the $500 deposit explained, plus side-by-side and tour prices.`}
   schema={schema}
   mobileBar={{ message: "Hi! I was checking your pricing page and I'd like to rent an ATV in Santa Teresa." }}
 >
@@ -110,8 +109,7 @@ const extras = [
         <thead>
           <tr class="border-b border-hairline">
             <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">Quad</th>
-            <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">24 hours</th>
-            <th scope="col" class="py-3 text-body font-semibold text-muted">Per day, over 7 days</th>
+            <th scope="col" class="py-3 text-body font-semibold text-muted">Per 24 hours</th>
           </tr>
         </thead>
         <tbody>
@@ -121,8 +119,7 @@ const extras = [
                 {q.name}
                 <span class="block text-body text-muted">{q.transmission}</span>
               </th>
-              <td class="py-4 pr-4"><span class="text-h4 font-semibold text-ink-2">${q.rate24h}</span></td>
-              <td class="py-4 text-muted">${atvDailyRate(q.rate24h, weeklyDiscount.minDays)}</td>
+              <td class="py-4"><span class="text-h4 font-semibold text-ink-2">${q.rate24h}</span></td>
             </tr>
           ))}
         </tbody>
@@ -147,7 +144,7 @@ const extras = [
       <SectionHeading
         eyebrow="Total cost"
         title="What an ATV rental costs for your trip"
-        subtitle={`The rate for the whole rental is set by its length, so a rental over 7 days gets ${weeklyDiscount.percent}% off every day, not just the extra ones. The deposit is on top, and you get it back.`}
+        subtitle="The daily rate is the same however long you rent, so the total is the rate times the number of days. The deposit is on top, and you get it back."
       />
       <div class="mt-8 overflow-x-auto">
         <table class="w-full min-w-[36rem] border-collapse text-left text-base">

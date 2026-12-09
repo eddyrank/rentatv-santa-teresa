@@ -107,7 +107,7 @@ The same rules from my guide to [exploring the beaches by ATV safely](/blog/expl
 
 Montezuma waterfall is the best day trip for most people staying in Santa Teresa. The ride is long enough to feel like an adventure and short enough to fit around a morning surf. Take the main road through Cóbano, go early, wear real shoes, and it is an easy, memorable day. Save catching the sunset for one of the closer options in [my guide to the best sunset spots in Santa Teresa](/blog/sunset-spots-santa-teresa) rather than timing this ride around it. If you want to get used to the quad first, [the short ride north to Playa Hermosa](/blog/playa-hermosa-atv-santa-teresa) makes a good first afternoon.
 
-A quad makes it simple because you leave when you want and stop where you like. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank and a helmet for each rider. Rates start at $70 a day, with 10% off for rentals over seven days.
+A quad makes it simple because you leave when you want and stop where you like. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank and a helmet for each rider. Rates start at $70 a day.
 
 ## Frequently asked questions
 

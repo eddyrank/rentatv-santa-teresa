@@ -88,7 +88,7 @@ If you ride alone and mostly stick to the paved main road, a scooter is the chea
   />
 </div>
 
-**They cost less than daily taxis for multi-day stays.** At $70 per day, with 10% off for rentals over a week, the math works in favour of renting if you are moving around more than once or twice a day.
+**They cost less than daily taxis for multi-day stays.** At $70 per day, the math works in favour of renting if you are moving around more than once or twice a day.
 
 ## How far can you actually go
 

@@ -11,7 +11,7 @@
  * always quotes the correct price. The owner still confirms — this is a
  * request, not a confirmed booking. Only one widget per page (fixed ids).
  */
-import { site, atvFleet, utvFleet, bikeFleet, atvTours, weeklyDiscount } from '../data/site';
+import { site, atvFleet, utvFleet, bikeFleet, atvTours } from '../data/site';
 
 interface Props {
   compact?: boolean; // true = sidebar / card variant, false = full-width
@@ -104,7 +104,7 @@ const config = isTour
       countMax: 4,
       fixed: false,
       dateLabel: 'Pickup date',
-      discount: weeklyDiscount,
+      discount: null,
       intro: "Hi! I'd like to request a quad rental in Santa Teresa.",
       cta: 'booking_widget',
       note: 'Final price confirmed by the owner on WhatsApp. Free delivery in Santa Teresa.',
@@ -238,7 +238,7 @@ const scriptData = {
     const WA_BASE = document.currentScript.dataset.wa;
     const GA4_ID = document.currentScript.dataset.ga4;
 
-    // Vehicles, rates and the weekly discount come from site.ts, so the quote
+    // Vehicles and rates come from site.ts, so the quote
     // always matches the pricing pages.
     const CFG = JSON.parse(document.currentScript.dataset.config);
 
