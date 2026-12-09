@@ -209,9 +209,9 @@ Ranked by impact:
 ```
 rentatv/
 ├── public/
-│   ├── apple-touch-icon.png      # generated placeholder
+│   ├── apple-touch-icon.png      # generated from quad-angle; no prices on it
 │   ├── favicon.svg
-│   ├── og-default.jpg            # generated placeholder
+│   ├── og-default.jpg            # generated from quad-angle; no prices on it
 │   └── robots.txt
 ├── src/
 │   ├── components/

@@ -25,7 +25,7 @@ const {
 const canonicalUrl = `${site.url}/blog/${slug}`;
 // `image` is a site-relative path (e.g. "/photos/x-1200.webp"); og:image and
 // share-intent URLs (Pinterest's `media` param) both need an absolute URL.
-const ogImage = image ? `${site.url}${image}` : `${site.url}/og-default.jpg`;
+const ogImage = image ? `${site.url}${image}` : `${site.url}/og-default.jpg?v=2`;
 
 const articleSchema = {
   '@context': 'https://schema.org',
