@@ -60,14 +60,14 @@ The fleet is a Kymco 300cc and a Yamaha 450cc, both fully automatic, and a semi-
 
 **Key features:**
 
-- Kymco, Honda and Yamaha quads, rented for 8 hours or by the day
+- Kymco, Honda and Yamaha quads, rented by the day or the week
 - Passenger seating and a locking cargo box on every quad
 - 4- and 5-seat side-by-sides and guided ATV tours
 - Free delivery and collection in Santa Teresa, Playa Carmen, Playa Hermosa, and Mal País
 - A helmet for every rider and basic liability insurance included
 - Controls walkthrough at delivery, local route advice, and roadside help if something fails on the road
 
-**Pricing:** $70 to $90 per 24 hours depending on the quad, or $60 to $80 for 8 hours, with 10% off every day for rentals over seven days, with full details on the [pricing page](/pricing). The refundable security deposit starts at $500. The quad arrives with a full tank and goes back full.
+**Pricing:** $70 to $90 per 24 hours depending on the quad (one day is the minimum), with 10% off every day for rentals over seven days, with full details on the [pricing page](/pricing). The refundable security deposit starts at $500. The quad arrives with a full tank and goes back full.
 
 **Ideal for:** Riders with a valid physical driver's licence who want a delivered ATV for several days of independent travel.
 

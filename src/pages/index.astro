@@ -11,7 +11,7 @@ import Photo from '../components/Photo.astro';
 import StatBand from '../components/StatBand.astro';
 import StickyCta from '../components/StickyCta.astro';
 import InfoCard from '../components/InfoCard.astro';
-import { site, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, utvFleet, atvTours } from '../data/site';
+import { site, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, utvFleet, utvFromRate, atvTours } from '../data/site';
 import TwoWheelsBlock from '../components/TwoWheelsBlock.astro';
 import { localBusinessSchema, websiteSchema, faqSchema, serviceSchema } from '../data/schema';
 
@@ -37,7 +37,7 @@ const faqs = [
   { q: 'Is fuel included?', a: 'The tank is full when you pick up and is expected to come back full. Fuel itself is not included in the rental price, but you always start with a full tank.' },
   { q: 'Are helmets included?', a: 'Yes. One helmet per rider, included with every rental.' },
   { q: 'Can I rent for a week?', a: 'Yes. Rentals over 7 days get 10% off the daily rate.' },
-  { q: 'Do you rent UTVs or side-by-sides?', a: `Yes. We rent 1000cc side-by-sides that seat 4 or 5 people, from $${Math.min(...utvFleet.map((u) => u.rate8h))} for 8 hours. Every ATV carries up to two riders, so a side-by-side is the easier option for families and groups.` },
+  { q: 'Do you rent UTVs or side-by-sides?', a: `Yes. We rent 1000cc side-by-sides that seat 4 or 5 people, from $${utvFromRate} a day. Every ATV carries up to two riders, so a side-by-side is the easier option for families and groups.` },
   { q: 'Do you offer guided ATV tours?', a: `Yes. A half-day guided tour to the Montezuma waterfalls costs $${atvTours[0].price} per ATV (1 or 2 riders), and a full-day tour to three waterfalls costs $${atvTours[1].price} per ATV.` },
   { q: 'What is the minimum age to rent an ATV?', a: 'You must be 18 or over to drive. Younger passengers can ride behind an adult driver, and youth helmets are available.' },
   { q: 'Do you offer airport shuttles to Santa Teresa?', a: 'Yes, we can help with that. Send us your flight details and hotel name on WhatsApp and we can help arrange a shuttle from San José or Liberia airport (or a pickup from the Paquera ferry or Tambor airstrip), then have your quad delivered when you arrive.' },
@@ -100,7 +100,7 @@ const bring = [
 
 <BaseLayout
   title="ATV Rental Santa Teresa, Costa Rica | Rent ATV Santa Teresa"
-  description={`ATV rental in Santa Teresa, Costa Rica. Rent a Kymco, Honda or Yamaha quad for 8 hours, a day or a week, from $${atvFromRate}/day, with helmets and free hotel delivery. Side-by-sides and guided tours too.`}
+  description={`ATV rental in Santa Teresa, Costa Rica. Rent a Kymco, Honda or Yamaha quad by the day or the week, from $${atvFromRate}/day, with helmets and free hotel delivery. Side-by-sides and guided tours too.`}
   schema={schema}
 >
   <Hero
@@ -114,7 +114,7 @@ const bring = [
     <StatBand
       stats={[
         { value: '300–450cc', label: 'Kymco, Honda & Yamaha' },
-        { value: '8h or 24h', label: 'Rent for the day or longer' },
+        { value: 'From 1 day', label: 'Rent by the day or the week' },
         { value: 'Locking box', label: 'On the back of every quad' },
         { value: '2 helmets', label: 'Provided with every rental' },
       ]}
@@ -159,7 +159,7 @@ const bring = [
             <Photo name={quad.photo} alt={quad.alt} />
           </div>
           <h3 class="mt-4 text-h4">{quad.name}</h3>
-          <p class="mt-1 text-body font-semibold text-ink-2">${quad.rate24h} per 24 hours · ${quad.rate8h} for 8 hours</p>
+          <p class="mt-1 text-body font-semibold text-ink-2">${quad.rate24h} per 24 hours</p>
           <p class="mt-2 flex-1 text-base text-muted">{quad.body}</p>
           <ul class="mt-4 flex flex-wrap gap-2">
             {quad.specs.map((spec) => (
@@ -184,7 +184,7 @@ const bring = [
         <caption class="sr-only">Comparison of the three ATV models available to rent in Santa Teresa</caption>
         <thead class="bg-surface text-body text-muted">
           <tr>
-            {['Quad', 'Best for', 'Gears', 'Riders', '8 hours', '24 hours'].map((h) => (
+            {['Quad', 'Best for', 'Gears', 'Riders', '24 hours'].map((h) => (
               <th scope="col" class="px-4 py-3 font-semibold">{h}</th>
             ))}
           </tr>
@@ -196,7 +196,6 @@ const bring = [
               <td class="px-4 py-3 text-muted">{row.bestFor}</td>
               <td class="px-4 py-3 text-muted">{row.transmission}</td>
               <td class="px-4 py-3 text-muted">1–2</td>
-              <td class="px-4 py-3 text-muted">${row.rate8h}</td>
               <td class="px-4 py-3 text-muted">${row.rate24h}</td>
             </tr>
           ))}
@@ -221,7 +220,7 @@ const bring = [
         <h3 class="mt-4 text-h4 group-hover:underline">UTV and side-by-side rentals</h3>
         <p class="mt-2 text-base text-muted">
           1000cc side-by-sides for 4 or 5 people with one driver, from
-          ${Math.min(...utvFleet.map((u) => u.rate8h))} for 8 hours. Easier than two quads for families and groups.
+          ${utvFromRate} a day. Easier than two quads for families and groups.
         </p>
         <span class="link-inline mt-3 text-base">See side-by-side rentals</span>
       </a>
@@ -290,7 +289,7 @@ const bring = [
     <SectionHeading eyebrow="Staying a while?" title="10% off rentals over a week" subtitle="Santa Teresa runs several kilometres along the coast, and many visitors stay for a week or longer. Longer rentals give you a better daily rate and make it easier to explore Santa Teresa and the surrounding areas without arranging transportation every day." />
     <div class="mt-8 grid gap-6 sm:grid-cols-3">
       {atvFleet.map((q) => (
-        <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={`$${atvDailyRate(q.rate24h, weeklyDiscount.minDays)}/day over 7 days · $${q.rate8h} for 8 hours`} />
+        <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={`$${atvDailyRate(q.rate24h, weeklyDiscount.minDays)}/day over 7 days`} />
       ))}
     </div>
     <p class="mt-6 text-base text-muted">One security deposit covers the whole rental period regardless of length. If your quad develops a fault during your rental, we will bring a replacement rather than leave you without transportation. Full rates on the <a href="/pricing" class="link-inline">pricing page</a>.</p>

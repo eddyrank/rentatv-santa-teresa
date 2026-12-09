@@ -7,11 +7,10 @@ import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Photo from '../components/Photo.astro';
-import { site, whatsappLink, utvFleet, atvFromRate } from '../data/site';
+import { site, whatsappLink, utvFleet, utvFromRate, atvFromRate } from '../data/site';
 import { serviceSchema, faqSchema } from '../data/schema';
 
 const url = `${site.url}/utv-rentals-santa-teresa`;
-const fromUtv8h = Math.min(...utvFleet.map((u) => u.rate8h));
 
 const faqs = [
   {
@@ -20,7 +19,7 @@ const faqs = [
   },
   {
     q: 'How much does a side-by-side rental cost in Santa Teresa?',
-    a: `The 4-seat side-by-side is $${utvFleet[0].rate8h} for 8 hours or $${utvFleet[0].rate24h} for 24 hours. The 5-seat side-by-side is $${utvFleet[1].rate8h} for 8 hours or $${utvFleet[1].rate24h} for 24 hours. Prices are per vehicle, not per person.`,
+    a: `The 4-seat side-by-side is $${utvFleet[0].rate24h} for 24 hours and the 5-seat side-by-side is $${utvFleet[1].rate24h} for 24 hours. Prices are per vehicle, not per person, and one day is the minimum rental.`,
   },
   {
     q: 'Do I need a licence to drive a UTV?',
@@ -39,11 +38,10 @@ const faqs = [
 const schema = [
   serviceSchema({
     name: 'UTV and side-by-side rental in Santa Teresa, Costa Rica',
-    description: `Rent a 1000cc side-by-side (UTV) for 4 or 5 people in Santa Teresa, Costa Rica, from $${fromUtv8h} for 8 hours.`,
+    description: `Rent a 1000cc side-by-side (UTV) for 4 or 5 people in Santa Teresa, Costa Rica, from $${utvFromRate} a day.`,
     url,
     serviceType: 'UTV rental',
     offers: utvFleet.flatMap((u) => [
-      { price: u.rate8h, description: `${u.name}, 8 hours` },
       { price: u.rate24h, description: `${u.name}, 24 hours` },
     ]),
   }),
@@ -53,11 +51,11 @@ const schema = [
 
 <BaseLayout
   title="UTV & Side-by-Side Rental Santa Teresa | Rent ATV Santa Teresa"
-  description={`Rent a 1000cc side-by-side (UTV) for 4 or 5 people in Santa Teresa, Costa Rica, from $${fromUtv8h} for 8 hours. One driver, the whole group together.`}
+  description={`Rent a 1000cc side-by-side (UTV) for 4 or 5 people in Santa Teresa, Costa Rica, from $${utvFromRate} a day. One driver, the whole group together.`}
   schema={schema}
   mobileBar={{
     title: 'Side-by-side rental',
-    detail: `From $${fromUtv8h} for 8 hours · 4 or 5 seats`,
+    detail: `From $${utvFromRate}/day · 4 or 5 seats`,
     message: "Hi! I'd like to rent a side-by-side (UTV) in Santa Teresa.",
   }}
 >
@@ -75,7 +73,7 @@ const schema = [
         <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-hairline pt-6">
           <div>
             <dt class="text-body text-muted">From</dt>
-            <dd class="stat-num">${fromUtv8h}<span class="text-h4 font-normal text-muted">/8h</span></dd>
+            <dd class="stat-num">${utvFromRate}<span class="text-h4 font-normal text-muted">/day</span></dd>
           </div>
           <div>
             <dt class="text-body text-muted">Seats</dt>
@@ -105,7 +103,7 @@ const schema = [
             <Photo name={u.photo} alt={u.alt} sizes="(min-width: 768px) 50vw, 100vw" />
           </div>
           <h3 class="mt-4 text-h4">{u.model} {u.name}</h3>
-          <p class="mt-1 text-base text-muted">{u.engine} · seats {u.seats} · ${u.rate8h} for 8 hours · ${u.rate24h} for 24 hours</p>
+          <p class="mt-1 text-base text-muted">{u.engine} · seats {u.seats} · ${u.rate24h} per 24 hours</p>
         </article>
       ))}
     </div>
@@ -114,7 +112,7 @@ const schema = [
         <caption class="sr-only">Side-by-side (UTV) rental rates in Santa Teresa</caption>
         <thead class="bg-surface text-body text-muted">
           <tr>
-            {['Side-by-side', 'Engine', 'Seats', '8 hours', '24 hours'].map((h) => (
+            {['Side-by-side', 'Engine', 'Seats', '24 hours'].map((h) => (
               <th scope="col" class="px-4 py-3 font-semibold">{h}</th>
             ))}
           </tr>
@@ -125,7 +123,6 @@ const schema = [
               <th scope="row" class="px-4 py-3 font-semibold text-ink-2">{u.model} {u.seats}-seat</th>
               <td class="px-4 py-3 text-muted">{u.engine}</td>
               <td class="px-4 py-3 text-muted">{u.seats} people</td>
-              <td class="px-4 py-3 text-muted">${u.rate8h}</td>
               <td class="px-4 py-3"><span class="font-semibold text-ink-2">${u.rate24h}</span></td>
             </tr>
           ))}
@@ -133,7 +130,7 @@ const schema = [
       </table>
     </div>
     <div class="mt-8 grid gap-6 sm:grid-cols-3">
-      <InfoCard label="From" value={`$${fromUtv8h}`} detail="for 8 hours" />
+      <InfoCard label="From" value={`$${utvFromRate}`} detail="per 24 hours" />
       <InfoCard label="Seats" value="4 or 5" detail="One licensed driver" />
       <InfoCard label="Engine" value="1000cc" detail="Both side-by-sides" />
     </div>

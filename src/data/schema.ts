@@ -80,7 +80,7 @@ export function fleetOffersSchema(url: string) {
         url,
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        description: `${model.transmission} ${model.name} ATV, rented for 8 hours ($${model.rate8h}) or by the 24-hour day.`,
+        description: `${model.transmission} ${model.name} ATV, rented by the 24-hour day ($${model.rate24h}), one day minimum.`,
         image: `${site.url}/photos/${model.photo}-1200.webp`,
         // No itemOffered: Google read the nested per-model entity as a Product
         // missing offers/review/aggregateRating (Search Console, Oct 2026).

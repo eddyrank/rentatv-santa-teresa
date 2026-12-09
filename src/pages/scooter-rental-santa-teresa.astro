@@ -25,7 +25,7 @@ const message = "Hi! I'd like to rent a scooter in Santa Teresa.";
 const faqs = [
   {
     q: 'How much does it cost to rent a scooter in Santa Teresa?',
-    a: `A Honda Navi scooter is $${navi.rate8h} for 8 hours or $${navi.rate24h} for 24 hours. The Honda XR 150 is $${xr.rate8h} / $${xr.rate24h}, and the Honda CRF 250 and 300 dirt bikes are $${crf.rate8h} / $${crf.rate24h}. Fuel is not included: the bike comes with a full tank and goes back full.`,
+    a: `A Honda Navi scooter is $${navi.rate24h} for 24 hours. The Honda XR 150 is $${xr.rate24h} a day, and the Honda CRF 250 and 300 dirt bikes are $${crf.rate24h} a day. One day is the minimum rental. Fuel is not included: the bike comes with a full tank and goes back full.`,
   },
   {
     q: 'What licence do I need to rent a scooter in Costa Rica?',
@@ -52,11 +52,10 @@ const faqs = [
 const schema = [
   serviceSchema({
     name: 'Scooter and motorcycle rental in Santa Teresa, Costa Rica',
-    description: `Rent a Honda Navi scooter in Santa Teresa, Costa Rica, from $${bikeFromRate} for 8 hours, or a Honda XR 150 or CRF 250/300 dirt bike.`,
+    description: `Rent a Honda Navi scooter in Santa Teresa, Costa Rica, from $${bikeFromRate} a day, or a Honda XR 150 or CRF 250/300 dirt bike.`,
     url,
     serviceType: 'Scooter rental',
     offers: bikeFleet.flatMap((b) => [
-      { price: b.rate8h, description: `${b.name} ${b.engine} ${b.type.toLowerCase()}, 8 hours` },
       { price: b.rate24h, description: `${b.name} ${b.engine} ${b.type.toLowerCase()}, 24 hours` },
     ]),
   }),
@@ -79,7 +78,7 @@ const conditions = [
   schema={schema}
   mobileBar={{
     title: 'Scooter rental',
-    detail: `From $${bikeFromRate} for 8 hours · Honda Navi`,
+    detail: `From $${bikeFromRate}/day · Honda Navi`,
     message,
   }}
 >
@@ -101,7 +100,7 @@ const conditions = [
         <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-hairline pt-6">
           <div>
             <dt class="text-body text-muted">From</dt>
-            <dd class="stat-num">${bikeFromRate}<span class="text-h4 font-normal text-muted">/8h</span></dd>
+            <dd class="stat-num">${bikeFromRate}<span class="text-h4 font-normal text-muted">/day</span></dd>
           </div>
           <div>
             <dt class="text-body text-muted">Bikes</dt>
@@ -133,7 +132,7 @@ const conditions = [
         </div>
         <p class="eyebrow">Most popular · Automatic</p>
         <h3 class="mt-2 text-h4">Honda Navi 110cc scooter</h3>
-        <p class="mt-1 text-base font-semibold text-ink-2">${navi.rate8h} for 8 hours · ${navi.rate24h} for 24 hours</p>
+        <p class="mt-1 text-base font-semibold text-ink-2">${navi.rate24h} per 24 hours</p>
         <p class="mt-4 text-base text-muted">
           The one most people pick. No gears and no clutch: twist the throttle to go and brake with
           the two hand levers, like a bicycle. It sits low, so most riders can put both feet flat on the
@@ -147,7 +146,7 @@ const conditions = [
         </div>
         <p class="eyebrow">Step up · Manual, 5 gears</p>
         <h3 class="mt-2 text-h4">Honda XR 150cc</h3>
-        <p class="mt-1 text-base font-semibold text-ink-2">${xr.rate8h} for 8 hours · ${xr.rate24h} for 24 hours</p>
+        <p class="mt-1 text-base font-semibold text-ink-2">${xr.rate24h} per 24 hours</p>
         <p class="mt-4 text-base text-muted">
           A small dual-sport bike: road-legal, but made for dirt. Bigger wheels, more ground clearance and
           longer suspension make potholes and loose gravel feel much calmer than on a scooter. It has gears
@@ -168,7 +167,7 @@ const conditions = [
         </figure>
         <p class="eyebrow">Experienced riders · Manual</p>
         <h3 class="mt-2 text-h4">Honda CRF 250cc and 300cc</h3>
-        <p class="mt-1 text-base font-semibold text-ink-2">${crf.rate8h} for 8 hours · ${crf.rate24h} for 24 hours</p>
+        <p class="mt-1 text-base font-semibold text-ink-2">${crf.rate24h} per 24 hours</p>
         <p class="mt-4 text-base text-muted">
           Full-size dirt bikes, tall and powerful, built for steep climbs and rough tracks. If you already
           ride off-road at home, these are the bikes for the hill roads above Santa Teresa and Mal País.
@@ -186,7 +185,7 @@ const conditions = [
         <caption class="sr-only">Scooter and motorbike rental rates in Santa Teresa</caption>
         <thead class="bg-surface text-body text-muted">
           <tr>
-            {['Bike', 'Type', 'Gears', '8 hours', '24 hours'].map((h) => (
+            {['Bike', 'Type', 'Gears', '24 hours'].map((h) => (
               <th scope="col" class="px-4 py-3 font-semibold">{h}</th>
             ))}
           </tr>
@@ -197,7 +196,6 @@ const conditions = [
               <th scope="row" class="px-4 py-3 font-semibold text-ink-2">{b.name} {b.engine}</th>
               <td class="px-4 py-3 text-muted">{b.type}</td>
               <td class="px-4 py-3 text-muted">{b.gears}</td>
-              <td class="px-4 py-3 text-muted">${b.rate8h}</td>
               <td class="px-4 py-3"><span class="font-semibold text-ink-2">${b.rate24h}</span></td>
             </tr>
           ))}

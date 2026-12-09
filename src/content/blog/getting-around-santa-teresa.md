@@ -60,7 +60,7 @@ Some visitors [rent a car](/blog/atv-vs-rental-car-in-santa-teresa-how-to-choose
 
 ### Renting a scooter or motorbike
 
-If you ride alone and mostly stick to the paved main road, a scooter is the cheapest way to have your own wheels. A [scooter rental in Santa Teresa](/scooter-rental-santa-teresa) starts at $45 for 8 hours on a fully automatic Honda Navi, and it parks anywhere. Two catches: you need a valid scooter or motorcycle licence, and a scooter is far less stable than a quad on the side roads once the green-season mud arrives.
+If you ride alone and mostly stick to the paved main road, a scooter is the cheapest way to have your own wheels. A [scooter rental in Santa Teresa](/scooter-rental-santa-teresa) starts at $55 a day on a fully automatic Honda Navi, and it parks anywhere. Two catches: you need a valid scooter or motorcycle licence, and a scooter is far less stable than a quad on the side roads once the green-season mud arrives.
 
 ### Renting an ATV
 

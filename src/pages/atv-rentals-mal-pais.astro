@@ -138,7 +138,7 @@ const routeStops = [
           {[
             'Kymco, Honda & Yamaha fleet',
             '300–450cc',
-            '8h or 24h rentals',
+            'Daily & weekly rentals',
             'Locking cargo box',
             'Free delivery to Mal País',
             'Helmets included',
@@ -253,7 +253,7 @@ const routeStops = [
     <SectionHeading eyebrow="Staying a while?" title="10% off rentals over a week" subtitle="Many visitors choose Mal País specifically to stay put for a week or longer. If you're here for several days, renting day by day adds up fast, and a longer rental means you always have a way to reach Santa Teresa without arranging transportation every time." />
     <div class="mt-8 grid gap-6 sm:grid-cols-3">
       {atvFleet.map((q) => (
-        <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={`$${atvDailyRate(q.rate24h, weeklyDiscount.minDays)}/day over 7 days · $${q.rate8h} for 8 hours`} />
+        <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={`$${atvDailyRate(q.rate24h, weeklyDiscount.minDays)}/day over 7 days`} />
       ))}
     </div>
     <p class="mt-6 text-base text-muted">One security deposit covers the whole rental period regardless of length. If your quad develops a fault during your rental, we will bring a replacement rather than leave you without transportation. Full rates on the <a href="/pricing" class="link-inline">pricing page</a>.</p>

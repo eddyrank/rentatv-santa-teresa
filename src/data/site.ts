@@ -64,8 +64,9 @@ export const site = {
 
 /**
  * ATV fleet and rates, per quad (not per person), from the operator's 2026
- * price sheet. Rates differ by machine: 8-hour and 24-hour. Rentals longer
- * than 7 days get `weeklyDiscount` off every 24-hour day. Home page, pricing
+ * price sheet. Rates differ by machine and are per 24-hour day: there is no
+ * shorter rental, one day is the minimum. Rentals longer than 7 days get
+ * `weeklyDiscount` off every 24-hour day. Home page, pricing
  * page, booking widget and the Offer schema all read these, so change a rate
  * here and nowhere else. Never name the operator on the site.
  */
@@ -77,7 +78,6 @@ export const atvFleet = [
     name: 'Kymco 300cc',
     engine: '300cc',
     transmission: 'Fully automatic',
-    rate8h: 60,
     rate24h: 70,
     bestFor: 'First-time riders and easy days on the coast road',
     photo: 'fleet-kymco-front',
@@ -88,7 +88,6 @@ export const atvFleet = [
     name: 'Honda 420cc',
     engine: '420cc',
     transmission: 'Semi-automatic',
-    rate8h: 70,
     rate24h: 80,
     bestFor: 'Riders who want more power and are happy to shift with their foot',
     photo: 'fleet-honda-side',
@@ -99,7 +98,6 @@ export const atvFleet = [
     name: 'Yamaha 450cc',
     engine: '450cc',
     transmission: 'Fully automatic',
-    rate8h: 80,
     rate24h: 90,
     bestFor: 'Hill roads, Manzanillo and green-season mud',
     photo: 'fleet-yamaha-front',
@@ -115,17 +113,20 @@ export function atvDailyRate(rate24h: number, days: number) {
   return days >= weeklyDiscount.minDays ? Math.round(rate24h * (1 - weeklyDiscount.percent / 100)) : rate24h;
 }
 
-/** Side-by-sides (UTVs), from the same price sheet. */
+/** Side-by-sides (UTVs), from the same price sheet. Per 24-hour day. */
 export const utvFleet = [
   {
-    id: 'utv4', name: '4-seat side-by-side', model: 'Yamaha', engine: '1000cc', seats: 4, rate8h: 200, rate24h: 250,
+    id: 'utv4', name: '4-seat side-by-side', model: 'Yamaha', engine: '1000cc', seats: 4, rate24h: 250,
     photo: 'utv-4-seat', alt: 'Green Yamaha 1000cc 4-seat side-by-side (UTV) for rent in Santa Teresa',
   },
   {
-    id: 'utv5', name: '5-seat side-by-side', model: 'Honda Pioneer', engine: '1000cc', seats: 5, rate8h: 180, rate24h: 230,
+    id: 'utv5', name: '5-seat side-by-side', model: 'Honda Pioneer', engine: '1000cc', seats: 5, rate24h: 230,
     photo: 'utv-5-seat', alt: 'Dark green Honda Pioneer 1000cc 5-seat side-by-side (UTV) for rent in Santa Teresa',
   },
 ];
+
+/** Cheapest 24-hour side-by-side rate: the "from $X/day" figure. */
+export const utvFromRate = Math.min(...utvFleet.map((u) => u.rate24h));
 
 /**
  * Scooter and motorbikes, from the same price sheet. Every bike needs a valid
@@ -137,32 +138,32 @@ export const bikeLicence = 'a valid scooter or motorcycle licence';
 export const bikeFleet = [
   {
     id: 'navi', name: 'Honda Navi', engine: '110cc', type: 'Scooter', gears: 'Automatic',
-    rate8h: 45, rate24h: 55,
+    rate24h: 55,
     bestFor: 'Beginners, the beach, dinner and the supermarket',
     photo: 'bike-navi-jungle', alt: 'Green Honda Navi 110cc scooter with a side surf rack, parked on a sandy track in Santa Teresa',
   },
   {
     id: 'xr150', name: 'Honda XR', engine: '150cc', type: 'Dual-sport', gears: 'Manual',
-    rate8h: 60, rate24h: 70,
+    rate24h: 70,
     bestFor: 'Riders with some manual experience heading onto the dirt roads',
     photo: 'bike-xr150-sq', alt: 'Black Honda XR 150cc dual-sport motorbike for rent in Santa Teresa',
   },
   {
     id: 'crf250', name: 'Honda CRF', engine: '250cc', type: 'Dirt bike', gears: 'Manual',
-    rate8h: 70, rate24h: 80,
+    rate24h: 80,
     bestFor: 'Experienced off-road riders, hill roads and rough tracks',
     photo: 'bike-crf250-sq', alt: 'Red and white Honda CRF 250cc dirt bike for rent in Santa Teresa',
   },
   {
     id: 'crf300', name: 'Honda CRF', engine: '300cc', type: 'Dirt bike', gears: 'Manual',
-    rate8h: 70, rate24h: 80,
+    rate24h: 80,
     bestFor: 'Experienced off-road riders who want the extra power',
     photo: 'bike-crf250-sq', alt: 'Red and white Honda CRF dirt bike, the model we rent in Santa Teresa',
   },
 ];
 
-/** Cheapest 8-hour bike rate: the "from $X" figure. */
-export const bikeFromRate = Math.min(...bikeFleet.map((b) => b.rate8h));
+/** Cheapest 24-hour bike rate: the "from $X/day" figure. */
+export const bikeFromRate = Math.min(...bikeFleet.map((b) => b.rate24h));
 
 /** Guided ATV tours. Price is per ATV, 1 or 2 riders. */
 export const atvTours = [

@@ -5,7 +5,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
-import { site, whatsappLink, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, bikeFromRate } from '../data/site';
+import { site, whatsappLink, atvFleet, atvFromRate, atvDailyRate, weeklyDiscount, bikeFromRate, utvFromRate } from '../data/site';
 import { fleetOffersSchema, faqSchema } from '../data/schema';
 import BookingWidget from '../components/BookingWidget.astro';
 
@@ -86,7 +86,7 @@ const extras = [
 
 <BaseLayout
   title="ATV Rental Prices Santa Teresa (2026) | Rent ATV Santa Teresa"
-  description={`What an ATV rental costs in Santa Teresa, Costa Rica in 2026: from $${atvFromRate}/day by quad, 8-hour rates, ${weeklyDiscount.percent}% off over 7 days, the $500 deposit explained, plus side-by-side and tour prices.`}
+  description={`What an ATV rental costs in Santa Teresa, Costa Rica in 2026: from $${atvFromRate}/day by quad, ${weeklyDiscount.percent}% off over 7 days, the $500 deposit explained, plus side-by-side and tour prices.`}
   schema={schema}
   mobileBar={{ message: "Hi! I was checking your pricing page and I'd like to rent an ATV in Santa Teresa." }}
 >
@@ -110,7 +110,6 @@ const extras = [
         <thead>
           <tr class="border-b border-hairline">
             <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">Quad</th>
-            <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">8 hours</th>
             <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">24 hours</th>
             <th scope="col" class="py-3 text-body font-semibold text-muted">Per day, over 7 days</th>
           </tr>
@@ -122,7 +121,6 @@ const extras = [
                 {q.name}
                 <span class="block text-body text-muted">{q.transmission}</span>
               </th>
-              <td class="py-4 pr-4 text-muted">${q.rate8h}</td>
               <td class="py-4 pr-4"><span class="text-h4 font-semibold text-ink-2">${q.rate24h}</span></td>
               <td class="py-4 text-muted">${atvDailyRate(q.rate24h, weeklyDiscount.minDays)}</td>
             </tr>
@@ -132,13 +130,14 @@ const extras = [
     </div>
 
     <p class="mt-6 text-base text-muted">
-      The security deposit, from $500, also varies by quad. See the fleet and
+      Every rental is by the 24-hour day, so one day is the minimum. The
+      security deposit, from $500, also varies by quad. See the fleet and
       what comes with each rental on the
       <a href="/" class="link-inline">ATV rental in Santa Teresa</a> page. Need
       room for more people? <a href="/utv-rentals-santa-teresa" class="link-inline">Side-by-side rentals</a> start
-      at $180 for 8 hours, and <a href="/atv-tours-santa-teresa" class="link-inline">guided ATV tours</a> start at $180 per ATV.
+      at ${utvFromRate} a day, and <a href="/atv-tours-santa-teresa" class="link-inline">guided ATV tours</a> start at $180 per ATV.
       Riding solo? <a href="/scooter-rental-santa-teresa" class="link-inline">Scooter and motorbike rentals</a> start
-      at ${bikeFromRate} for 8 hours.
+      at ${bikeFromRate} a day.
     </p>
   </section>
 
