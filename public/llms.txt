@@ -22,6 +22,7 @@ Rent ATV Santa Teresa is a booking service that connects riders with independent
 - Honda 420cc ATV, semi-automatic: $80 for 24 hours.
 - Yamaha 450cc ATV, fully automatic: $90 for 24 hours.
 - ATV rates are per 24-hour day, the same however long you rent.
+- A 50% deposit is charged when you reserve to secure your dates; the balance is paid at pickup (cash in colones or US dollars, or card).
 - Yamaha 1000cc 4-seat side-by-side: $250 for 24 hours.
 - Honda Pioneer 1000cc 5-seat side-by-side: $230 for 24 hours.
 - Honda Navi 110cc scooter, automatic: $55 for 24 hours.
