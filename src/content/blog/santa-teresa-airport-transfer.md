@@ -86,10 +86,10 @@ However you get here, [getting around once you arrive](/blog/getting-around-sant
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
-    src="/photos/fleet-canam-side-1200.webp"
-    srcset="/photos/fleet-canam-side-800.webp 800w, /photos/fleet-canam-side-1200.webp 1200w"
+    src="/photos/fleet-kymco-front-1200.webp"
+    srcset="/photos/fleet-kymco-front-800.webp 800w, /photos/fleet-kymco-front-1200.webp 1200w"
     sizes="(min-width: 1024px) 700px, 100vw"
-    alt="A red Can-Am ATV with a rear cargo box, part of the rental fleet available once you arrive in Santa Teresa"
+    alt="A red quad with a rear cargo box parked on a sandy track under the trees, the kind of ATV you can have delivered once you arrive in Santa Teresa"
     width="1200"
     height="900"
     loading="lazy"
