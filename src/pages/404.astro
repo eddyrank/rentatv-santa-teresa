@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { whatsappLink } from '../data/site';
+import { site, whatsappLink } from '../data/site';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 ---
 
@@ -10,14 +10,52 @@ import WhatsAppIcon from '../components/WhatsAppIcon.astro';
   robots="noindex, nofollow"
 >
   <section class="page-x section-y">
-    <div class="mx-auto max-w-lg py-12 text-center">
+    <div class="mx-auto max-w-2xl py-12 text-center">
       <h1 class="text-h2 sm:text-h1">Page not found</h1>
-      <p class="mt-4 text-lead text-muted">
-        The page you are looking for does not exist or has been moved. Everything
-        below will get you back on the road.
+      <p class="mx-auto mt-4 max-w-lg text-lead text-muted">
+        The page you are looking for does not exist or has been moved. While
+        you're here, try the road out front: tap to jump the potholes.
       </p>
 
-      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <!-- Pothole game. Plain canvas + inline script, ~2-3 KB gzipped, only on
+           this page. Nothing moves until the visitor taps, and the loop stops
+           on game over or when the tab is hidden. -->
+      <div class="mt-8 overflow-hidden rounded-media bg-sand shadow-card">
+        <canvas
+          id="road-game"
+          class="block w-full cursor-pointer"
+          style="aspect-ratio: 520 / 200; touch-action: manipulation;"
+          tabindex="0"
+          role="img"
+          aria-label="Mini-game: an ATV on a dirt road. Press Space or tap to jump over potholes, puddles, rocks and iguanas."
+          data-wa={`https://wa.me/${site.whatsappNumber}`}
+        ></canvas>
+      </div>
+      <p id="game-status" class="sr-only" aria-live="polite"></p>
+
+      <div id="game-over" class="mt-6" hidden>
+        <p id="game-msg" class="text-lead font-semibold text-ink-2"></p>
+        <p class="mx-auto mt-2 max-w-lg text-muted">
+          The real roads around Santa Teresa are dirt, potholes included. Rent
+          something built for them.
+        </p>
+        <div class="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            id="game-wa"
+            href={whatsappLink()}
+            data-cta="404_game"
+            class="btn-primary"
+            rel="noopener"
+            target="_blank"
+          >
+            <WhatsAppIcon class="h-4 w-4" />
+            Rent an ATV
+          </a>
+          <button id="game-again" type="button" class="btn-outline">Ride again</button>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a href="/" class="btn-primary">Back to homepage</a>
         <a href={whatsappLink()} data-cta="404_page" class="btn-secondary" rel="noopener" target="_blank">
           <WhatsAppIcon class="h-4 w-4" />
@@ -34,3 +72,241 @@ import WhatsAppIcon from '../components/WhatsAppIcon.astro';
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    var cv = document.getElementById('road-game');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var $ = function (id) { return document.getElementById(id); };
+    var panel = $('game-over'), msgEl = $('game-msg'), live = $('game-status'), waEl = $('game-wa');
+    var WA = cv.dataset.wa;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W = 520, H = 200, G = 166, AX = 60;
+    var GRAV = 2000, JUMP = 640;
+    var state = 'ready', atv, obs, dust, palms, dist, speed, gap, sign, last = 0, raf = 0, buffer = 0, overAt = 0, wheel = 0;
+    var best = 0;
+    try { best = +localStorage.getItem('rentatv404best') || 0; } catch (e) {}
+
+    var NAMES = {
+      pothole: 'Swallowed by a pothole',
+      puddle: 'Stuck in a mud puddle',
+      rock: 'Rock. Classic dirt road',
+      iguana: 'The iguana had right of way'
+    };
+
+    function reset() {
+      atv = { y: 0, vy: 0 };
+      obs = []; dust = [];
+      palms = [{ x: 40, s: 1 }, { x: 230, s: 0.8 }, { x: 420, s: 1.1 }];
+      dist = 0; speed = 260; gap = 320; sign = 1; wheel = 0;
+    }
+
+    function size() {
+      var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      if (!r.width) return;
+      cv.width = Math.round(r.width * d);
+      cv.height = Math.round(r.width * (H / W) * d);
+      var k = cv.width / W;
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      draw();
+    }
+
+    function spawn() {
+      var m = dist / 10, pool = ['pothole', 'pothole', 'rock'];
+      if (m > 60) pool.push('iguana');
+      if (m > 120) pool.push('puddle');
+      var t = pool[(Math.random() * pool.length) | 0];
+      var w = t === 'pothole' ? 34 + Math.random() * 18 : t === 'puddle' ? 60 + Math.random() * 20 : t === 'rock' ? 22 : 34;
+      var h = t === 'rock' ? 18 : t === 'iguana' ? 12 : 0;
+      obs.push({ t: t, x: W + 10, w: w, h: h });
+    }
+
+    function jump() { atv.vy = JUMP; atv.y = 0.01; buffer = 0; }
+
+    function update(dt) {
+      var dx = speed * dt;
+      dist += dx;
+      speed = Math.min(560, 260 + dist / 40);
+      wheel += dx / 11;
+
+      if (atv.y > 0) {
+        atv.vy -= GRAV * dt;
+        atv.y += atv.vy * dt;
+        if (atv.y <= 0) { atv.y = 0; atv.vy = 0; if (buffer > 0) jump(); }
+      }
+      buffer -= dt;
+
+      gap -= dx;
+      if (gap <= 0) { spawn(); gap = speed * (0.85 + Math.random()) + 40; }
+      if (dist / 5000 >= sign) { obs.push({ t: 'sign', x: W + 10, w: 0, h: 0, n: sign * 500 }); sign++; }
+
+      for (var i = obs.length - 1; i >= 0; i--) {
+        var o = obs[i];
+        o.x -= dx;
+        if (o.x + o.w < -60) { obs.splice(i, 1); continue; }
+        if (o.t === 'sign') continue;
+        if (o.h === 0) {
+          var a = AX + 11, b = AX + 45, l = o.x + 7, r = o.x + o.w - 7;
+          if (atv.y < 3 && ((a > l && a < r) || (b > l && b < r))) return crash(o.t);
+        } else if (atv.y < o.h - 3 && AX + 52 > o.x + 3 && AX + 6 < o.x + o.w - 3) {
+          return crash(o.t);
+        }
+      }
+
+      for (var p = 0; p < palms.length; p++) {
+        palms[p].x -= dx * 0.25;
+        if (palms[p].x < -50) { palms[p].x = W + 30 + Math.random() * 80; palms[p].s = 0.75 + Math.random() * 0.4; }
+      }
+
+      if (!calm) {
+        if (atv.y === 0 && dust.length < 30 && Math.random() < 0.6)
+          dust.push({ x: AX + 2, y: G - 3, vx: -40 - Math.random() * 60, vy: -20 - Math.random() * 30, l: 1 });
+        for (var j = dust.length - 1; j >= 0; j--) {
+          var q = dust[j];
+          q.x += (q.vx - speed * 0.3) * dt; q.y += q.vy * dt; q.l -= dt * 1.8;
+          if (q.l <= 0) dust.splice(j, 1);
+        }
+      }
+    }
+
+    function ellipse(x, y, rx, ry, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill(); }
+    function line(x1, y1, x2, y2, w, c) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+
+    function palm(x, s) {
+      var top = G - 78 * s, tx = x + 10 * s;
+      ctx.strokeStyle = '#14382E'; ctx.lineWidth = 4 * s; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, G); ctx.quadraticCurveTo(x + 2 * s, G - 40 * s, tx, top); ctx.stroke();
+      ctx.lineWidth = 4 * s;
+      for (var k = -2; k <= 2; k++) {
+        ctx.beginPath(); ctx.moveTo(tx, top);
+        ctx.quadraticCurveTo(tx + k * 14 * s, top - 14 * s, tx + k * 22 * s, top + (8 + Math.abs(k) * 4) * s);
+        ctx.stroke();
+      }
+    }
+
+    function drawAtv() {
+      var base = G - atv.y, wy = base - 11;
+      ctx.save();
+      if (!calm && atv.y > 0) { ctx.translate(AX + 28, wy); ctx.rotate(-atv.vy * 0.00025); ctx.translate(-AX - 28, -wy); }
+      [AX + 11, AX + 45].forEach(function (cx) {
+        ellipse(cx, wy, 11, 11, '#222222');
+        ellipse(cx, wy, 4, 4, '#9A9A9A');
+        line(cx - Math.cos(wheel) * 8, wy - Math.sin(wheel) * 8, cx + Math.cos(wheel) * 8, wy + Math.sin(wheel) * 8, 2, '#555555');
+      });
+      ctx.fillStyle = '#D6262B';
+      ctx.beginPath();
+      ctx.moveTo(AX - 2, base - 16); ctx.lineTo(AX + 58, base - 16);
+      ctx.lineTo(AX + 54, base - 27); ctx.lineTo(AX + 2, base - 27); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#222222'; ctx.fillRect(AX + 16, base - 32, 18, 5);
+      line(AX + 41, base - 27, AX + 45, base - 40, 3, '#222222');
+      line(AX + 26, base - 32, AX + 30, base - 50, 7, '#0E2B24');
+      line(AX + 30, base - 46, AX + 45, base - 40, 4, '#0E2B24');
+      line(AX + 27, base - 32, AX + 37, base - 23, 5, '#0E2B24');
+      ellipse(AX + 31, base - 56, 7, 7, '#222222');
+      ctx.restore();
+    }
+
+    function drawObs(o) {
+      var cx = o.x + o.w / 2;
+      if (o.t === 'pothole') { ellipse(cx, G + 2, o.w / 2, 7, '#5B4430'); ellipse(cx, G + 4, o.w / 2 - 5, 4, '#3E2E20'); }
+      else if (o.t === 'puddle') { ellipse(cx, G + 2, o.w / 2, 6, '#6F7F78'); ellipse(cx - 6, G + 1, o.w / 5, 1.5, '#A9B8B1'); }
+      else if (o.t === 'rock') {
+        ctx.fillStyle = '#8A8580'; ctx.beginPath();
+        ctx.moveTo(o.x, G); ctx.lineTo(o.x + 4, G - 13); ctx.lineTo(o.x + 12, G - 18);
+        ctx.lineTo(o.x + 20, G - 10); ctx.lineTo(o.x + 22, G); ctx.closePath(); ctx.fill();
+      } else if (o.t === 'iguana') {
+        line(o.x - 14, G - 2, o.x + 4, G - 4, 2, '#3E7D3A');
+        ellipse(o.x + 16, G - 5, 12, 5, '#4C8F43');
+        ellipse(o.x + 30, G - 8, 5, 4, '#4C8F43');
+        line(o.x + 9, G - 2, o.x + 7, G, 2, '#3E7D3A'); line(o.x + 23, G - 2, o.x + 25, G, 2, '#3E7D3A');
+        ctx.fillStyle = '#3E7D3A';
+        for (var s = 0; s < 4; s++) ctx.fillRect(o.x + 8 + s * 5, G - 12, 2, 3);
+      } else if (o.t === 'sign') {
+        line(o.x, G, o.x, G - 34, 3, '#6B4F35');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(o.x - 24, G - 50, 48, 18);
+        ctx.fillStyle = '#222222'; ctx.font = '600 11px system-ui,-apple-system,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(o.n + ' m', o.x, G - 37);
+      }
+    }
+
+    function label(t, y) {
+      ctx.font = '600 15px system-ui,-apple-system,sans-serif'; ctx.textAlign = 'center';
+      var w = ctx.measureText(t).width + 28;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(W / 2 - w / 2, y - 22, w, 34, 17) : ctx.rect(W / 2 - w / 2, y - 22, w, 34); ctx.fill();
+      ctx.fillStyle = '#222222'; ctx.fillText(t, W / 2, y);
+    }
+
+    function draw() {
+      ctx.fillStyle = '#F3E8D8'; ctx.fillRect(0, 0, W, H);
+      ellipse(440, 58, 26, 26, 'rgba(240,176,80,0.45)');
+      palms.forEach(function (p) { palm(p.x, p.s); });
+      ctx.fillStyle = '#C9A27A'; ctx.fillRect(0, G, W, H - G);
+      ctx.fillStyle = '#B08A63';
+      for (var i = 0; i < 14; i++) {
+        var x = (((i * 61 - dist * 1) % (W + 40)) + W + 40) % (W + 40) - 20;
+        ctx.fillRect(x, G + 10 + ((i * 7) % 22), 4 + (i % 3) * 2, 2);
+      }
+      obs.forEach(drawObs);
+      dust.forEach(function (q) { ellipse(q.x, q.y, 3 + (1 - q.l) * 4, 3 + (1 - q.l) * 4, 'rgba(176,138,99,' + q.l * 0.5 + ')'); });
+      drawAtv();
+
+      ctx.font = '600 13px system-ui,-apple-system,sans-serif'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#222222'; ctx.fillText(Math.floor(dist / 10) + ' m', W - 14, 24);
+      if (best) { ctx.fillStyle = '#6C6C6C'; ctx.fillText('Best ' + best + ' m', W - 14, 42); }
+
+      if (state === 'ready') label('Tap or press Space to ride', 92);
+      else if (state === 'pause') label('Paused. Tap to keep riding', 92);
+      else if (state === 'over') label('Game over', 92);
+    }
+
+    function loop(t) {
+      var dt = Math.min(0.033, (t - last) / 1000);
+      last = t;
+      update(dt);
+      draw();
+      if (state === 'play') raf = requestAnimationFrame(loop);
+    }
+
+    function run() { state = 'play'; last = performance.now(); raf = requestAnimationFrame(loop); }
+
+    function start() {
+      reset(); panel.hidden = true; live.textContent = 'Riding. Press Space or tap to jump.';
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'game_404', game_action: 'start' });
+      run();
+    }
+
+    function crash(type) {
+      state = 'over'; overAt = performance.now(); cancelAnimationFrame(raf);
+      var m = Math.floor(dist / 10), rec = m > best;
+      if (rec) { best = m; try { localStorage.setItem('rentatv404best', m); } catch (e) {} }
+      draw();
+      msgEl.textContent = NAMES[type] + ' at ' + m + ' m.' + (rec && m > 0 ? ' New best!' : '');
+      live.textContent = msgEl.textContent;
+      waEl.href = WA + '?text=' + encodeURIComponent('Hi! I just rode ' + m + ' m in the pothole game on your site. I\'d like to rent an ATV in Santa Teresa.');
+      panel.hidden = false;
+      window.dataLayer.push({ event: 'game_404', game_action: 'over', game_score: m });
+    }
+
+    function press() {
+      if (state === 'play') { if (atv.y === 0) jump(); else buffer = 0.12; }
+      else if (state === 'pause') run();
+      else if (state === 'ready' || performance.now() - overAt > 500) start();
+    }
+
+    cv.addEventListener('pointerdown', function (e) { e.preventDefault(); cv.focus({ preventScroll: true }); press(); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.code === 'Space' || e.code === 'ArrowUp') && (state === 'play' || document.activeElement === cv)) { e.preventDefault(); press(); }
+    });
+    $('game-again').addEventListener('click', function () { cv.focus({ preventScroll: true }); start(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && state === 'play') { state = 'pause'; cancelAnimationFrame(raf); draw(); }
+    });
+    window.addEventListener('resize', size);
+
+    reset();
+    size();
+  })();
+</script>
