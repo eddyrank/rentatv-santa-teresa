@@ -21,7 +21,7 @@ Montezuma sits on the other side of the peninsula, about 22 km from Santa Teresa
 
 Take the main road. From Santa Teresa it is paved all the way inland to Cóbano, which is also where you will find the gas station, so it is the natural place to top up, and the same town you likely passed through [on the way in from the airport](/blog/santa-teresa-airport-transfer). From Cóbano the road drops toward the coast and Montezuma. That last stretch is steep and winding, the surface changes, and in the green season it gets muddy and rutted. Take the descent slowly and stay in low speed on the bends.
 
-Door to door it is roughly 50 minutes at a relaxed pace. On the Yamaha 450 that is a comfortable ride, and because it is fully automatic there are no gears to think about on the hills. If you would rather not ride it yourself, there is also a [guided ATV tour to the Montezuma waterfall](/atv-tours-santa-teresa).
+Door to door it is roughly 50 minutes at a relaxed pace. On a Honda 500 or 520 that is a comfortable ride, with power to spare on the hills. If you would rather not ride it yourself, there is also a [guided ATV tour to the Montezuma waterfall](/atv-tours-santa-teresa).
 
 You will see shorter lines on the map through [Mal País](/atv-rentals-mal-pais) and Cabuya. Skip them. Those back roads have steep climbs, loose rock and river crossings that can rise fast after rain. They look like a shortcut and ride like a test. If you want more on how the roads around here connect, my guide to [getting around Santa Teresa](/blog/getting-around-santa-teresa) covers the whole network.
 
@@ -107,7 +107,7 @@ The same rules from my guide to [exploring the beaches by ATV safely](/blog/expl
 
 Montezuma waterfall is the best day trip for most people staying in Santa Teresa. The ride is long enough to feel like an adventure and short enough to fit around a morning surf. Take the main road through Cóbano, go early, wear real shoes, and it is an easy, memorable day. Save catching the sunset for one of the closer options in [my guide to the best sunset spots in Santa Teresa](/blog/sunset-spots-santa-teresa) rather than timing this ride around it. If you want to get used to the quad first, [the short ride north to Playa Hermosa](/blog/playa-hermosa-atv-santa-teresa) makes a good first afternoon.
 
-A quad makes it simple because you leave when you want and stop where you like. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank and a helmet for each rider. Rates start at $70 a day.
+A quad makes it simple because you leave when you want and stop where you like. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank and a helmet for each rider. Rates start at $85 a day.
 
 ## Frequently asked questions
 

@@ -11,7 +11,7 @@ import Photo from '../components/Photo.astro';
 import StatBand from '../components/StatBand.astro';
 import StickyCta from '../components/StickyCta.astro';
 import InfoCard from '../components/InfoCard.astro';
-import { site, atvFleet, atvFromRate, utvFleet, utvFromRate, atvTours } from '../data/site';
+import { site, atvFleet, atvFromRate, utvFleet, utvFromRate, atvTours, deliveryNote } from '../data/site';
 import TwoWheelsBlock from '../components/TwoWheelsBlock.astro';
 import { localBusinessSchema, websiteSchema, faqSchema, serviceSchema } from '../data/schema';
 
@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: 'Can you deliver the ATV to my hotel?',
-    a: 'Yes, and it is free anywhere in Santa Teresa, Mal País, Playa Carmen and Playa Hermosa. We bring the quad to you, walk you through the controls and collect it from the same spot when your rental ends. Delivery to Cóbano or Cabuya is available for an extra fee.',
+    a: `Yes, anywhere in Santa Teresa, Mal País, Playa Carmen, Playa Hermosa, Cóbano and Cabuya. The quad is brought to you, you get a walkthrough of the controls, and it is collected from the same place when your rental ends. ${deliveryNote}`,
   },
   {
     q: 'Is insurance included?',
@@ -37,7 +37,7 @@ const faqs = [
   { q: 'Is fuel included?', a: 'The tank is full when you pick up and is expected to come back full. Fuel itself is not included in the rental price, but you always start with a full tank.' },
   { q: 'Are helmets included?', a: 'Yes. One helmet per rider, included with every rental.' },
   { q: 'Can I rent for a week?', a: 'Yes. Rent for as many days as you need, at the same daily rate, with one security deposit for the whole stay.' },
-  { q: 'Do you rent UTVs or side-by-sides?', a: `Yes. We rent 1000cc side-by-sides that seat 4 or 5 people, from $${utvFromRate} a day. Every ATV carries up to two riders, so a side-by-side is the easier option for families and groups.` },
+  { q: 'Do you rent UTVs or side-by-sides?', a: `Yes. We rent the Honda Pioneer 1000-5, a side-by-side that seats 5, for $${utvFromRate} a day. Every ATV carries up to two riders, so a side-by-side is the easier option for families and groups.` },
   { q: 'Do you offer guided ATV tours?', a: `Yes. A half-day guided tour to the Montezuma waterfalls costs $${atvTours[0].price} per ATV (1 or 2 riders), and a full-day tour to three waterfalls costs $${atvTours[1].price} per ATV.` },
   { q: 'What is the minimum age to rent an ATV?', a: 'You must be 18 or over to drive. Younger passengers can ride behind an adult driver, and youth helmets are available.' },
   { q: 'Do you offer airport shuttles to Santa Teresa?', a: 'Yes, we can help with that. Send us your flight details and hotel name on WhatsApp and we can help arrange a shuttle from San José or Liberia airport (or a pickup from the Paquera ferry or Tambor airstrip), then have your quad delivered when you arrive.' },
@@ -49,7 +49,7 @@ const schema = [
   serviceSchema({
     name: 'ATV rental in Santa Teresa, Costa Rica',
     description:
-      `Rent an ATV in Santa Teresa, Costa Rica: Kymco 300cc, Honda 420cc or Yamaha 450cc. Helmets and free hotel delivery included, full tank at pickup. From $${atvFromRate}/day.`,
+      `Rent a Honda ATV in Santa Teresa, Costa Rica: 250cc, 420cc, 500cc or 520cc. Helmets included, delivery to your hotel, full tank at pickup. From $${atvFromRate}/day.`,
     url: site.url,
     offers: atvFleet.map((q) => ({ price: q.rate24h, description: `${q.name} ATV, 24-hour rate` })),
   }),
@@ -58,9 +58,10 @@ const schema = [
 
 // Copy per machine; rates, engine and transmission come from atvFleet in site.ts.
 const fleetCopy: Record<string, string> = {
-  kymco: 'The Kymco is straightforward and quick to get comfortable on, a good fit if this is your first time on a quad or you just want simple, predictable handling on the coast road. Fully automatic: throttle, brake and steering, nothing else to think about.',
-  honda: 'The Honda is reliable and has more pull than the Kymco. It is semi-automatic: you change gear with a foot shifter, but there is no clutch lever, so it takes a few minutes to get used to. A good pick if you have ridden a motorbike or quad before.',
-  yamaha: 'The Yamaha is the most powerful quad we rent and fully automatic, so you get the extra muscle for the hill roads, the stretch to Manzanillo and the muddy green-season sections without having to shift.',
+  honda250: 'The 250 is the lightest and easiest quad we rent, quick to get comfortable on and a good fit if this is your first time on a quad or you mostly ride the coast road. It is also the cheapest.',
+  honda420: 'The 420 is the all-rounder: enough pull for two riders on the dirt side roads, without feeling like more machine than you need. A good pick for most visitors.',
+  honda500: 'The 500 has the extra muscle for the hill roads, the stretch to Manzanillo and the muddy green-season sections, at the same daily rate as the 420.',
+  honda520: 'The 520 is the most powerful quad we rent, for long days out, two bigger riders or the steepest roads above Santa Teresa. Same daily rate as the 420 and 500.',
 };
 const fleet = atvFleet.map((q) => ({
   ...q,
@@ -85,7 +86,7 @@ const included = [
   'Full tank at pickup, return it full (fuel itself isn\'t included in the rate)',
   'Local route advice on where to ride',
   'Basic liability insurance',
-  'Free delivery and collection in Santa Teresa',
+  'Delivery and collection where you are staying (send your location to check for a delivery fee)',
   'Roadside help anywhere we rent',
   'Locking storage box on every quad',
 ];
@@ -94,13 +95,13 @@ const bring = [
   "A valid driver's license from your home country: the physical card, not a photo",
   'Closed shoes (flip-flops are not safe on a quad)',
   'Sunglasses or eye protection',
-  'A card or cash for the security deposit (from $500), refunded on return',
+  'A card or cash for the refundable security deposit, returned at the end of the rental',
 ];
 ---
 
 <BaseLayout
   title="ATV Rental Santa Teresa, Costa Rica | Rent ATV Santa Teresa"
-  description={`ATV rental in Santa Teresa, Costa Rica. Rent a Kymco, Honda or Yamaha quad by the day or the week, from $${atvFromRate}/day, with helmets and free hotel delivery. Side-by-sides and guided tours too.`}
+  description={`ATV rental in Santa Teresa, Costa Rica. Rent a Honda quad by the day or the week, from $${atvFromRate}/day, with helmets and delivery to your hotel. Side-by-sides and guided tours too.`}
   schema={schema}
 >
   <Hero
@@ -113,7 +114,7 @@ const bring = [
     <h2 id="stats" class="sr-only">The fleet in numbers</h2>
     <StatBand
       stats={[
-        { value: '300–450cc', label: 'Kymco, Honda & Yamaha' },
+        { value: '250–520cc', label: 'All Honda quads' },
         { value: 'From 1 day', label: 'Rent by the day or the week' },
         { value: 'Locking box', label: 'On the back of every quad' },
         { value: '2 helmets', label: 'Provided with every rental' },
@@ -128,16 +129,16 @@ const bring = [
         <div>
           <p class="eyebrow">The fleet</p>
           <h2 id="the-fleet" class="mt-2 text-h3 sm:text-h2">
-            Three quads, each with a locking cargo box and room for two
+            Four Honda quads, each with room for two
           </h2>
           <p class="mt-4 text-base text-canvas/70">
-            Three machines, not a mixed bag of whatever was cheapest: a fully
-            automatic Kymco for easy days on the flat, a semi-automatic Honda for
-            riders who want more pull, and a fully automatic Yamaha 450 for the hills
-            and green-season mud. Every one gets a lockable top box for your bag and
-            towels, and a passenger seat so two people can ride comfortably.
+            One brand, four engine sizes: a Honda 250 for easy days on the flat,
+            and 420, 500 and 520cc Hondas for riders who want more pull on the
+            hills and in green-season mud. There is no clutch lever on any of
+            them, and every one has racks for your bag and towels and a passenger
+            seat so two people can ride comfortably.
           </p>
-          <a href="#fleet" class="btn-primary mt-8">Compare the three quads</a>
+          <a href="#fleet" class="btn-primary mt-8">Compare the four quads</a>
         </div>
         <Photo
           name="atv-beach-sunset"
@@ -151,8 +152,8 @@ const bring = [
 
   <!-- Fleet detail -->
   <section id="fleet" class="page-x section-y" aria-labelledby="fleet-heading">
-    <SectionHeading eyebrow="The fleet" title="Three machines, properly kept" subtitle="We run three models rather than whatever was cheapest, each picked for what it does well, and every one of them serviced between rentals, not once a season." />
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
+    <SectionHeading eyebrow="The fleet" title="Four Hondas, properly kept" subtitle="Every quad is a Honda, from the light 250 to the 520, and every one of them is serviced between rentals, not once a season." />
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {fleet.map((quad) => (
         <article class="flex flex-col">
           <div class="photo-card">
@@ -181,7 +182,7 @@ const bring = [
     <h3 id="compare-quads" class="mt-12 text-h4">Compare the ATV rentals in Santa Teresa</h3>
     <div class="mt-4 overflow-x-auto rounded-media border border-hairline">
       <table class="w-full min-w-[640px] border-collapse text-left text-base">
-        <caption class="sr-only">Comparison of the three ATV models available to rent in Santa Teresa</caption>
+        <caption class="sr-only">Comparison of the four ATV models available to rent in Santa Teresa</caption>
         <thead class="bg-surface text-body text-muted">
           <tr>
             {['Quad', 'Best for', 'Gears', 'Riders', '24 hours'].map((h) => (
@@ -203,7 +204,7 @@ const bring = [
       </table>
     </div>
     <p class="mt-4 text-body text-muted">
-      The security deposit, from $500, varies by quad.
+      A refundable security deposit applies, confirmed when you book.
       Travelling as a group of 3 to 5? <a href="/utv-rentals-santa-teresa" class="link-inline">Rent a side-by-side (UTV)</a> instead,
       or let a local guide lead the way on an <a href="/atv-tours-santa-teresa" class="link-inline">ATV tour to the Montezuma waterfalls</a>.
     </p>
@@ -215,11 +216,11 @@ const bring = [
     <div class="mt-8 grid gap-6 md:grid-cols-2">
       <a href="/utv-rentals-santa-teresa" class="group flex flex-col">
         <div class="photo-card">
-          <Photo name="utv-4-seat" alt={utvFleet[0].alt} sizes="(min-width: 768px) 50vw, 100vw" />
+          <Photo name={utvFleet[0].photo} alt={utvFleet[0].alt} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
         <h3 class="mt-4 text-h4 group-hover:underline">UTV and side-by-side rentals</h3>
         <p class="mt-2 text-base text-muted">
-          1000cc side-by-sides for 4 or 5 people with one driver, from
+          Honda Pioneer 1000-5 side-by-sides for up to 5 people with one driver,
           ${utvFromRate} a day. Easier than two quads for families and groups.
         </p>
         <span class="link-inline mt-3 text-base">See side-by-side rentals</span>
@@ -287,7 +288,7 @@ const bring = [
   <!-- Rates -->
   <section id="rates" class="page-x section-y" aria-labelledby="multi-day">
     <SectionHeading eyebrow="Staying a while?" title="Keep a quad for your whole stay" subtitle="Santa Teresa runs several kilometres along the coast, and many visitors stay for a week or longer. Keeping one quad for the whole trip makes it easier to explore Santa Teresa and the surrounding areas without arranging transportation every day." />
-    <div class="mt-8 grid gap-6 sm:grid-cols-3">
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {atvFleet.map((q) => (
         <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={q.transmission} />
       ))}
@@ -340,7 +341,7 @@ const bring = [
         <ul class="mt-4 space-y-3 text-base text-muted">
           <li><strong class="text-ink-2">Minimum age:</strong> 18 to drive. Younger passengers can ride behind an adult, with a youth helmet.</li>
           <li><strong class="text-ink-2">Licence:</strong> a valid car licence from your home country, carried with you. No motorcycle endorsement needed.</li>
-          <li><strong class="text-ink-2">Deposit:</strong> from $500 on card or in cash, one deposit for the whole rental, returned when the quad is collected.</li>
+          <li><strong class="text-ink-2">Deposit:</strong> a refundable security deposit on card or in cash, one deposit for the whole rental, returned when the quad is collected.</li>
           <li><strong class="text-ink-2">Insurance:</strong> basic liability is included. Optional damage cover is available per day and reduces what you owe if the quad comes back damaged.</li>
           <li><strong class="text-ink-2">Riders:</strong> up to two people on every ATV. You can share the driving; just add everyone who will drive to the rental agreement.</li>
           <li><strong class="text-ink-2">Fuel:</strong> full tank at pickup, full tank back. A refuelling charge comes off the deposit otherwise.</li>
@@ -468,7 +469,7 @@ const bring = [
         <ul class="mt-6 space-y-3 text-base text-ink-2">
           <li class="flex items-start gap-3">
             <svg class="mt-1 h-4 w-4 shrink-0 text-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Free delivery to Santa Teresa, Mal País, Playa Carmen and Playa Hermosa — extra fee to Cóbano or Cabuya
+            Delivery to Santa Teresa, Mal País, Playa Carmen, Playa Hermosa, Cóbano and Cabuya. A fee may apply, so send your location
           </li>
           <li class="flex items-start gap-3">
             <svg class="mt-1 h-4 w-4 shrink-0 text-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

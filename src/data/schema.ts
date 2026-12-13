@@ -11,16 +11,15 @@ export const localBusinessSchema = {
   '@id': `${site.url}/#business`,
   additionalType: 'https://www.wikidata.org/wiki/Q188841',
   name: site.name,
-  description: `Self-drive ATV rentals in Santa Teresa, Costa Rica, from $${atvFromRate} per day. Kymco, Honda and Yamaha quads with locking cargo boxes, plus side-by-side (UTV) rentals and guided ATV tours. Helmets included. Free hotel delivery in Santa Teresa, Mal País, Playa Carmen and Playa Hermosa, with an extra fee to Cóbano or Cabuya.`,
+  description: `Self-drive ATV rentals in Santa Teresa, Costa Rica, from $${atvFromRate} per day. Honda 250cc to 520cc quads, plus Honda Pioneer side-by-side (UTV) rentals and guided ATV tours. Helmets included. Delivery to hotels in Santa Teresa, Mal País, Playa Carmen, Playa Hermosa, Cóbano and Cabuya; a delivery fee may apply depending on location.`,
   url: site.url,
   telephone: site.phoneDisplay,
   // Google uses this in rich results, so it must resolve. Points at the real
   // fleet photo rather than a path that does not exist.
   image: [
     `${site.url}/photos/fleet-honda-side-1200.webp`,
-    `${site.url}/photos/fleet-kymco-front-1200.webp`,
-    `${site.url}/photos/fleet-yamaha-front-1200.webp`,
-    `${site.url}/photos/utv-4-seat-1200.webp`,
+    `${site.url}/photos/fleet-honda-river-1200.webp`,
+    `${site.url}/photos/utv-pioneer-pair-1200.webp`,
   ],
   logo: `${site.url}/logo.png`,
   priceRange: '$$',

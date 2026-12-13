@@ -6,6 +6,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { faqSchema } from '../data/schema';
+import { deliveryNote } from '../data/site';
 
 /**
  * These questions are written to match how visitors actually search — full
@@ -35,7 +36,7 @@ const booking = [
 const riding = [
   {
     q: 'I have never driven an ATV before. Is it difficult?',
-    a: 'Not if you pick a fully automatic quad: the Kymco and the Yamaha have no gears, just throttle, brake and steering. The Honda is semi-automatic, with a foot shifter, so first-timers usually choose one of the others. We run through the controls with you before you leave and let you practise on a quiet stretch. Most people are comfortable within about ten minutes.',
+    a: 'Not really. Every quad we rent is a Honda with no clutch lever, and first-timers usually pick the lighter 250cc, which is the easiest to handle. We run through the controls with you before you leave and let you practise on a quiet stretch. Most people are comfortable within about ten minutes.',
   },
   {
     q: 'What are the roads actually like in Santa Teresa?',
@@ -54,12 +55,12 @@ const riding = [
 const practical = [
   {
     q: 'Do you rent scooters or motorbikes?',
-    a: 'Yes. A fully automatic Honda Navi 110cc scooter from $55 a day, plus Honda XR 150 and CRF 250/300 dirt bikes. Every bike needs a valid scooter or motorcycle licence. See scooter rental in Santa Teresa for the full details.',
-    html: 'Yes. A fully automatic Honda Navi 110cc scooter from $55 a day, plus Honda XR 150 and CRF 250/300 dirt bikes. Every bike needs a valid scooter or motorcycle licence. See <a href="/scooter-rental-santa-teresa" class="link-inline">scooter rental in Santa Teresa</a> for the full details.',
+    a: 'Yes. A fully automatic Honda Navi 110cc scooter for $50 a day, and a Honda XR 190 dual-sport motorbike for $60 a day. Every bike needs a valid scooter or motorcycle licence. See scooter rental in Santa Teresa for the full details.',
+    html: 'Yes. A fully automatic Honda Navi 110cc scooter for $50 a day, and a Honda XR 190 dual-sport motorbike for $60 a day. Every bike needs a valid scooter or motorcycle licence. See <a href="/scooter-rental-santa-teresa" class="link-inline">scooter rental in Santa Teresa</a> for the full details.',
   },
   {
     q: 'Do you deliver to hotels?',
-    a: 'Yes, free anywhere in Santa Teresa, Mal País, Playa Carmen and Playa Hermosa. We bring the quad to you, run through the controls, and collect it from the same place when your rental ends. Delivery to Cóbano or Cabuya is available for an extra fee.',
+    a: `Yes, anywhere in Santa Teresa, Mal País, Playa Carmen, Playa Hermosa, Cóbano and Cabuya. The quad is brought to you, you get a walkthrough of the controls, and it is collected from the same place when your rental ends. ${deliveryNote}`,
   },
   {
     q: 'What happens if the ATV breaks down?',

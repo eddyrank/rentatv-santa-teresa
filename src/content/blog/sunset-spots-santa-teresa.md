@@ -77,16 +77,16 @@ In the green season, from May to November, cloud banks can turn the whole sky or
 
 ## Getting there by ATV
 
-Most of the spots above are a short ride apart, which is the real advantage of having a quad for the evening rather than relying on a taxi that may take a while to show up. Quads can be [delivered to your hotel](/) in Santa Teresa, Playa Carmen or Mal País with a full tank, and rates start at $70 a day.
+Most of the spots above are a short ride apart, which is the real advantage of having a quad for the evening rather than relying on a taxi that may take a while to show up. Quads can be [delivered to your hotel](/) in Santa Teresa, Playa Carmen or Mal País with a full tank, and rates start at $85 a day.
 
 A couple of things matter more at sunset than during the day. Bring a physical driver's licence, since a photo on your phone is not accepted, and wear closed shoes rather than sandals. The full list of [what you need to rent an ATV here](/blog/atv-rental-requirements-santa-teresa) covers the rest. Ride on the road to reach the beach, then park and walk onto the sand. Quads do not go on the beach itself. And if you are tempted to stay for the afterglow somewhere past Mal País or up toward Manzanillo, think about the ride back first. An unfamiliar road in the dark, especially an unpaved one after rain, is a worse idea than the extra twenty minutes of color is worth.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
-    src="/photos/fleet-yamaha-front-1200.webp"
-    srcset="/photos/fleet-yamaha-front-800.webp 800w, /photos/fleet-yamaha-front-1200.webp 1200w"
+    src="/photos/fleet-honda-river-1200.webp"
+    srcset="/photos/fleet-honda-river-800.webp 800w, /photos/fleet-honda-river-1200.webp 1200w"
     sizes="(min-width: 1024px) 700px, 100vw"
-    alt="A green Yamaha 450cc ATV from the rental fleet parked on a sandy jungle trail"
+    alt="Four red Honda ATVs from the rental fleet lined up in a shallow jungle river"
     width="1200"
     height="900"
     loading="lazy"

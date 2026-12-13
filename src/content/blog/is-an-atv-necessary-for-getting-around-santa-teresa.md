@@ -116,10 +116,10 @@ Published rates from other operators vary, so it's worth [comparing more than on
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
-    src="/photos/fleet-kymco-front-1200.webp"
-    srcset="/photos/fleet-kymco-front-800.webp 800w, /photos/fleet-kymco-front-1200.webp 1200w"
+    src="/photos/fleet-honda-red-1200.webp"
+    srcset="/photos/fleet-honda-red-800.webp 800w, /photos/fleet-honda-red-1200.webp 1200w"
     sizes="(min-width: 1024px) 700px, 100vw"
-    alt="A Kymco ATV from the rental fleet, a fully automatic quad used for daily transportation in Santa Teresa"
+    alt="A red Honda ATV with a front rack, the kind of quad used for daily transportation in Santa Teresa"
     width="1200"
     height="900"
     loading="lazy"
@@ -144,9 +144,9 @@ Add up your expected trips across the whole stay. Convenience depends on where e
 
 ## Check Whether You Are a Suitable ATV Rider
 
-Rental requirements vary by operator, but most require renters to be at least 18, ask for a valid driver's license or passport for identification, and expect you to show you can operate an ATV safely and responsibly. The details are in [ATV rental requirements in Santa Teresa](/blog/atv-rental-requirements-santa-teresa). A fully automatic ATV takes manual gear changes out of the equation, but it still demands sound judgment, controlled braking, and constant road awareness.
+Rental requirements vary by operator, but most require renters to be at least 18, ask for a valid driver's license or passport for identification, and expect you to show you can operate an ATV safely and responsibly. The details are in [ATV rental requirements in Santa Teresa](/blog/atv-rental-requirements-santa-teresa). An ATV with no clutch lever is easy to learn, but it still demands sound judgment, controlled braking, and constant road awareness.
 
-Most rental quads here are Kymco, Honda or Yamaha: the Kymco and Yamaha are fully automatic, the Honda is semi-automatic. Whichever operator you rent from, confirm helmet requirements, passenger limits, fuel expectations, insurance exclusions, optional damage coverage, and the security deposit before you take the keys.
+Most rental quads here are Honda, from 250cc to 520cc. Whichever operator you rent from, confirm helmet requirements, passenger limits, fuel expectations, insurance exclusions, optional damage coverage, and the security deposit before you take the keys.
 
 Closed footwear gives you better grip and protection than flip-flops. Every rider should have a properly fitting helmet, including younger passengers where the operator allows them.
 
@@ -224,7 +224,7 @@ Confirm the following terms with any operator:
 - Breakdown and roadside assistance process
 - Restrictions involving beaches, water, and night use
 
-Look for free delivery and collection across Santa Teresa, Mal País, Playa Carmen, and Playa Hermosa. Helmets and basic liability insurance should be included, along with a controls walkthrough before you head off, whether you've ridden before or not.
+Look for delivery and collection across Santa Teresa, Mal País, Playa Carmen, and Playa Hermosa. Helmets and basic liability insurance should be included, along with a controls walkthrough before you head off, whether you've ridden before or not.
 
 ## Conclusion
 

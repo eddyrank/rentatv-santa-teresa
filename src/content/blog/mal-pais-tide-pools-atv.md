@@ -89,7 +89,7 @@ Wet rock here is slippery and sharp in places. Wear closed shoes for the ride do
   />
 </div>
 
-The Yamaha 450, one of the three quads in the [ATV rentals in Santa Teresa](/), suits this trip because the locking cargo box on the back holds a dry bag, water and a towel while you are away from the quad on the rocks. If you are still deciding whether you want a quad for your whole stay rather than just this one trip, my guide to [getting around Santa Teresa](/blog/getting-around-santa-teresa) walks through that decision.
+Any of the Honda quads in the [ATV rentals in Santa Teresa](/) suits this trip, and the cargo box on the back holds a dry bag, water and a towel while you are away from the quad on the rocks. If you are still deciding whether you want a quad for your whole stay rather than just this one trip, my guide to [getting around Santa Teresa](/blog/getting-around-santa-teresa) walks through that decision.
 
 ## Conclusion
 

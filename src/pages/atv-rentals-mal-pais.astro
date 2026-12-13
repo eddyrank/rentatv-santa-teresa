@@ -8,7 +8,7 @@ import BookingWidget from '../components/BookingWidget.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Photo from '../components/Photo.astro';
 import TwoWheelsBlock from '../components/TwoWheelsBlock.astro';
-import { site, whatsappLink, atvFleet, atvFromRate } from '../data/site';
+import { site, whatsappLink, atvFleet, atvFromRate, deliveryNote } from '../data/site';
 import { serviceSchema, faqSchema } from '../data/schema';
 
 const faqs = [
@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: 'Can my ATV be delivered to a villa or Airbnb in Mal País?',
-    a: 'Yes, free delivery and collection is available at hotels, villas and Airbnbs in Mal País. Tell us where you are staying and we bring the quad to you with a full tank and a helmet for every rider.',
+    a: `Yes, delivery and collection is available at hotels, villas and Airbnbs in Mal País. Tell us where you are staying and the quad is brought to you with a full tank and a helmet for every rider. ${deliveryNote}`,
   },
   {
     q: "Is it far to walk to a store or restaurant from Mal País?",
@@ -50,7 +50,7 @@ const schema = [
   serviceSchema({
     name: 'ATV rentals in Mal País, Costa Rica',
     description:
-      `Rent a Kymco, Honda or Yamaha ATV in Mal País, Costa Rica, with free delivery to your hotel or Airbnb. Helmets included, full tank at pickup. From $${atvFromRate}/day.`,
+      `Rent a Honda ATV in Mal País, Costa Rica, with delivery to your hotel or Airbnb. Helmets included, full tank at pickup. From $${atvFromRate}/day.`,
     url: `${site.url}/atv-rentals-mal-pais`,
     offers: atvFleet.map((q) => ({ price: q.rate24h, description: `${q.name} ATV, 24-hour rate` })),
   }),
@@ -59,9 +59,10 @@ const schema = [
 
 // Mal País-specific copy; rates, engine and transmission come from atvFleet in site.ts.
 const fleetCopy: Record<string, string> = {
-  kymco: 'Straightforward and quick to get comfortable on, a good fit if this is your first time on a quad. Fully automatic, and given how spread out Mal País is, most guests are riding confidently within the first few minutes, well before the first grocery run.',
-  honda: 'The Honda suits the short hops most Mal País visitors actually make: down to the beach, along to Playa Carmen, or up the coast road into Santa Teresa. It is semi-automatic, with a foot shifter and no clutch lever, so it suits riders who have been on a bike or quad before.',
-  yamaha: "The Yamaha 450 is the machine we point toward the longer rides: north into Santa Teresa for groceries and restaurants, or further out toward Manzanillo. Fully automatic and the most powerful quad we rent, it copes well with the looser, less-maintained tracks around Mal País.",
+  honda250: 'The lightest and easiest quad we rent, a good fit if this is your first time on a quad. Given how spread out Mal País is, most guests are riding confidently within the first few minutes, well before the first grocery run.',
+  honda420: 'The 420 suits the short hops most Mal País visitors actually make: down to the beach, along to Playa Carmen, or up the coast road into Santa Teresa, with enough pull for two riders.',
+  honda500: 'The 500 is the one we point toward the longer rides: north into Santa Teresa for groceries and restaurants, or further out toward Manzanillo, on the looser, less-maintained tracks around Mal País.',
+  honda520: 'The 520 is the most powerful quad we rent, for long days out, two bigger riders or the steep hill roads. Same daily rate as the 420 and 500.',
 };
 const fleet = atvFleet.map((q) => ({
   ...q,
@@ -79,7 +80,7 @@ const included = [
   "Full tank at pickup, return it full (fuel itself isn't included in the rate)",
   'Local route advice on where to ride',
   'Basic liability insurance',
-  'Free delivery and collection in Mal País',
+  'Delivery and collection in Mal País (send your location to check for a delivery fee)',
   'Roadside help anywhere we rent',
   'Locking storage box on every quad',
 ];
@@ -88,7 +89,7 @@ const bring = [
   "A valid driver's license from your home country: the physical card, not a photo",
   'Closed shoes (flip-flops are not safe on a quad)',
   'Sunglasses or eye protection',
-  'A card or cash for the security deposit (from $500), refunded on return',
+  'A card or cash for the refundable security deposit, returned at the end of the rental',
 ];
 
 const areas = [
@@ -108,7 +109,7 @@ const routeStops = [
 
 <BaseLayout
   title="ATV Rental Mal País | Rent ATV Santa Teresa"
-  description={`Rent an ATV in Mal País, Costa Rica. Free delivery to your hotel skips the long walk to shops and cafés up the coast. From $${atvFromRate}/day.`}
+  description={`Rent an ATV in Mal País, Costa Rica. Delivery to your hotel skips the long walk to shops and cafés up the coast. From $${atvFromRate}/day.`}
   schema={schema}
   mobileBar={{ message: "Hi! I'd like to rent an ATV in Mal País." }}
 >
@@ -130,17 +131,17 @@ const routeStops = [
         </p>
         <p class="mt-4 max-w-lg text-base text-muted">
           Every ATV comes with a locking cargo box and helmets, and
-          starts you off with a full tank. We deliver free to hotels, villas
+          starts you off with a full tank. Quads are delivered to hotels, villas
           and Airbnbs anywhere in Mal País, so you are riding within minutes
           of arriving rather than arranging your own way to a rental counter.
         </p>
         <ul class="mt-6 flex flex-wrap gap-2">
           {[
-            'Kymco, Honda & Yamaha fleet',
-            '300–450cc',
+            'All Honda fleet',
+            '250–520cc',
             'Daily & weekly rentals',
             'Locking cargo box',
-            'Free delivery to Mal País',
+            'Delivery to Mal País',
             'Helmets included',
           ].map((s) => (
             <li class="rounded-sm bg-surface px-3 py-1.5 text-body text-muted">{s}</li>
@@ -153,7 +154,7 @@ const routeStops = [
           </div>
           <div>
             <dt class="text-body text-muted">Delivery</dt>
-            <dd class="stat-num">Free</dd>
+            <dd class="stat-num">To your door</dd>
           </div>
           <div>
             <dt class="text-body text-muted">Riders</dt>
@@ -195,8 +196,8 @@ const routeStops = [
 
   <!-- Fleet -->
   <section class="page-x section-y" aria-labelledby="fleet">
-    <SectionHeading eyebrow="The fleet" title="Three machines, properly kept" subtitle="We run three models rather than whatever was cheapest, each picked for what it does well, and every one of them serviced between rentals, not once a season." />
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
+    <SectionHeading eyebrow="The fleet" title="Four Hondas, properly kept" subtitle="Every quad is a Honda, from the light 250 to the 520, and every one of them is serviced between rentals, not once a season." />
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {fleet.map((quad) => (
         <article class="flex flex-col">
           <div class="photo-card">
@@ -251,7 +252,7 @@ const routeStops = [
   <!-- Rates -->
   <section class="page-x section-y" aria-labelledby="multi-day">
     <SectionHeading eyebrow="Staying a while?" title="Keep a quad for your whole stay" subtitle="Many visitors choose Mal País specifically to stay put for a week or longer. If you're here for several days, keeping one quad for the whole stay means you always have a way to reach Santa Teresa without arranging transportation every time." />
-    <div class="mt-8 grid gap-6 sm:grid-cols-3">
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {atvFleet.map((q) => (
         <InfoCard label={q.name} value={`$${q.rate24h}/day`} detail={q.transmission} />
       ))}

@@ -10,7 +10,7 @@ import { site, whatsappLink, bikeFleet, bikeFromRate, bikeLicence, atvFromRate }
 import { serviceSchema, faqSchema } from '../data/schema';
 
 /**
- * Scooter and motorbike rental. One page for all four bikes on purpose:
+ * Scooter and motorbike rental. One page for both bikes on purpose:
  * search volume is too small to split by model, and "scooter" out-searches
  * "motorcycle" about 3 to 1, so scooter leads the title and H1.
  * Unconfirmed bike terms (deposit, insurance, passengers, weekly rate) are
@@ -18,14 +18,13 @@ import { serviceSchema, faqSchema } from '../data/schema';
  */
 const url = `${site.url}/scooter-rental-santa-teresa`;
 const navi = bikeFleet.find((b) => b.id === 'navi')!;
-const xr = bikeFleet.find((b) => b.id === 'xr150')!;
-const crf = bikeFleet.find((b) => b.id === 'crf250')!;
+const xr = bikeFleet.find((b) => b.id === 'xr190')!;
 const message = "Hi! I'd like to rent a scooter in Santa Teresa.";
 
 const faqs = [
   {
     q: 'How much does it cost to rent a scooter in Santa Teresa?',
-    a: `A Honda Navi scooter is $${navi.rate24h} for 24 hours. The Honda XR 150 is $${xr.rate24h} a day, and the Honda CRF 250 and 300 dirt bikes are $${crf.rate24h} a day. One day is the minimum rental. Fuel is not included: the bike comes with a full tank and goes back full.`,
+    a: `A Honda Navi scooter is $${navi.rate24h} for 24 hours. The Honda XR 190 dual-sport motorbike is $${xr.rate24h} a day. One day is the minimum rental. Fuel is not included: the bike comes with a full tank and goes back full.`,
   },
   {
     q: 'What licence do I need to rent a scooter in Costa Rica?',
@@ -41,7 +40,7 @@ const faqs = [
   },
   {
     q: 'Can I ride a dirt bike in Santa Teresa?',
-    a: 'Yes, if you are an experienced rider with a valid motorcycle licence. The Honda CRF 250 and 300 handle the steep hill roads and rough tracks above Santa Teresa and Mal País. If you have never ridden a manual motorbike, start with the Navi.',
+    a: 'Yes, if you can ride a manual motorbike and have a valid motorcycle licence. The Honda XR 190 is a dual-sport bike, road-legal but built for dirt, and handles the hill roads and gravel tracks above Santa Teresa and Mal País. If you have never ridden a manual motorbike, start with the Navi.',
   },
   {
     q: 'Can I ride at night?',
@@ -52,7 +51,7 @@ const faqs = [
 const schema = [
   serviceSchema({
     name: 'Scooter and motorcycle rental in Santa Teresa, Costa Rica',
-    description: `Rent a Honda Navi scooter in Santa Teresa, Costa Rica, from $${bikeFromRate} a day, or a Honda XR 150 or CRF 250/300 dirt bike.`,
+    description: `Rent a Honda Navi scooter in Santa Teresa, Costa Rica, from $${bikeFromRate} a day, or a Honda XR 190 dual-sport motorbike.`,
     url,
     serviceType: 'Scooter rental',
     offers: bikeFleet.flatMap((b) => [
@@ -73,8 +72,8 @@ const conditions = [
 ---
 
 <BaseLayout
-  title="Scooter Rental Santa Teresa | Honda Navi from $45 | Motorbikes Too"
-  description={`Rent a Honda Navi scooter in Santa Teresa, Costa Rica from $${bikeFromRate}, or a Honda XR or CRF dirt bike. Delivered to where you're staying. Book on WhatsApp.`}
+  title="Scooter Rental Santa Teresa | Honda Navi from $50 | Motorbikes Too"
+  description={`Rent a Honda Navi scooter in Santa Teresa, Costa Rica from $${bikeFromRate}, or a Honda XR 190 motorbike. Delivered to where you're staying. Book on WhatsApp.`}
   schema={schema}
   mobileBar={{
     title: 'Scooter rental',
@@ -94,7 +93,7 @@ const conditions = [
         </div>
         <p class="mt-4 max-w-2xl text-lead text-muted lg:mt-6">
           The easy way to get between your stay, the beach, the surf and dinner. Rent a fully automatic
-          Honda Navi scooter, or take a Honda dirt bike if you want to ride the hill roads.
+          Honda Navi scooter, or take a Honda XR 190 if you want to ride the hill roads.
           We bring it to where you are staying and show you the controls.
         </p>
         <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-hairline pt-6">
@@ -122,13 +121,13 @@ const conditions = [
   <section class="page-x section-y" aria-labelledby="the-bikes">
     <SectionHeading
       eyebrow="The bikes"
-      title="One scooter, three Honda dirt bikes"
-      subtitle="From the easiest scooter in town to a proper trail bike. Prices are per bike."
+      title="A Honda scooter and a Honda dual-sport"
+      subtitle="The easiest scooter in town, or a bike made for the dirt roads. Prices are per bike."
     />
-    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
       <article class="rounded-media border border-hairline p-6">
         <div class="photo-card mb-5">
-          <Photo name={navi.photo} alt={navi.alt} widths={[800]} ratio="1/1" sizes="(min-width: 1024px) 33vw, 100vw" />
+          <Photo name={navi.photo} alt={navi.alt} widths={[800]} ratio="1/1" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
         <p class="eyebrow">Most popular · Automatic</p>
         <h3 class="mt-2 text-h4">Honda Navi 110cc scooter</h3>
@@ -142,10 +141,10 @@ const conditions = [
       </article>
       <article class="rounded-media border border-hairline p-6">
         <div class="photo-card mb-5">
-          <Photo name="bike-xr150-sq" alt={xr.alt} widths={[800]} ratio="1/1" sizes="(min-width: 1024px) 33vw, 100vw" />
+          <Photo name={xr.photo} alt={xr.alt} widths={[800]} ratio="1/1" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
         <p class="eyebrow">Step up · Manual, 5 gears</p>
-        <h3 class="mt-2 text-h4">Honda XR 150cc</h3>
+        <h3 class="mt-2 text-h4">Honda XR 190cc</h3>
         <p class="mt-1 text-base font-semibold text-ink-2">${xr.rate24h} per 24 hours</p>
         <p class="mt-4 text-base text-muted">
           A small dual-sport bike: road-legal, but made for dirt. Bigger wheels, more ground clearance and
@@ -153,27 +152,6 @@ const conditions = [
           and a clutch, so you need to know how to ride a manual motorbike.
         </p>
         <p class="mt-3 text-base text-muted"><strong class="text-ink-2">Best for:</strong> riders with some manual experience who want to explore past the main road.</p>
-      </article>
-      <article class="rounded-media border border-hairline p-6">
-        <figure class="mb-5">
-          <div class="photo-card">
-            <Photo name="bike-crf250-sq" alt="Red and white Honda CRF250L dirt bike, the model we rent in Santa Teresa" ratio="1/1" sizes="(min-width: 1024px) 33vw, 100vw" />
-          </div>
-          <!-- CC BY-SA requires this visible credit. Generic model photo, not our bike. -->
-          <figcaption class="mt-1 text-[7px] leading-tight text-muted opacity-60">
-            Photo: <a href="https://commons.wikimedia.org/wiki/File:Honda_CRF250L_Mekong_Thailand.jpg" class="underline" rel="noopener" target="_blank">Takeaway</a>,
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/" class="underline" rel="noopener" target="_blank">CC BY-SA 3.0</a>, cropped.
-          </figcaption>
-        </figure>
-        <p class="eyebrow">Experienced riders · Manual</p>
-        <h3 class="mt-2 text-h4">Honda CRF 250cc and 300cc</h3>
-        <p class="mt-1 text-base font-semibold text-ink-2">${crf.rate24h} per 24 hours</p>
-        <p class="mt-4 text-base text-muted">
-          Full-size dirt bikes, tall and powerful, built for steep climbs and rough tracks. If you already
-          ride off-road at home, these are the bikes for the hill roads above Santa Teresa and Mal País.
-          The seat is high and the power comes on fast, so they are too much bike for a beginner.
-        </p>
-        <p class="mt-3 text-base text-muted"><strong class="text-ink-2">Best for:</strong> off-road riders, viewpoints and back roads.</p>
       </article>
     </div>
     <p class="mt-6 max-w-3xl text-base text-muted">
@@ -219,14 +197,13 @@ const conditions = [
           <h3 class="mt-6 text-h4">1. Have you ridden a manual motorbike before?</h3>
           <ul class="mt-3 space-y-2 text-base text-muted">
             <li><strong class="text-ink-2">No:</strong> the Honda Navi. It is the safest way to learn these roads.</li>
-            <li><strong class="text-ink-2">A little:</strong> the Honda XR 150.</li>
-            <li><strong class="text-ink-2">Yes, including off-road:</strong> the Honda CRF 250 or 300.</li>
+            <li><strong class="text-ink-2">Yes:</strong> the Honda XR 190.</li>
           </ul>
           <h3 class="mt-6 text-h4">2. Where are you going?</h3>
           <ul class="mt-3 space-y-2 text-base text-muted">
             <li><strong class="text-ink-2">Town, beaches, restaurants and surf spots along the main road:</strong> the Navi does everything you need.</li>
-            <li><strong class="text-ink-2">Hill roads, viewpoints and the back roads to Mal País:</strong> the XR or a CRF. Bigger wheels and suspension make a real difference on loose gravel.</li>
-            <li><strong class="text-ink-2">Montezuma, Cabuya or a long day trip:</strong> the XR or a CRF, or an ATV for more stability and a locking box for your things.</li>
+            <li><strong class="text-ink-2">Hill roads, viewpoints and the back roads to Mal País:</strong> the XR 190. Bigger wheels and suspension make a real difference on loose gravel.</li>
+            <li><strong class="text-ink-2">Montezuma, Cabuya or a long day trip:</strong> the XR 190, or an ATV for more stability and a locking box for your things.</li>
           </ul>
           <p class="mt-6 text-base text-muted">
             Not sure? Message us your plans and how much you have ridden. We will tell you straight which bike fits.
@@ -263,7 +240,7 @@ const conditions = [
         <tbody>
           {[
             ['Price, 24 hours', `$${navi.rate24h}`, `From $${atvFromRate}`],
-            ['Learning curve', 'Easy if you can ride a bicycle', 'Easy, automatic options'],
+            ['Learning curve', 'Easy if you can ride a bicycle', 'Easy, no clutch lever'],
             ['Riders', 'Best for one', 'One or two'],
             ['Rainy-season mud', 'Can slide in deep mud', 'Much more stable'],
             ['Licence', 'Scooter or motorcycle', 'Car licence is enough'],

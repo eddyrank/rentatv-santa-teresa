@@ -33,7 +33,7 @@ Do not make up anecdotes, customers, or first-hand events. That means no "last m
 
 ### Never write as the vendor
 
-Banned phrasings include: "I/we rent", "I/we deliver", "my/our fleet", "our quads", "my renters", "before I hand over the keys", "I will not rent to…", "message me and I'll bring one", "I walk you through the controls", and "I keep the ATVs serviced". Write it neutrally instead: "quads can be delivered to your hotel…", "the rental quads here are Kymco, Honda and Yamaha", "you get a walkthrough of the controls", "ask whether roadside help is included". Rates and delivery can be mentioned as facts, not as personal promises. The WhatsApp CTA comes from the layout, so the body never asks the reader to message anyone.
+Banned phrasings include: "I/we rent", "I/we deliver", "my/our fleet", "our quads", "my renters", "before I hand over the keys", "I will not rent to…", "message me and I'll bring one", "I walk you through the controls", and "I keep the ATVs serviced". Write it neutrally instead: "quads can be delivered to your hotel…", "the rental quads here are all Honda", "you get a walkthrough of the controls", "ask whether roadside help is included". Rates and delivery can be mentioned as facts, not as personal promises. The WhatsApp CTA comes from the layout, so the body never asks the reader to message anyone.
 
 ## Rules — no exceptions
 
@@ -188,8 +188,8 @@ The `imageAlt` must be written even when the image path is empty. It describes t
 
 ## Facts to keep accurate
 
-- `src/data/site.ts` is the source of truth for fleet, rates, discounts, UTVs and tours. Read it before quoting any number. As of Nov 2026, the quads are a Kymco 300cc (fully automatic), a Honda 420cc (semi-automatic, foot shifter) and a Yamaha 450cc (fully automatic). Rates start at $70 per 24 hours, with 10% off rentals over 7 days.
-- Delivery: free to hotels in Santa Teresa, Playa Carmen, Mal País
+- `src/data/site.ts` is the source of truth for fleet, rates, discounts, UTVs and tours. Read it before quoting any number. As of Dec 2026, the quads are all Honda: 250cc ($85 per 24 hours), 420cc, 500cc and 520cc ($95 each), none with a clutch lever, taxes included, same rate however long you rent. The side-by-side is a Honda Pioneer 1000-5 (seats 5, $230). Bikes: Honda Navi scooter $50, Honda XR 190 $60. Don't quote security deposit amounts.
+- Delivery: to hotels in Santa Teresa, Playa Carmen, Mal País (and further). Never call it free and never quote a fee: say a delivery fee may apply depending on location, so send your location to check
 - Road: partially paved. Santa Teresa to Mal País and to Cobano is paved. Inland routes, northern routes toward Manzanillo, and the stretch toward Montezuma are unpaved.
 - Distances: Playa Carmen 0 km, Santa Teresa 2 km, Playa Hermosa 5 km, Manzanillo 14 km, Montezuma 22 km
 - Licence: physical driver's licence required, photo not accepted

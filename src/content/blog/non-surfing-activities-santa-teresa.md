@@ -81,7 +81,7 @@ The main road through Santa Teresa to [Mal País](/atv-rentals-mal-pais) and inl
   />
 </div>
 
-For the beaches, tide pools and the Montezuma waterfall, a quad is the easiest way to move around on your own schedule rather than waiting on a taxi. The quads here range from a fully automatic Kymco 300cc up to a Honda and a Yamaha with more power for the rougher stretches, delivered free to hotels in Santa Teresa, Playa Carmen and Mal País.
+For the beaches, tide pools and the Montezuma waterfall, a quad is the easiest way to move around on your own schedule rather than waiting on a taxi. The quads here are Honda, from a light 250cc up to 500cc and 520cc models with more power for the rougher stretches, delivered to hotels in Santa Teresa, Playa Carmen and Mal País.
 
 <aside class="checklist" aria-labelledby="non-surf-day-checklist">
   <p id="non-surf-day-checklist" class="checklist-title">Planning a non-surf day: 5 checks</p>

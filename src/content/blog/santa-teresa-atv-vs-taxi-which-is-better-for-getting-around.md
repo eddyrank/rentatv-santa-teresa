@@ -22,7 +22,7 @@ Santa Teresa is a long coastal area, not a compact town where every beach, resta
 
 An ATV, such as a [Santa Teresa ATV rental](/) delivered to your accommodation, provides self-directed mobility throughout the day. A taxi is generally better for planned, occasional journeys where convenience matters more than having a vehicle continuously available. If you travel alone and hold a scooter or motorcycle licence, a [scooter rental in Santa Teresa](/scooter-rental-santa-teresa) is a cheaper third option for getting around on the paved main road.
 
-Delivery matters too. Some options for [ATV rental in Santa Teresa](/) include free delivery and collection at key locations along the coast, so you don't need to find a separate rental office.
+Delivery matters too. Some options for [ATV rental in Santa Teresa](/) include delivery and collection at key locations along the coast (a delivery fee may apply depending on where you are staying), so you don't need to find a separate rental office.
 
 ### When a Taxi Is Usually the Simpler Choice
 
@@ -34,7 +34,7 @@ A taxi leaves navigation and vehicle control to someone familiar with local dust
 
 A quad suits licensed visitors making several trips a day between beaches, restaurants, surf breaks, shops, and accommodations. It's especially useful when plans change throughout the day.
 
-A fleet of Kymco, Honda and Yamaha quads offers straightforward controls (two of the three are fully automatic), and the more powerful models help on unpaved side roads and steep driveways. Rates decrease for longer rentals with [some providers](/blog/best-atv-rentals-santa-teresa), so compare multi-day terms rather than repeatedly booking single days.
+A fleet of Honda quads from 250cc to 520cc offers straightforward controls (no clutch lever on any of them), and the more powerful models help on unpaved side roads and steep driveways. Rates decrease for longer rentals with [some providers](/blog/best-atv-rentals-santa-teresa), so compare multi-day terms rather than repeatedly booking single days.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img

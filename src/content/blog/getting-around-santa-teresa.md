@@ -11,7 +11,7 @@ tldr:
   - "Santa Teresa runs several kilometres along the coast, so walking only works if you stay close to the main strip."
   - "The main road through to Mal País is paved. Side roads, hill tracks, and the routes toward Manzanillo are not, and they get rough after rain."
   - "Taxis are fine for airport runs and late nights, but daily rides add up fast and you often wait a long time."
-  - "For stays longer than a day or two, a 4x4 ATV is the most practical option, and rentals deliver free to hotels in Santa Teresa, Playa Carmen, and Mal País."
+  - "For stays longer than a day or two, a 4x4 ATV is the most practical option, and quads can be delivered to hotels in Santa Teresa, Playa Carmen, and Mal País."
 ---
 
 Santa Teresa is not a compact town. It runs several kilometres along a road that is paved through the main stretch and into Mal País, with side tracks, hill roads, and routes north toward Manzanillo that are unpaved and can get rough after rain. Getting from one end to the other, and to the areas around Playa Hermosa, Playa Carmen, and beyond, takes more than a short walk.
@@ -60,7 +60,7 @@ Some visitors [rent a car](/blog/atv-vs-rental-car-in-santa-teresa-how-to-choose
 
 ### Renting a scooter or motorbike
 
-If you ride alone and mostly stick to the paved main road, a scooter is the cheapest way to have your own wheels. A [scooter rental in Santa Teresa](/scooter-rental-santa-teresa) starts at $55 a day on a fully automatic Honda Navi, and it parks anywhere. Two catches: you need a valid scooter or motorcycle licence, and a scooter is far less stable than a quad on the side roads once the green-season mud arrives.
+If you ride alone and mostly stick to the paved main road, a scooter is the cheapest way to have your own wheels. A [scooter rental in Santa Teresa](/scooter-rental-santa-teresa) starts at $50 a day on a fully automatic Honda Navi, and it parks anywhere. Two catches: you need a valid scooter or motorcycle licence, and a scooter is far less stable than a quad on the side roads once the green-season mud arrives.
 
 ### Renting an ATV
 
@@ -88,7 +88,7 @@ If you ride alone and mostly stick to the paved main road, a scooter is the chea
   />
 </div>
 
-**They cost less than daily taxis for multi-day stays.** At $70 per day, the math works in favour of renting if you are moving around more than once or twice a day.
+**They cost less than daily taxis for multi-day stays.** From $85 per day, the math works in favour of renting if you are moving around more than once or twice a day.
 
 ## How far can you actually go
 
@@ -182,9 +182,9 @@ To [rent an ATV in Santa Teresa](/blog/best-atv-rentals-santa-teresa) you need a
 
 Wear closed shoes too. Flip-flops are not safe on a quad, and sneakers are all it takes.
 
-## Free hotel delivery
+## Hotel delivery
 
-The quad comes to you. Give your hotel or Airbnb address, the ATV arrives, you get a walkthrough of the controls, and you start from wherever you are staying. At the end of the rental it is collected from the same spot. For visitors staying on the hills above Santa Teresa, or anywhere that is a walk from the main road, this saves time at both ends of the trip.
+The quad comes to you. Give your hotel or Airbnb address, the ATV arrives, you get a walkthrough of the controls, and you start from wherever you are staying. At the end of the rental it is collected from the same spot. A delivery fee may apply depending on where you are staying, so send your location when you book. For visitors staying on the hills above Santa Teresa, or anywhere that is a walk from the main road, this saves time at both ends of the trip.
 
 ## Conclusion
 

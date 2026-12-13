@@ -5,7 +5,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
-import { site, whatsappLink, atvFleet, atvFromRate, bikeFromRate, utvFromRate } from '../data/site';
+import { site, whatsappLink, atvFleet, atvFromRate, bikeFromRate, utvFromRate, deliveryNote } from '../data/site';
 import { fleetOffersSchema, faqSchema } from '../data/schema';
 import BookingWidget from '../components/BookingWidget.astro';
 
@@ -48,7 +48,7 @@ const comparison = [
 const faqs = [
   {
     q: 'How much is the security deposit?',
-    a: 'From $500, depending on which quad you rent. It is held on a card or paid in cash at pickup, and it is one deposit for the whole rental, not a daily charge.',
+    a: 'It depends on what you rent, and we confirm the amount on WhatsApp before you book. It is held on a card or paid in cash at pickup, and it is one deposit for the whole rental, not a daily charge.',
   },
   {
     q: 'When do I get my deposit back?',
@@ -68,16 +68,16 @@ const faqs = [
   },
   {
     q: 'Are there any other fees?',
-    a: 'No booking fee, and delivery is free in Santa Teresa, Mal País, Playa Carmen and Playa Hermosa. Delivery to Cóbano or Cabuya has an extra fee, and optional damage cover is charged per day if you choose it.',
+    a: `No booking fee. ${deliveryNote} Optional damage cover is charged per day if you choose it.`,
   },
 ];
 
 const schema = [fleetOffersSchema(`${site.url}/pricing`), faqSchema(faqs)];
 
 const extras = [
-  { label: 'Security deposit', detail: 'From $500, held on card or in cash, refunded on return. Amount depends on quad type.' },
+  { label: 'Security deposit', detail: 'Held on card or in cash, refunded on return. The amount depends on the vehicle and is confirmed when you book.' },
   { label: 'Fuel', detail: 'Full at pickup, full on return. Refuelling on your behalf is charged at an extra cost, not the pump price.' },
-  { label: 'Delivery', detail: 'Free in Santa Teresa, Mal País, Playa Carmen and Playa Hermosa. Extra fee to Cóbano or Cabuya.' },
+  { label: 'Delivery', detail: deliveryNote },
   { label: 'Optional damage cover', detail: 'Available per day. Reduces what you are liable for if the quad comes back damaged.' },
   { label: 'Payment', detail: 'Cash in colones or US dollars, or card. A 50% deposit secures your dates when you reserve; the rest is due at pickup.' },
 ];
@@ -85,7 +85,7 @@ const extras = [
 
 <BaseLayout
   title="ATV Rental Prices Santa Teresa (2026) | Rent ATV Santa Teresa"
-  description={`What an ATV rental costs in Santa Teresa, Costa Rica in 2026: from $${atvFromRate}/day by quad, the $500 deposit explained, plus side-by-side and tour prices.`}
+  description={`What an ATV rental costs in Santa Teresa, Costa Rica in 2026: from $${atvFromRate}/day for a Honda quad, the deposit explained, plus side-by-side and tour prices.`}
   schema={schema}
   mobileBar={{ message: "Hi! I was checking your pricing page and I'd like to rent an ATV in Santa Teresa." }}
 >
@@ -93,14 +93,14 @@ const extras = [
   <PageHero
     eyebrow="Rates"
     title="ATV rental prices in Santa Teresa (2026)"
-    subtitle="Every rate includes helmets, basic insurance and free delivery within Santa Teresa. You start with a full tank of fuel and return it full; fuel itself isn't included in the rate. No booking fee and nothing added at the counter."
+    subtitle="Every rate includes helmets and basic insurance, and the quad is delivered to where you are staying. You start with a full tank of fuel and return it full; fuel itself isn't included in the rate. No booking fee, and the delivery cost is confirmed before you book."
   />
 
   <section class="page-x section-y" aria-labelledby="rental-rates">
     <SectionHeading
       eyebrow="Self-drive"
       title="Rental rates"
-      subtitle="Rates are per quad, not per person, and a passenger rides at no extra charge. Every rate includes helmets, the cargo box and free delivery in Santa Teresa."
+      subtitle="Rates are per quad, not per person, and a passenger rides at no extra charge. Every rate includes helmets and the cargo box. A delivery fee may apply depending on where you are staying."
     />
 
     <div class="mt-8 overflow-x-auto">
@@ -127,12 +127,13 @@ const extras = [
     </div>
 
     <p class="mt-6 text-base text-muted">
-      Every rental is by the 24-hour day, so one day is the minimum. The
-      security deposit, from $500, also varies by quad. See the fleet and
+      Every rental is by the 24-hour day, so one day is the minimum, and
+      rates include taxes. The refundable security deposit depends on the
+      vehicle and is confirmed when you book. See the fleet and
       what comes with each rental on the
       <a href="/" class="link-inline">ATV rental in Santa Teresa</a> page. Need
-      room for more people? <a href="/utv-rentals-santa-teresa" class="link-inline">Side-by-side rentals</a> start
-      at ${utvFromRate} a day, and <a href="/atv-tours-santa-teresa" class="link-inline">guided ATV tours</a> start at $180 per ATV.
+      room for more people? A <a href="/utv-rentals-santa-teresa" class="link-inline">Honda Pioneer side-by-side</a> seats 5
+      for ${utvFromRate} a day, and <a href="/atv-tours-santa-teresa" class="link-inline">guided ATV tours</a> start at $180 per ATV.
       Riding solo? <a href="/scooter-rental-santa-teresa" class="link-inline">Scooter and motorbike rentals</a> start
       at ${bikeFromRate} a day.
     </p>
@@ -170,9 +171,9 @@ const extras = [
         </table>
       </div>
       <p class="mt-6 max-w-3xl text-base text-muted">
-        Fuel is extra: you start full and return full. Delivery is free in
-        Santa Teresa, Mal País, Playa Carmen and Playa Hermosa, and there is
-        no booking fee.
+        Fuel is extra: you start full and return full. A delivery fee may
+        apply depending on where you are staying (send your location to
+        check), and there is no booking fee.
       </p>
     </div>
   </section>

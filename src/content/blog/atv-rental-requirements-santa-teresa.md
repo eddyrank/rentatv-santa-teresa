@@ -7,8 +7,8 @@ tldr:
   - "The main road through Santa Teresa to Mal País and Cóbano is paved. Side roads, hill routes, and the stretch toward Manzanillo and Montezuma are not, and they get rough after rain."
   - "Driving on the beach is against the law here. Ride the road down to the sand, then park and walk the rest of the way."
 pubDate: 2026-11-23
-image: "/photos/fleet-kymco-front-1200.webp"
-imageAlt: "A red Kymco 300cc ATV with a rear cargo box, parked on a sandy jungle path in Santa Teresa"
+image: "/photos/fleet-honda-river-1200.webp"
+imageAlt: "Four red Honda ATVs with rear cargo boxes lined up in a shallow river on the Nicoya Peninsula"
 tags: ["atv rental requirements", "santa teresa", "driver's licence", "travel tips"]
 featured: false
 ---
@@ -55,7 +55,7 @@ The same licence and shoe rules apply whether the plan for the day is a beach, a
 
 ## Picking the right quad for the roads you will ride
 
-Rentals here mostly come down to three models, and which one you need depends more on where you are going than how experienced you are. The Kymco 300cc is fully automatic and the easiest to start on, good for the coast road and short hops between Playa Carmen and Santa Teresa. The Honda 420cc has more power and shifts with your foot, which some riders prefer once they are comfortable. The Yamaha 450cc is the one I would pick for the hill roads, [the ride up to Manzanillo](/blog/manzanillo-beach-atv-santa-teresa), and anything in the green season, because the extra power and clearance matter most exactly where the road gets worst.
+The rental quads here are all Honda, from 250cc to 520cc, and which one you need depends more on where you are going than how experienced you are. The 250cc is the lightest and easiest to start on, good for the coast road and short hops between Playa Carmen and Santa Teresa. The 420cc is the all-rounder with enough pull for two riders. The 500cc or 520cc is the one I would pick for the hill roads, [the ride up to Manzanillo](/blog/manzanillo-beach-atv-santa-teresa), and anything in the green season, because the extra power and clearance matter most exactly where the road gets worst.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
@@ -71,7 +71,7 @@ Rentals here mostly come down to three models, and which one you need depends mo
   />
 </div>
 
-Rates start at $70 a day for the Kymco, with the Honda and Yamaha a little more. Delivery to your hotel in Santa Teresa, Playa Carmen, or Mal País is included, with a full tank, whichever model you pick.
+Rates are $85 a day for the 250cc and $95 a day for the 420cc, 500cc or 520cc. Delivery to your hotel in Santa Teresa, Playa Carmen, or Mal País is included, with a full tank, whichever model you pick.
 
 ## Where you can't ride, no matter what
 

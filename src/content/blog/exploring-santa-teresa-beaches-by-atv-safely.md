@@ -47,9 +47,9 @@ Road conditions, tides, wildlife nesting areas, and landowner rules can change. 
 
 Start with flatter, familiar routes before you consider remote roads or steep climbs. Plan around weather, fuel, daylight, and the confidence of the least experienced rider in your group.
 
-The rental quads around here are mostly Kymco, Honda and Yamaha. The Kymco and Yamaha are fully automatic, so there are no gears to manage, and the Honda is semi-automatic with a foot shifter. Any quad still needs smooth throttle input, controlled braking, and careful steering on anything loose or wet.
+The rental quads around here are Honda, from 250cc to 520cc, with no clutch lever to manage. Any quad still needs smooth throttle input, controlled braking, and careful steering on anything loose or wet.
 
-Rates start at $70 a day. Confirm the final rate, fuel policy, permitted areas, and deposit before you take the quad, and see my <a href="/blog/best-atv-rentals-santa-teresa">comparison of ATV rentals in Santa Teresa</a> if you want to check how providers differ on that, or my rundown of <a href="/blog/atv-rental-requirements-santa-teresa">what you actually need to rent one</a>.
+Rates start at $85 a day. Confirm the final rate, fuel policy, permitted areas, and deposit before you take the quad, and see my <a href="/blog/best-atv-rentals-santa-teresa">comparison of ATV rentals in Santa Teresa</a> if you want to check how providers differ on that, or my rundown of <a href="/blog/atv-rental-requirements-santa-teresa">what you actually need to rent one</a>.
 
 ### Playa Carmen to Santa Teresa
 
@@ -170,7 +170,7 @@ An easy day can start at Playa Carmen, continue into Santa Teresa for lunch and 
 
 For something quieter, ride from Santa Teresa toward Manzanillo and check your fuel and daylight before heading back. If Mal País and Mar Azul interest you, make that coast its own half-day trip with slower riding and more stops. For more on how the roads connect across town, see my guide to <a href="/blog/getting-around-santa-teresa">getting around Santa Teresa</a>, and if the beach itself is not the point of your trip, here is <a href="/blog/non-surfing-activities-santa-teresa">what else there is to do in Santa Teresa besides surfing</a>.
 
-Free delivery and pickup at the main Santa Teresa-area spots can simplify the start and end of a multi-day rental. Whatever the delivery arrangement, inspect the vehicle and go over the controls before your first trip.
+Delivery and pickup at the main Santa Teresa-area spots can simplify the start and end of a multi-day rental. Whatever the delivery arrangement, inspect the vehicle and go over the controls before your first trip.
 
 ### Match the route to the rider
 

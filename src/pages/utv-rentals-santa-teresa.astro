@@ -15,11 +15,11 @@ const url = `${site.url}/utv-rentals-santa-teresa`;
 const faqs = [
   {
     q: 'What is the difference between a UTV and an ATV?',
-    a: 'An ATV (quad) is ridden like a motorbike, straddling the seat, and carries up to two people. A UTV, also called a side-by-side, is driven more like a small off-road car: you sit in seats with a steering wheel, and ours carry 4 or 5 people.',
+    a: 'An ATV (quad) is ridden like a motorbike, straddling the seat, and carries up to two people. A UTV, also called a side-by-side, is driven more like a small off-road car: you sit in seats with a steering wheel, and ours, the Honda Pioneer 1000-5, carries up to 5 people.',
   },
   {
     q: 'How much does a side-by-side rental cost in Santa Teresa?',
-    a: `The 4-seat side-by-side is $${utvFleet[0].rate24h} for 24 hours and the 5-seat side-by-side is $${utvFleet[1].rate24h} for 24 hours. Prices are per vehicle, not per person, and one day is the minimum rental.`,
+    a: `The Honda Pioneer 1000-5, a 5-seat side-by-side, is $${utvFleet[0].rate24h} for 24 hours. The price is per vehicle, not per person, and one day is the minimum rental.`,
   },
   {
     q: 'Do I need a licence to drive a UTV?',
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: 'Is a side-by-side or two ATVs better for a group of four?',
-    a: `A 4-seat side-by-side keeps everyone together and only needs one driver. Two ATVs from $${atvFromRate} each per day cost less, but need two licensed drivers and suit people who want to ride rather than be driven.`,
+    a: `A 5-seat side-by-side keeps everyone together and only needs one driver. Two ATVs from $${atvFromRate} each per day cost less, but need two licensed drivers and suit people who want to ride rather than be driven.`,
   },
   {
     q: 'Where can I take a side-by-side?',
@@ -38,7 +38,7 @@ const faqs = [
 const schema = [
   serviceSchema({
     name: 'UTV and side-by-side rental in Santa Teresa, Costa Rica',
-    description: `Rent a 1000cc side-by-side (UTV) for 4 or 5 people in Santa Teresa, Costa Rica, from $${utvFromRate} a day.`,
+    description: `Rent a Honda Pioneer 1000-5 side-by-side (UTV) for up to 5 people in Santa Teresa, Costa Rica, for $${utvFromRate} a day.`,
     url,
     serviceType: 'UTV rental',
     offers: utvFleet.flatMap((u) => [
@@ -51,11 +51,11 @@ const schema = [
 
 <BaseLayout
   title="UTV & Side-by-Side Rental Santa Teresa | Rent ATV Santa Teresa"
-  description={`Rent a 1000cc side-by-side (UTV) for 4 or 5 people in Santa Teresa, Costa Rica, from $${utvFromRate} a day. One driver, the whole group together.`}
+  description={`Rent a Honda Pioneer 1000-5 side-by-side (UTV) for up to 5 people in Santa Teresa, Costa Rica, for $${utvFromRate} a day. One driver, the whole group together.`}
   schema={schema}
   mobileBar={{
     title: 'Side-by-side rental',
-    detail: `From $${utvFromRate}/day · 4 or 5 seats`,
+    detail: `$${utvFromRate}/day · up to 5 seats`,
     message: "Hi! I'd like to rent a side-by-side (UTV) in Santa Teresa.",
   }}
 >
@@ -67,7 +67,7 @@ const schema = [
         <p class="eyebrow">Side-by-sides · Santa Teresa</p>
         <h1 id="utv-hero" class="mt-3 max-w-3xl text-h2 sm:text-h1">UTV and side-by-side rental in Santa Teresa</h1>
         <p class="mt-4 max-w-2xl text-lead text-muted">
-          Travelling as a family or a group? A side-by-side seats 4 or 5 people with one driver, so everyone
+          Travelling as a family or a group? A Honda Pioneer side-by-side seats up to 5 people with one driver, so everyone
           rides together on the same dirt roads, hill routes and beach runs as the quads.
         </p>
         <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-hairline pt-6">
@@ -77,7 +77,7 @@ const schema = [
           </div>
           <div>
             <dt class="text-body text-muted">Seats</dt>
-            <dd class="stat-num">4–5</dd>
+            <dd class="stat-num">5</dd>
           </div>
           <div>
             <dt class="text-body text-muted">Engine</dt>
@@ -85,7 +85,7 @@ const schema = [
           </div>
         </dl>
         <div class="photo-card mt-8 hidden lg:block">
-          <Photo name="utv-4-seat" alt={utvFleet[0].alt} sizes="(min-width: 1024px) 50vw, 100vw" eager />
+          <Photo name="utv-5-seat" alt="Dark green Honda Pioneer 1000-5 side-by-side (UTV) for rent in Santa Teresa" sizes="(min-width: 1024px) 50vw, 100vw" eager />
         </div>
       </div>
       <div id="book-now">
@@ -95,8 +95,8 @@ const schema = [
   </section>
 
   <section class="page-x section-y" aria-labelledby="utv-rates">
-    <SectionHeading eyebrow="Rates" title="Two side-by-sides, both 1000cc" subtitle="Prices are per vehicle, not per person." />
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <SectionHeading eyebrow="Rates" title="The Honda Pioneer 1000-5" subtitle="Automatic, 4x4, seats 5. The price is per vehicle, not per person." />
+    <div class="mt-8 grid max-w-3xl gap-6">
       {utvFleet.map((u) => (
         <article>
           <div class="photo-card">
@@ -130,9 +130,9 @@ const schema = [
       </table>
     </div>
     <div class="mt-8 grid gap-6 sm:grid-cols-3">
-      <InfoCard label="From" value={`$${utvFromRate}`} detail="per 24 hours" />
-      <InfoCard label="Seats" value="4 or 5" detail="One licensed driver" />
-      <InfoCard label="Engine" value="1000cc" detail="Both side-by-sides" />
+      <InfoCard label="Price" value={`$${utvFromRate}`} detail="per 24 hours" />
+      <InfoCard label="Seats" value="5" detail="One licensed driver" />
+      <InfoCard label="Engine" value="1000cc" detail="Automatic, 4x4" />
     </div>
     <p class="mt-6 max-w-3xl text-base text-muted">
       Send your dates and group size on WhatsApp and we will confirm availability,

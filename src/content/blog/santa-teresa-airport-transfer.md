@@ -82,14 +82,14 @@ Whichever route you take, aim to reach your accommodation while there is still d
 
 ## Conclusion
 
-However you get here, [getting around once you arrive](/blog/getting-around-santa-teresa) is the simpler part of the trip. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, so you are not left arranging one more vehicle on top of the journey you just had. Rates start at $70 for 24 hours. Bring your [physical driver's licence](/blog/atv-rental-requirements-santa-teresa), since a photo on your phone is not accepted, and you will be ready to start exploring as soon as the quad shows up.
+However you get here, [getting around once you arrive](/blog/getting-around-santa-teresa) is the simpler part of the trip. Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, so you are not left arranging one more vehicle on top of the journey you just had. Rates start at $85 for 24 hours. Bring your [physical driver's licence](/blog/atv-rental-requirements-santa-teresa), since a photo on your phone is not accepted, and you will be ready to start exploring as soon as the quad shows up.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
-    src="/photos/fleet-kymco-front-1200.webp"
-    srcset="/photos/fleet-kymco-front-800.webp 800w, /photos/fleet-kymco-front-1200.webp 1200w"
+    src="/photos/fleet-honda-red-1200.webp"
+    srcset="/photos/fleet-honda-red-800.webp 800w, /photos/fleet-honda-red-1200.webp 1200w"
     sizes="(min-width: 1024px) 700px, 100vw"
-    alt="A red quad with a rear cargo box parked on a sandy track under the trees, the kind of ATV you can have delivered once you arrive in Santa Teresa"
+    alt="A red Honda quad with a front rack, the kind of ATV you can have delivered once you arrive in Santa Teresa"
     width="1200"
     height="900"
     loading="lazy"

@@ -5,7 +5,7 @@ tldr:
   - "Playa Manzanillo is about 14 km north of Santa Teresa, roughly 35 minutes by ATV depending on conditions."
   - "The road north past Playa Hermosa is unpaved. It is dusty and corrugated in the dry season and can get rutted and muddy in the green season."
   - "There is nothing to buy once you get there, so bring water, a snack and cash, and leave enough daylight for the ride back."
-  - "Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, and rates start at $70 a day."
+  - "Quads can be delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, and rates start at $85 a day."
 pubDate: 2026-10-26
 image: "/photos/manzanillo-headland-1200.webp"
 imageAlt: "A quiet, empty beach at Manzanillo backed by a forested headland, with calm green water under an overcast sky"
@@ -58,10 +58,10 @@ Leave Santa Teresa by early-to-mid afternoon at the latest if Manzanillo is the 
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
-    src="/photos/fleet-kymco-front-1200.webp"
-    srcset="/photos/fleet-kymco-front-800.webp 800w, /photos/fleet-kymco-front-1200.webp 1200w"
+    src="/photos/fleet-honda-river-1200.webp"
+    srcset="/photos/fleet-honda-river-800.webp 800w, /photos/fleet-honda-river-1200.webp 1200w"
     sizes="(min-width: 1024px) 700px, 100vw"
-    alt="A red Kymco ATV with a locking cargo box and front rack, parked on the sand under the palms"
+    alt="Four red Honda ATVs with rear cargo boxes lined up in a shallow river"
     width="1200"
     height="900"
     loading="lazy"
@@ -70,7 +70,7 @@ Leave Santa Teresa by early-to-mid afternoon at the latest if Manzanillo is the 
   />
 </div>
 
-With a quad delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, the Manzanillo run can start right from your door. The locking cargo box on the back is enough for towels, water and a dry shirt, which is all you really need for a beach you are mostly visiting to sit on. Rates start at $70 a day, and the [Santa Teresa ATV rental page](/) compares the three quads. If this is your first time renting, check the [licence and gear you need](/blog/atv-rental-requirements-santa-teresa) before you book.
+With a quad delivered to your hotel in Santa Teresa, Playa Carmen or Mal País with a full tank, the Manzanillo run can start right from your door. The locking cargo box on the back is enough for towels, water and a dry shirt, which is all you really need for a beach you are mostly visiting to sit on. Rates start at $85 a day, and the [Santa Teresa ATV rental page](/) compares the four quads. If this is your first time renting, check the [licence and gear you need](/blog/atv-rental-requirements-santa-teresa) before you book.
 
 ## Conclusion
 

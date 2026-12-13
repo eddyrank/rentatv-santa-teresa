@@ -7,7 +7,7 @@ image: "/photos/atv-beach-sunset-1200.webp"
 imageAlt: "A rental ATV parked under the trees at the edge of Mar Azul beach at sunset, near Santa Teresa"
 featured: false
 tldr:
-  - "Rent ATV Santa Teresa is the pick for a quad delivered free to your accommodation, from $70/day, plus side-by-sides and guided tours."
+  - "Rent ATV Santa Teresa is the pick for a quad delivered to your accommodation, from $85/day, plus side-by-sides and guided tours."
   - "Vroom8 suits people comparing ATVs, UTVs, and motorcycles in one place; ATValerios and Buggy Blue are local alternatives; Quad Tours Costa Rica suits guided tours."
   - "Compare the total cost for your exact dates (taxes, deposit, fuel, insurance), not the headline daily rate."
   - "Ask every provider whether beaches, night riding, and river crossings are allowed before you set off."
@@ -27,7 +27,7 @@ Santa Teresa lies on Costa Rica's Nicoya Peninsula, where destinations are sprea
       <tr><th>Provider</th><th>Best for</th><th>Starting price*</th><th>Key strength</th></tr>
     </thead>
     <tbody>
-      <tr><td>Rent ATV Santa Teresa</td><td>Delivered ATVs, side-by-sides and tours</td><td><a href="/pricing">From $70/day</a></td><td>Delivery, helmets, basic liability insurance, and roadside help</td></tr>
+      <tr><td>Rent ATV Santa Teresa</td><td>Delivered ATVs, side-by-sides and tours</td><td><a href="/pricing">From $85/day</a></td><td>Delivery, helmets, basic liability insurance, and roadside help</td></tr>
       <tr><td>Vroom8</td><td>Broad vehicle choice</td><td>Varies by listing</td><td>ATVs, UTVs, and motorcycles</td></tr>
       <tr><td>ATValerios</td><td>Established ATV specialist</td><td>From $70/day</td><td>Named Honda 420 model and local route support</td></tr>
       <tr><td>Buggy Blue</td><td>Clear cash versus card pricing</td><td>From $75/day + tax</td><td>Separate payment-method rates</td></tr>
@@ -42,7 +42,7 @@ Santa Teresa lies on Costa Rica's Nicoya Peninsula, where destinations are sprea
 
 Rent ATV Santa Teresa arranges self-drive rentals for licensed visitors staying in Santa Teresa, Playa Carmen, [Playa Hermosa](/blog/playa-hermosa-atv-santa-teresa), or Mal País. The quad comes to you, which suits travelers who need flexible transportation between accommodation, restaurants, surf spots, and shops.
 
-The fleet is a Kymco 300cc and a Yamaha 450cc, both fully automatic, and a semi-automatic Honda 420cc. The Yamaha has the most power for rough roads, muddy sections, and the steep driveways up to hillside villas. Groups can rent a 4- or 5-seat side-by-side, and there are guided ATV tours to the Montezuma waterfalls.
+The fleet is all Honda: a 250cc, a 420cc, a 500cc and a 520cc, none with a clutch lever. The 500 and 520 have the most power for rough roads, muddy sections, and the steep driveways up to hillside villas. Groups can rent a 5-seat Honda Pioneer side-by-side, and there are guided ATV tours to the Montezuma waterfalls.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
@@ -60,14 +60,14 @@ The fleet is a Kymco 300cc and a Yamaha 450cc, both fully automatic, and a semi-
 
 **Key features:**
 
-- Kymco, Honda and Yamaha quads, rented by the day or the week
+- Honda quads from 250cc to 520cc, rented by the day or the week
 - Passenger seating and a locking cargo box on every quad
 - 4- and 5-seat side-by-sides and guided ATV tours
-- Free delivery and collection in Santa Teresa, Playa Carmen, Playa Hermosa, and Mal País
+- Delivery and collection in Santa Teresa, Playa Carmen, Playa Hermosa, and Mal País (a delivery fee may apply depending on location)
 - A helmet for every rider and basic liability insurance included
 - Controls walkthrough at delivery, local route advice, and roadside help if something fails on the road
 
-**Pricing:** $70 to $90 per 24 hours depending on the quad (one day is the minimum), the same rate however long you rent, with full details on the [pricing page](/pricing). The refundable security deposit starts at $500. The quad arrives with a full tank and goes back full.
+**Pricing:** $85 to $95 per 24 hours depending on the quad (one day is the minimum), taxes included, the same rate however long you rent, with full details on the [pricing page](/pricing). A refundable security deposit applies. The quad arrives with a full tank and goes back full.
 
 **Ideal for:** Riders with a valid physical driver's licence who want a delivered ATV for several days of independent travel.
 
@@ -205,7 +205,7 @@ Start by deciding whether the ATV is daily transportation or a one-day activity,
   <ul>
     <li>Bring your physical driver's licence (a photo on your phone isn't enough).</li>
     <li>Confirm the transmission and passenger capacity of the exact vehicle.</li>
-    <li>Check that your accommodation is inside the free delivery area.</li>
+    <li>Ask what delivery costs to your accommodation.</li>
     <li>Ask whether the quoted price includes taxes.</li>
     <li>Ask how much the security deposit is and how it's refunded.</li>
     <li>Check the fuel level at handover and what it should be on return.</li>
@@ -218,10 +218,10 @@ Those details matter more than a small difference in the advertised daily rate.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
-    src="/photos/fleet-kymco-front-1200.webp"
-    srcset="/photos/fleet-kymco-front-800.webp 800w, /photos/fleet-kymco-front-1200.webp 1200w"
+    src="/photos/fleet-honda-red-1200.webp"
+    srcset="/photos/fleet-honda-red-800.webp 800w, /photos/fleet-honda-red-1200.webp 1200w"
     sizes="(min-width: 1024px) 700px, 100vw"
-    alt="Red Kymco ATV from the rental fleet, parked on a sandy track in Santa Teresa"
+    alt="Red Honda ATV with a front rack, the kind of quad rented in Santa Teresa"
     width="1200"
     height="900"
     loading="lazy"
@@ -238,7 +238,7 @@ Every provider here suits someone. If what you want is a quad brought to your do
 
 ### How much does it cost to rent an ATV for the day?
 
-At Rent ATV Santa Teresa, the daily rate starts at $70, the same for any length of rental. As listed on their websites in September 2026, ATValerios' Honda 420 starts at $70 per day, and Buggy Blue starts at $75 cash or $85 by card plus taxes. Confirm current rates and which vehicle a rate applies to before booking.
+At Rent ATV Santa Teresa, the daily rate starts at $85, the same for any length of rental. As listed on their websites in September 2026, ATValerios' Honda 420 starts at $70 per day, and Buggy Blue starts at $75 cash or $85 by card plus taxes. Confirm current rates and which vehicle a rate applies to before booking.
 
 ### What are some of the best things to do in Santa Teresa, Costa Rica?
 

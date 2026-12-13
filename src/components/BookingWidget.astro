@@ -107,7 +107,7 @@ const config = isTour
       discount: null,
       intro: "Hi! I'd like to request a quad rental in Santa Teresa.",
       cta: 'booking_widget',
-      note: 'Final price confirmed by the owner on WhatsApp. Free delivery in Santa Teresa.',
+      note: 'Final price and delivery cost confirmed by the owner on WhatsApp.',
     };
 
 const fieldClass =
@@ -193,6 +193,9 @@ const scriptData = {
         placeholder="e.g. Hotel Tropico, Santa Teresa"
         class:list={[fieldClass, 'placeholder:text-muted']}
       />
+      {!isTour && (
+        <p class="mt-1.5 text-body text-muted">A delivery fee may apply depending on your location. Add it here and we will confirm.</p>
+      )}
     </div>
   </div>
 
