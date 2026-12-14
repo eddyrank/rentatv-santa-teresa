@@ -2,7 +2,7 @@
 title: "Cabo Blanco Reserve by ATV from Santa Teresa: route, hours and hiking"
 description: "How to reach Cabo Blanco Reserve by ATV from Santa Teresa: the route via Cóbano and Cabuya, opening days, the Sueco trail and what to bring."
 tldr:
-  - "Cabo Blanco is at the very tip of the Nicoya Peninsula, about 30 km from Santa Teresa. Ride the main road through Cóbano and Montezuma to Cabuya, not the hill road from Mal País."
+  - "Cabo Blanco is at the very tip of the Nicoya Peninsula, about 30 km from Santa Teresa. The main road through Cóbano and Montezuma is the easy route; the hill road from Mal País is faster but unpaved, so ride it with caution."
   - "The reserve is closed Monday and Tuesday. It opens around 8am and closes around 4pm the rest of the week, so check before you go."
   - "The ATV gets you to the entrance, then you walk. Quads stay in the parking area, and the Sueco trail to the beach is a long, hot hike."
   - "Leave Santa Teresa by 7:30, carry water, cash and closed shoes, and plan to be riding home well before dark."
@@ -37,7 +37,7 @@ Once you leave the pavement after Cóbano, the surface changes from stretch to s
   />
 </div>
 
-There is a shorter line on the map from Mal País over the hills to Cabuya. Skip it. It has steep climbs, loose rock and river crossings, and after rain it is a different road from the one you saw on Google. It is fine for experienced riders who know it. For everyone else, the extra distance through Cóbano is worth it.
+There is a shorter line on the map from Mal País over the hills to Cabuya. It is faster, but it is unpaved, so conditions change: steep climbs, loose rock and river crossings, and after heavy rain it is a different road from the one you saw on Google. Ride it with caution and take it slowly. If it has been raining hard, the main road through Cóbano is the safer bet.
 
 ## Opening hours, fees and the trails
 
@@ -62,7 +62,7 @@ If you want to reach the beach, be at the gate by around 9 and give yourself a t
 
 ## Why a quad works for this trip
 
-Cabo Blanco is far enough that a taxi there and back gets expensive, and there is no easy way to get picked up from Cabuya when you are done. With a quad you leave when you want, stop in Montezuma for a swim or lunch on the way home, and do not have to hike to a schedule. If a full day feels like too much, [the ride up to Manzanillo](/blog/manzanillo-beach-atv-santa-teresa) is the shorter version of the same idea, a quiet beach without the long drive, or stop at [the Mal País tide pools](/blog/mal-pais-tide-pools-atv) on the way out of town for something even shorter. If you make it back to town with light to spare, it is also an easy ride to [one of the best sunset spots in Santa Teresa](/blog/sunset-spots-santa-teresa) before you call it a day.
+Cabo Blanco is far enough that a taxi there and back gets expensive, and there is no easy way to get picked up from Cabuya when you are done. With a quad you leave when you want, stop in Montezuma for a swim or lunch on the way home (or start there, with an [ATV rental in Montezuma](/atv-rentals-montezuma) if that is where you are staying), and do not have to hike to a schedule. If a full day feels like too much, [the ride up to Manzanillo](/blog/manzanillo-beach-atv-santa-teresa) is the shorter version of the same idea, a quiet beach without the long drive, or stop at [the Mal País tide pools](/blog/mal-pais-tide-pools-atv) on the way out of town for something even shorter. If you make it back to town with light to spare, it is also an easy ride to [one of the best sunset spots in Santa Teresa](/blog/sunset-spots-santa-teresa) before you call it a day.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
@@ -100,7 +100,7 @@ A bit over an hour each way for roughly 30 km, via Cóbano, Montezuma and Cabuya
 
 ### Is the road to Cabo Blanco suitable for beginners?
 
-The main route through Cóbano and Montezuma is the right choice for first-time riders, as long as you take the unpaved sections slowly. Skip the hill road from Mal País to Cabuya, which is steep and has river crossings.
+The main route through Cóbano and Montezuma is the right choice for first-time riders, as long as you take the unpaved sections slowly. The hill road from Mal País to Cabuya is faster but unpaved, steep and has river crossings, so ride it with caution, especially after heavy rain.
 
 ### What days is Cabo Blanco Reserve open?
 

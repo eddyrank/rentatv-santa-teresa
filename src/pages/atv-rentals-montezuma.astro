@@ -1,0 +1,403 @@
+---
+/**
+ * Montezuma landing page. Copy drafted against a Rankability brief
+ * (project 45721394-762d-4f0e-a6eb-6bff9f752d62, scored 99/100) and adapted
+ * to the site's layout. Rates, fleet and delivery wording come from site.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBand from '../components/CtaBand.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+import Photo from '../components/Photo.astro';
+import { site, atvFleet, utvFleet, bikeFleet, deliveryNote, taxPercent } from '../data/site';
+import { serviceSchema, faqSchema } from '../data/schema';
+
+// The Montezuma operator doesn't rent the 250cc, so this page lists the 420cc and up.
+const mzFleet = atvFleet.filter((q) => q.id !== 'honda250');
+const mzFromRate = Math.min(...mzFleet.map((q) => q.rate24h));
+const pioneer = utvFleet[0];
+const navi = bikeFleet.find((b) => b.id === 'navi')!;
+const xr = bikeFleet.find((b) => b.id === 'xr190')!;
+
+const faqs = [
+  {
+    q: 'How much does ATV rental cost in Montezuma, Costa Rica?',
+    a: `Honda quads are $${mzFromRate} per 24 hours for the 420cc, 500cc or 520cc. The Honda Pioneer side-by-side for five is $${pioneer.rate24h}. ${taxPercent}% tax is added on top.`,
+  },
+  {
+    q: 'Is there a minimum rental?',
+    a: 'One 24-hour day. There is no two-day minimum, and the daily rate is the same for any length of rental. Staying more than two weeks? Ask about a better price for a long rental.',
+  },
+  {
+    q: 'Can the quad be delivered to my hotel in Montezuma?',
+    a: `Yes, to hotels, cabinas and Airbnbs in and around Montezuma. ${deliveryNote}`,
+  },
+  {
+    q: 'Can two people ride one ATV?',
+    a: 'Yes. Every quad carries a driver and one extra passenger, and the passenger rides at no extra charge.',
+  },
+  {
+    q: 'Do I need a licence?',
+    a: "A valid physical car licence from your home country is enough for a quad or the side-by-side. The scooter and motorbike need a motorcycle licence. A photo on your phone is not accepted.",
+  },
+  {
+    q: 'How far is Santa Teresa from Montezuma?',
+    a: 'About 22 km, roughly 50 minutes by quad on the main road through Cóbano. The back road through Cabuya and Mal País is faster, but it is unpaved, so conditions change from week to week. Ride it with caution, especially after heavy rain.',
+  },
+];
+
+const fleetCopy: Record<string, string> = {
+  honda420: 'The all-rounder for two riders on the dirt roads',
+  honda500: 'The climb to Cóbano and the road south to Cabuya',
+  honda520: 'The most power, for long days and the steepest hills',
+};
+
+const included = [
+  'A helmet for every rider, in adult and youth sizes',
+  "A full tank at the start (bring it back full; fuel isn't included in the rate)",
+  'Basic liability insurance, with optional cover for damages',
+  'A walkthrough of the controls before you set off',
+  'Local advice on which roads are good right now and which to skip',
+  'Delivery and collection where you are staying (send your location to check for a delivery fee)',
+];
+
+const beforeYouRide = [
+  "Bring your physical driver's licence from home. A photo on your phone is not accepted.",
+  'You must be 18 or over to drive. Younger passengers can ride behind an adult.',
+  'Wear closed shoes. Flip-flops and quads are a bad mix on loose gravel.',
+  'Check the quad over with the person who delivers it and note any existing marks.',
+  'Save the WhatsApp number in case you need roadside help.',
+];
+
+const routes = [
+  {
+    place: 'Montezuma waterfall',
+    distance: 'Edge of town',
+    body: 'The trailhead lot is on the south edge of the village. Park the quad, then hike 20 to 30 minutes up the river to the main pool.',
+    link: { href: '/blog/montezuma-waterfall-atv-santa-teresa', label: 'Montezuma waterfall guide' },
+  },
+  {
+    place: 'Cabuya',
+    distance: 'About 8 km south',
+    body: 'An unpaved road along the coast. At low tide you can walk out to Cabuya Island and its cemetery.',
+  },
+  {
+    place: 'Cabo Blanco Nature Reserve',
+    distance: 'Just past Cabuya',
+    body: 'The oldest protected reserve in Costa Rica, with forest trails down to a quiet beach.',
+    link: { href: '/blog/cabo-blanco-reserve-atv', label: 'Cabo Blanco by ATV' },
+  },
+  {
+    place: 'Cóbano',
+    distance: 'About 7 km up the hill',
+    body: 'The nearest gas station, banks and supermarkets. Fill the tank here before a long day out.',
+  },
+  {
+    place: 'Santa Teresa and Mal País',
+    distance: 'About 22 km, 50 minutes',
+    body: 'Via Cóbano on the main road, for surf, sunsets and restaurants.',
+    link: { href: '/', label: 'ATV rentals in Santa Teresa' },
+  },
+];
+
+const steps = [
+  'Fill in the booking form with your dates, vehicle and where you are staying in Montezuma.',
+  'It opens WhatsApp with the message written for you. Send it.',
+  'Availability, the delivery fee and the security deposit are confirmed before you book.',
+  'Pay a 50% deposit to confirm your booking. The rest is due when the vehicle is delivered.',
+  'The vehicle is delivered, you get the walkthrough, and you ride.',
+];
+
+const schema = [
+  serviceSchema({
+    name: 'ATV rental in Montezuma, Costa Rica',
+    description: `Self-drive Honda ATV rental in Montezuma, Costa Rica, from $${mzFromRate} per 24 hours plus ${taxPercent}% tax. Honda Pioneer side-by-side for five, scooters and motorbikes too. Delivered to where you are staying.`,
+    url: `${site.url}/atv-rentals-montezuma`,
+    offers: mzFleet.map((q) => ({ price: q.rate24h, description: `${q.name} ATV, 24-hour rate` })),
+  }),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="ATV Rental Montezuma, Costa Rica | Self-Drive Honda Quads"
+  description={`ATV rental in Montezuma, Costa Rica: Honda quads from $${mzFromRate} per 24 hours, no two-day minimum. A 5-seat Pioneer, scooters and motorbikes too.`}
+  schema={schema}
+  mobileBar={{ title: 'ATV rental Montezuma', message: "Hi! I'd like to rent an ATV in Montezuma.", detail: `From $${mzFromRate}/day · Delivered to you` }}
+>
+  <Breadcrumb items={[{ label: 'Montezuma', href: '/atv-rentals-montezuma' }]} />
+
+  <!-- Hero -->
+  <section class="page-x section-y" aria-labelledby="montezuma-hero">
+    <div class="grid items-start gap-8 lg:grid-cols-[5fr_6fr] lg:gap-12">
+      <div>
+        <p class="eyebrow rule-marque">Self-drive · Montezuma</p>
+        <h1 id="montezuma-hero" class="mt-4 text-h2 sm:text-h1">ATV rental in Montezuma, Costa Rica</h1>
+        <p class="mt-5 max-w-lg text-lead text-muted">
+          Montezuma is the one village on the southern Nicoya Peninsula where you can feel stuck without
+          wheels. The town sits at the bottom of a steep, winding hill, and almost everything worth a day
+          out, from Cabuya to Cabo Blanco to Santa Teresa, is a ride away on roads that change with the season.
+        </p>
+        <p class="mt-4 max-w-lg text-base text-muted">
+          ATV rental in Montezuma, Costa Rica solves that: a Honda quad delivered to where you are staying,
+          rented by the 24-hour day, with helmets included. There is no two-day minimum and no hourly
+          pricing to work out. One day is the minimum, and the rate is the same however long you keep it.
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {['All Honda fleet', '420–520cc quads', '5-seat side-by-side', '24-hour minimum', 'Helmets included'].map((s) => (
+            <li class="rounded-sm bg-surface px-3 py-1.5 text-body text-muted">{s}</li>
+          ))}
+        </ul>
+        <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-hairline pt-5">
+          <div>
+            <dt class="text-body text-muted">From</dt>
+            <dd class="stat-num">${mzFromRate}<span class="text-h4 font-normal text-muted">/day</span></dd>
+          </div>
+          <div>
+            <dt class="text-body text-muted">Minimum</dt>
+            <dd class="stat-num">24h</dd>
+          </div>
+          <div>
+            <dt class="text-body text-muted">Riders</dt>
+            <dd class="stat-num">1–2</dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <BookingWidget intro="Hi! I'd like to request a quad rental in Montezuma." excludeAtv={['honda250']} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet -->
+  <section class="band-sand section-y" aria-labelledby="fleet">
+    <div class="page-x">
+      <SectionHeading
+        eyebrow="The fleet"
+        title="Montezuma ATV rental: self-drive vehicles for these roads"
+        subtitle="Every vehicle is a Honda, picked for the hills and dirt roads around Montezuma rather than for a showroom."
+      />
+      <h3 class="mt-10 text-h4">Honda ATVs</h3>
+      <p class="mt-3 max-w-3xl text-base text-muted">
+        ATVs, the 4-wheeled motorcycles everyone here calls quads, are the most practical way to go from one
+        place to another around Montezuma. Each quad carries a driver and one extra passenger, has racks and a
+        cargo box for a towel, water and shopping, and needs only a car licence to drive.
+      </p>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {mzFleet.map((q) => (
+          <article class="flex flex-col">
+            <div class="photo-card">
+              <Photo name={q.photo} alt={q.alt.replace('Santa Teresa', 'Montezuma')} />
+            </div>
+            <h4 class="mt-4 text-h4">{q.name}</h4>
+            <p class="mt-1 text-body font-semibold text-ink-2">${q.rate24h} per 24 hours</p>
+            <p class="mt-2 text-base text-muted">{fleetCopy[q.id]}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 max-w-3xl text-base text-muted">
+        None of the quads has a clutch lever, so inexperienced riders are usually comfortable within a few
+        minutes. All three are the same ${mzFromRate} a day, so the choice is about where you are going: the 420cc
+        for the village, the beach and the waterfall, the 500cc or 520cc for two riders on the hill out of town
+        or the ride to Santa Teresa.
+      </p>
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <div class="photo-card">
+            <Photo name={pioneer.photo} alt={pioneer.alt.replace('Santa Teresa', 'Montezuma')} sizes="(min-width: 1024px) 50vw, 100vw" />
+          </div>
+          <h3 class="mt-4 text-h4">Honda Pioneer 1000-5 side-by-side</h3>
+          <p class="mt-1 text-body font-semibold text-ink-2">${pioneer.rate24h} per 24 hours</p>
+          <p class="mt-2 text-base text-muted">
+            Travelling as a family or a group? The Pioneer is an automatic 4x4 side-by-side that seats five, with
+            one licensed driver. Everyone sits in a proper seat with a backrest, and you only have one vehicle to
+            park at the waterfall lot or the beach. More on the <a href="/utv-rentals-santa-teresa" class="link-inline">side-by-side page</a>.
+          </p>
+        </div>
+        <div>
+          <div class="photo-card">
+            <Photo name={navi.photo} alt={navi.alt} widths={[800]} sizes="(min-width: 1024px) 50vw, 100vw" />
+          </div>
+          <h3 class="mt-4 text-h4">Two-wheel alternatives</h3>
+          <p class="mt-1 text-body font-semibold text-ink-2">From ${navi.rate24h} per 24 hours</p>
+          <p class="mt-2 text-base text-muted">
+            Riding solo on the main roads? A Honda Navi scooter is ${navi.rate24h} per 24 hours and a Honda XR 190
+            dual-sport motorbike is ${xr.rate24h}. Both need a valid scooter or motorcycle licence, not just a car
+            licence. On the dirt roads south of Montezuma, a quad is far more stable than a scooter.
+            See <a href="/scooter-rental-santa-teresa" class="link-inline">scooters and motorbikes</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Included / before you ride -->
+  <section class="page-x section-y" aria-labelledby="whats-included">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <SectionHeading eyebrow="What you get" title="What is included and what to confirm" />
+        <ul class="mt-5 space-y-3">
+          {included.map((item) => (
+            <li class="flex items-start gap-3 text-base text-ink-2">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-base text-muted">
+          A delivery fee may apply depending on where you are staying in or around Montezuma, so send your
+          location when you book and the cost is confirmed before you commit. A refundable security deposit is
+          held on a card or in cash, and the amount is also confirmed when you book.
+        </p>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Before you ride" title="Turn up with these" />
+        <ul class="mt-5 space-y-3">
+          {beforeYouRide.map((item) => (
+            <li class="flex items-start gap-3 text-base text-ink-2">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-ink-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v4M12 16h.01" stroke-linecap="round" /></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Choosing -->
+  <section class="band-sand section-y" aria-labelledby="choose">
+    <div class="page-x">
+      <SectionHeading eyebrow="Which one?" title="Choose the right vehicle for your plans" />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="card">
+          <h3 class="text-h4">For one or two riders</h3>
+          <p class="mt-3 text-base text-muted">
+            Riding alone and only planning to potter between the village, the beach and the waterfall lot? The
+            420cc is plenty. For two people sharing one quad, the 500cc or 520cc makes the steep hill between
+            Montezuma and Cóbano calmer, for the same ${mzFromRate} a day. On your own with a motorcycle licence,
+            the scooter is cheaper still.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="text-h4">For groups and gear</h3>
+          <p class="mt-3 text-base text-muted">
+            The ATV or UTV question comes down to group size. With three to five people, one Pioneer side-by-side
+            at ${pioneer.rate24h} usually beats renting three quads, and only one person needs to drive. If everyone
+            wants to ride, quads keep it fun: two people per quad, each with a cargo box for bags and wet towels
+            after the falls.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Routes -->
+  <section class="page-x section-y" aria-labelledby="routes">
+    <SectionHeading
+      eyebrow="Where to go"
+      title="Routes from Montezuma and terrain awareness"
+      subtitle="A quad opens up the whole southern tip of the peninsula. Distances and times are approximate and depend on the road that week."
+    />
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {routes.map((r) => (
+        <div class="rounded-media border border-hairline p-6">
+          <p class="eyebrow">{r.distance}</p>
+          <h3 class="mt-2 text-h4">{r.place}</h3>
+          <p class="mt-2 text-base text-muted">{r.body}</p>
+          {r.link && <a href={r.link.href} class="link-inline mt-3 inline-block text-base">{r.link.label}</a>}
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+      <div>
+        <h3 class="text-h4">Plan for changing road conditions</h3>
+        <p class="mt-3 text-base text-muted">
+          The main road from Cóbano to Santa Teresa is paved, but the hill down into Montezuma is steep and
+          winding, and the coast road south to Cabuya is dirt. In the dry season, roughly December to April,
+          expect dust and washboard. In the green season, roughly May to November, the dirt sections turn to mud
+          and the back road from Cabuya to <a href="/atv-rentals-mal-pais" class="link-inline">Mal País</a> can be
+          close to impassable by car for part of the year. A 4x4 quad copes, but drive very carefully, taking it
+          slow on the descents and through any water.
+        </p>
+        <h3 class="mt-8 text-h4">Ride responsibly</h3>
+        <p class="mt-3 text-base text-muted">
+          Driving on the beach is not allowed, and protected areas and turtle nesting beaches are off limits to
+          all vehicles. Park and walk down. Keep the speed low through the village, where surfers, dogs and kids
+          share the street, and plan to be back before dark, around 5:30 to 6pm. The roads are unlit and animals
+          are hard to see.
+        </p>
+      </div>
+      <Photo
+        name="montezuma-waterfall-pool"
+        alt="The main Montezuma waterfall falling into a wide green pool, a short hike from where you park the quad"
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        ratio="4/3"
+        class="rounded-media"
+      />
+    </div>
+  </section>
+
+  <!-- Why / how -->
+  <section class="band-sand section-y" aria-labelledby="why-book">
+    <div class="page-x grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <SectionHeading eyebrow="Why rent here" title="A straightforward booking conversation" />
+        <p class="mt-5 text-base text-muted">
+          There is no storefront to find and no counter to queue at. {site.name} connects you with local,
+          independently owned rental operators, so the quad comes to you, the price you see is the price per 24
+          hours, and you deal with real people on WhatsApp.
+        </p>
+        <ul class="mt-5 space-y-2 text-base text-ink-2">
+          <li>One 24-hour day minimum, not two days</li>
+          <li>The passenger rides free, and the {taxPercent}% tax is shown in the estimate before you book</li>
+          <li>Helmets for every rider and a full tank to start</li>
+          <li>Help if something goes wrong on the road</li>
+        </ul>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Booking" title="How to reserve your vehicle" />
+        <ol class="mt-5 space-y-3 text-base text-muted">
+          {steps.map((s, i) => (
+            <li><strong class="text-ink-2">{i + 1}.</strong> {s}</li>
+          ))}
+        </ol>
+        <h3 class="mt-8 text-h4">Check availability before making plans</h3>
+        <p class="mt-3 text-base text-muted">
+          Montezuma is busy in high season, December to April, and quads book out around Christmas, New Year
+          and Easter. Message a few days ahead if your dates are fixed. Outside those weeks, a same-day rental is
+          often possible if you ask in the morning.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="page-x section-y" aria-labelledby="faq-montezuma">
+    <SectionHeading eyebrow="Quick answers" title="Frequently asked questions" />
+    <dl class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {faqs.map(({ q, a }) => (
+        <div class="rounded-md border border-hairline p-5">
+          <dt class="font-semibold text-ink-2">{q}</dt>
+          <dd class="mt-2 text-base text-muted">{a}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="mt-10">
+      <Photo
+        name="montezuma-beach"
+        alt="The beach in front of Montezuma village on the southern Nicoya Peninsula"
+        sizes="100vw"
+        ratio="16/9"
+        class="rounded-media"
+      />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Book your Montezuma ATV rental"
+    body="Tell us your dates, how many riders and where you are staying in Montezuma, and we will check availability and confirm the delivery cost. Then the waterfall, Cabuya and the whole southern tip of the Nicoya Peninsula are yours to ride."
+    message="Hi! I'd like to rent an ATV in Montezuma."
+  />
+</BaseLayout>

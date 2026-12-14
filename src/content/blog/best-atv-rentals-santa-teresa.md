@@ -67,7 +67,7 @@ The fleet is all Honda: a 250cc, a 420cc, a 500cc and a 520cc, none with a clutc
 - A helmet for every rider and basic liability insurance included
 - Controls walkthrough at delivery, local route advice, and roadside help if something fails on the road
 
-**Pricing:** $85 to $95 per 24 hours depending on the quad (one day is the minimum), taxes included, the same rate however long you rent, with full details on the [pricing page](/pricing). A refundable security deposit applies. The quad arrives with a full tank and goes back full.
+**Pricing:** $85 to $95 per 24 hours depending on the quad (one day is the minimum), plus 13% tax, the same rate however long you rent, with full details on the [pricing page](/pricing). A refundable security deposit applies. The quad arrives with a full tank and goes back full.
 
 **Ideal for:** Riders with a valid physical driver's licence who want a delivered ATV for several days of independent travel.
 

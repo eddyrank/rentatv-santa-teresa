@@ -59,12 +59,13 @@ export const site = {
     'Playa Hermosa',
     'Cóbano',
     'Cabuya',
+    'Montezuma',
   ],
 };
 
 /**
  * ATV fleet and rates, per quad (not per person), from the operators' current
- * (high-season 2026) price sheets, taxes included. All Honda. Rates are per
+ * (high-season 2026) price sheets, before tax (`taxPercent` is added on top). All Honda. Rates are per
  * 24-hour day: there is no shorter rental, one day is the minimum, and the
  * rate is the same however long the rental (no multi-day discount shown).
  * Home page, pricing page, booking widget and the Offer schema all read these,
@@ -112,6 +113,9 @@ export const atvFleet = [
     alt: 'A red quad with a cargo box parked under the trees at Mar Azul beach at sunset',
   },
 ];
+
+/** Costa Rica sales tax (IVA) added on top of every vehicle rental rate. */
+export const taxPercent = 13;
 
 /** Cheapest 24-hour ATV rate: the "from $X/day" figure. */
 export const atvFromRate = Math.min(...atvFleet.map((q) => q.rate24h));
@@ -206,6 +210,7 @@ export const nav = [
     children: [
       { label: 'ATVs in Santa Teresa', href: '/' },
       { label: 'ATVs in Mal País', href: '/atv-rentals-mal-pais' },
+      { label: 'ATVs in Montezuma', href: '/atv-rentals-montezuma' },
       { label: 'UTV / side-by-side', href: '/utv-rentals-santa-teresa' },
       { label: 'Scooters & motorbikes', href: '/scooter-rental-santa-teresa' },
     ],

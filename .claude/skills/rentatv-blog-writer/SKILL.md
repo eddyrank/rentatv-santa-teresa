@@ -188,7 +188,7 @@ The `imageAlt` must be written even when the image path is empty. It describes t
 
 ## Facts to keep accurate
 
-- `src/data/site.ts` is the source of truth for fleet, rates, discounts, UTVs and tours. Read it before quoting any number. As of Dec 2026, the quads are all Honda: 250cc ($85 per 24 hours), 420cc, 500cc and 520cc ($95 each), none with a clutch lever, taxes included, same rate however long you rent. The side-by-side is a Honda Pioneer 1000-5 (seats 5, $230). Bikes: Honda Navi scooter $50, Honda XR 190 $60. Don't quote security deposit amounts.
+- `src/data/site.ts` is the source of truth for fleet, rates, discounts, UTVs and tours. Read it before quoting any number. As of Dec 2026, the quads are all Honda: 250cc ($85 per 24 hours), 420cc, 500cc and 520cc ($95 each), none with a clutch lever, plus 13% tax (never say taxes included), same rate however long you rent. The side-by-side is a Honda Pioneer 1000-5 (seats 5, $230). Bikes: Honda Navi scooter $50, Honda XR 190 $60. Don't quote security deposit amounts.
 - Delivery: to hotels in Santa Teresa, Playa Carmen, Mal País (and further). Never call it free and never quote a fee: say a delivery fee may apply depending on location, so send your location to check
 - Road: partially paved. Santa Teresa to Mal País and to Cobano is paved. Inland routes, northern routes toward Manzanillo, and the stretch toward Montezuma are unpaved.
 - Distances: Playa Carmen 0 km, Santa Teresa 2 km, Playa Hermosa 5 km, Manzanillo 14 km, Montezuma 22 km

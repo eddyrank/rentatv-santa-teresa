@@ -2,7 +2,7 @@
 title: "Montezuma waterfall by ATV from Santa Teresa: route, hike and tips"
 description: "How to ride to Montezuma waterfall by ATV from Santa Teresa: the route through Cóbano, where to park, the hike, and what to bring."
 tldr:
-  - "Montezuma is about 22 km from Santa Teresa, roughly 50 minutes by quad. Take the main road through Cóbano, not the hill roads through Mal País and Cabuya."
+  - "Montezuma is about 22 km from Santa Teresa, roughly 50 minutes by quad. The main road through Cóbano is the easy route; the back road through Mal País and Cabuya is faster but unpaved, so ride it with caution."
   - "Park at the lot by the trailhead on the south edge of Montezuma (expect a small cash fee) and hike 20 to 30 minutes up the river to the main fall."
   - "Wear closed shoes you can get wet, bring cash, water and a towel, and keep your licence and phone in the locking cargo box."
   - "Leave in the morning, swim in the main pool, and be back on the road before dark. If it rained hard overnight, save the swim for another day."
@@ -23,7 +23,7 @@ Take the main road. From Santa Teresa it is paved all the way inland to Cóbano,
 
 Door to door it is roughly 50 minutes at a relaxed pace. On a Honda 500 or 520 that is a comfortable ride, with power to spare on the hills. If you would rather not ride it yourself, there is also a [guided ATV tour to the Montezuma waterfall](/atv-tours-santa-teresa).
 
-You will see shorter lines on the map through [Mal País](/atv-rentals-mal-pais) and Cabuya. Skip them. Those back roads have steep climbs, loose rock and river crossings that can rise fast after rain. They look like a shortcut and ride like a test. If you want more on how the roads around here connect, my guide to [getting around Santa Teresa](/blog/getting-around-santa-teresa) covers the whole network.
+You will see a shorter line on the map through [Mal País](/atv-rentals-mal-pais) and Cabuya. That back road is faster, but it is unpaved, so conditions change from week to week: steep climbs, loose rock and river crossings that can rise fast after heavy rain. Ride it with caution, and take the main road through Cóbano if it has been pouring. If you want more on how the roads around here connect, my guide to [getting around Santa Teresa](/blog/getting-around-santa-teresa) covers the whole network.
 
 <div class="media-frame my-8" style="aspect-ratio: 4/3">
   <img
@@ -82,7 +82,7 @@ In the green season, take a look at the river before you head up. On most mornin
 
 ## Make a day of it in Montezuma
 
-The falls take two to three hours with the hike and a swim. That leaves time for the rest of Montezuma, which has a very different feel from Santa Teresa: smaller, slower, with a main beach right in front of the village and a string of quieter coves along the coast. The road carries on south to Cabuya and [Cabo Blanco Reserve](/blog/cabo-blanco-reserve-atv), but that is really a day of its own.
+The falls take two to three hours with the hike and a swim. That leaves time for the rest of Montezuma, which has a very different feel from Santa Teresa: smaller, slower, with a main beach right in front of the village and a string of quieter coves along the coast. The road carries on south to Cabuya and [Cabo Blanco Reserve](/blog/cabo-blanco-reserve-atv), but that is really a day of its own. If you are staying in Montezuma rather than Santa Teresa, [ATV rental in Montezuma](/atv-rentals-montezuma) puts the quad at your door and the falls a few minutes away.
 
 A good plan: leave Santa Teresa around 8, be at the trailhead before the crowds arrive mid-morning, hike and swim, then ride back into the village for lunch and an hour on the beach. Fill up in Cóbano on the way home and you are back in Santa Teresa by mid-afternoon with daylight to spare. The ride back is always slower than the ride out. Your legs are tired and the sun is in a different place. If you want something shorter for another day, [the ride up to Manzanillo](/blog/manzanillo-beach-atv-santa-teresa) is only about 14 km and does not take the whole day, or [the Mal País tide pools](/blog/mal-pais-tide-pools-atv) if you just want an hour by the water. The waterfall is also a good anchor for a longer stretch of [non-surfing activities around Santa Teresa](/blog/non-surfing-activities-santa-teresa) if the swell is flat that week.
 
@@ -117,7 +117,7 @@ About 50 minutes for the 22 km to Montezuma via Cóbano, plus a 20 to 30 minute 
 
 ### Is the road to Montezuma suitable for first-time ATV riders?
 
-The main road through Cóbano is the right choice for beginners. The descent into Montezuma is steep, so ride it slowly. Avoid the back roads through Mal País and Cabuya, which have steep climbs and river crossings.
+The main road through Cóbano is the right choice for beginners. The descent into Montezuma is steep, so ride it slowly. The back road through Mal País and Cabuya is faster but unpaved, with steep climbs and river crossings, so ride it with caution, especially after heavy rain.
 
 ### Do I need a guide to visit Montezuma waterfall?
 

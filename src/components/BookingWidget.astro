@@ -11,15 +11,17 @@
  * always quotes the correct price. The owner still confirms — this is a
  * request, not a confirmed booking. Only one widget per page (fixed ids).
  */
-import { site, atvFleet, utvFleet, bikeFleet, atvTours } from '../data/site';
+import { site, atvFleet, utvFleet, bikeFleet, atvTours, taxPercent } from '../data/site';
 
 interface Props {
   compact?: boolean; // true = sidebar / card variant, false = full-width
   kind?: 'atv' | 'utv' | 'tour' | 'bike';
   /** First line of the WhatsApp message. Pages set their own so the owner can tell which page a lead came from. */
   intro?: string;
+  /** ATV ids to leave out, for area pages whose operator doesn't rent every quad. */
+  excludeAtv?: string[];
 }
-const { compact = false, kind = 'atv', intro } = Astro.props;
+const { compact = false, kind = 'atv', intro, excludeAtv = [] } = Astro.props;
 
 const isUtv = kind === 'utv';
 const isTour = kind === 'tour';
@@ -92,7 +94,7 @@ const config = isTour
     }
   : {
       vehicleLabel: 'Quad',
-      vehicles: atvFleet.map((q) => ({
+      vehicles: atvFleet.filter((q) => !excludeAtv.includes(q.id)).map((q) => ({
         id: q.id,
         name: q.name,
         option: `${q.name}, ${q.transmission.toLowerCase()} ($${q.rate24h}/day)`,
@@ -122,6 +124,8 @@ const scriptData = {
     seats: isUtv ? utvFleet.find((u) => u.id === v.id)!.seats : 2,
   })),
   fixed: config.fixed,
+  // Tours are quoted as a flat price; vehicle rentals get IVA on top.
+  taxPercent: isTour ? 0 : taxPercent,
   discount: config.discount,
   countNoun: config.countNoun,
   intro: intro ?? config.intro,
@@ -279,6 +283,12 @@ const scriptData = {
     }
 
     // Returns the quote for the current selections, or null if incomplete.
+    // Adds IVA on top of the pre-tax total (tours have taxPercent 0).
+    function withTax(q) {
+      const tax = Math.round(q.total * (CFG.taxPercent || 0) / 100);
+      return { ...q, tax, grand: q.total + tax };
+    }
+
     function quote() {
       const vehicle = CFG.vehicles.find(v => v.id === model.value) || CFG.vehicles[0];
       const count = parseInt(quads.value, 10);
@@ -292,7 +302,7 @@ const scriptData = {
       }
 
       if (CFG.fixed) {
-        return { vehicle, count, days: 0, rate: vehicle.price, label: vehicle.length, total: vehicle.price * count };
+        return withTax({ vehicle, count, days: 0, rate: vehicle.price, label: vehicle.length, total: vehicle.price * count });
       }
 
       const r = ret.value;
@@ -303,7 +313,7 @@ const scriptData = {
       const weekly = CFG.discount && days >= CFG.discount.minDays;
       const rate = weekly ? Math.round(vehicle.rate24h * (1 - CFG.discount.percent / 100)) : vehicle.rate24h;
       const label = weekly ? `${CFG.discount.percent}% off over 7 days` : 'daily rate';
-      return { vehicle, count, days, rate, label, total: rate * days * count };
+      return withTax({ vehicle, count, days, rate, label, total: rate * days * count });
     }
 
     function update() {
@@ -327,10 +337,11 @@ const scriptData = {
         return;
       }
 
-      priceEl.textContent = `$${q.total.toLocaleString()} USD`;
-      rateNote.textContent = q.days
+      priceEl.textContent = `$${q.grand.toLocaleString()} USD`;
+      rateNote.textContent = (q.days
         ? `${q.days} day${q.days > 1 ? 's' : ''} × ${q.count} ${q.vehicle.name} × $${q.rate}/day (${q.label})`
-        : `${q.count} ${noun(q.count)} × $${q.rate} (${q.vehicle.name})`;
+        : `${q.count} ${noun(q.count)} × $${q.rate} (${q.vehicle.name})`)
+        + (q.tax ? ` = $${q.total.toLocaleString()} + ${CFG.taxPercent}% tax ($${q.tax.toLocaleString()})` : '');
       estimate.classList.remove('hidden');
 
       sendBtn.disabled = false;
@@ -363,7 +374,7 @@ const scriptData = {
         ...(hotelVal ? [CFG.fixed ? `🏨 Staying at: ${hotelVal}` : `🏨 Delivery to: ${hotelVal}`] : []),
         ``,
         q.days
-          ? `💰 Estimated total: $${q.total} USD (${q.label} · $${q.rate}/day)`
+          ? `💰 Estimated total: $${q.grand} USD incl. ${CFG.taxPercent}% tax (${q.label} · $${q.rate}/day + tax)`
           : `💰 Estimated total: $${q.total} USD ($${q.rate} per ATV)`,
         ``,
         `Please let me know if you have availability!`,
