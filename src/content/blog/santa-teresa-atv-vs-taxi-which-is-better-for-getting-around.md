@@ -32,7 +32,7 @@ A taxi leaves navigation and vehicle control to someone familiar with local dust
 
 ### When an ATV Usually Makes More Sense
 
-A quad suits licensed visitors making several trips a day between beaches, restaurants, surf breaks, shops, and accommodations. It's especially useful when plans change throughout the day.
+A quad suits licensed visitors making several trips a day between beaches, restaurants, [surf breaks](/blog/best-surf-breaks-santa-teresa), shops, and accommodations. It's especially useful when plans change throughout the day.
 
 A fleet of Honda quads from 250cc to 520cc offers straightforward controls (no clutch lever on any of them), and the more powerful models help on unpaved side roads and steep driveways. Rates decrease for longer rentals with [some providers](/blog/best-atv-rentals-santa-teresa), so compare multi-day terms rather than repeatedly booking single days.
 

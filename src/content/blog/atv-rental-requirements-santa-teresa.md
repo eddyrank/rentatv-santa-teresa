@@ -51,7 +51,7 @@ Santa Teresa's main road through to Mal País and inland to Cóbano is paved, wh
 
 None of that is a reason to skip a quad. It is the reason you want one, especially once you see how spread out [getting around Santa Teresa](/blog/getting-around-santa-teresa) actually is. A regular rental car struggles on the same roads a quad handles without much thought. But it does mean the requirement that matters most is not written on any form: know roughly which roads you are riding before you leave, and slow down the moment the surface changes.
 
-The same licence and shoe rules apply whether the plan for the day is a beach, a waterfall, or [one of the non-surfing activities around Santa Teresa](/blog/non-surfing-activities-santa-teresa) like the tide pools or a wildlife day trip.
+The same licence and shoe rules apply whether the plan for the day is [a surf check up the coast](/blog/best-surf-breaks-santa-teresa), a waterfall, or one of the [non-surfing activities around Santa Teresa](/blog/non-surfing-activities-santa-teresa) like the tide pools or a wildlife day trip.
 
 ## Picking the right quad for the roads you will ride
 

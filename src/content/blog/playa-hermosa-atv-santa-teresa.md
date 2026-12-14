@@ -56,7 +56,7 @@ When you get there, park the quad off the road on a firm patch, without blocking
 
 ## Surf, swimming and tides
 
-Playa Hermosa is a surf beach first. It faces open Pacific swell across a wide stretch of sand, so there is usually room to spread out, but the peaks move around as the sandbars shift. Mornings tend to be cleaner before the wind picks up. If you are learning, book a lesson with a local instructor who knows which section is working that day. Do not go by what the beach was like for a friend last week.
+Playa Hermosa is a surf beach first. It faces open Pacific swell across a wide stretch of sand, so there is usually room to spread out, but the peaks move around as the sandbars shift. Mornings tend to be cleaner before the wind picks up. If you are learning, book a lesson with a local instructor who knows which section is working that day. Do not go by what the beach was like for a friend last week. For how Hermosa compares to the other breaks along this coast, see [my breakdown of the best surf breaks in Santa Teresa](/blog/best-surf-breaks-santa-teresa).
 
 Swimming is a different question. There is no lifeguard and no sheltered bay. On a small day it can be lovely. On a bigger day you get heavy shorebreak and currents pulling out through the gaps between waves, and that gap is often what looks like the calmest place to get in. Watch a few sets from the sand first, keep kids close, and do not swim alone. If you get caught in a current, float, signal for help and swim parallel to the beach rather than straight in against it.
 

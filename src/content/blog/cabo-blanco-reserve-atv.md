@@ -13,7 +13,7 @@ tags: ["cabo blanco", "day trips", "hiking", "atv routes"]
 featured: false
 ---
 
-Cabo Blanco is the ride to save for after you have done Montezuma and want something quieter. You run out of town, out of traffic, and almost out of road. Then the forest closes in at the southern tip of the Nicoya Peninsula and you are standing at the gate of the oldest protected area in Costa Rica.
+Cabo Blanco is the ride to save for after you have done Montezuma, or for a day the swell is flat and [checking the surf breaks up the coast](/blog/best-surf-breaks-santa-teresa) is not the plan, and you want something quieter. You run out of town, out of traffic, and almost out of road. Then the forest closes in at the southern tip of the Nicoya Peninsula and you are standing at the gate of the oldest protected area in Costa Rica.
 
 Doing Cabo Blanco Reserve by ATV is a self-drive day trip, not a tour. If you [rent an ATV in Santa Teresa](/), the quad gets you from your hotel to the reserve entrance on your own schedule. Inside, you hike. Riding inside the reserve is not allowed. If this is your first rental, check the [ATV rental requirements in Santa Teresa](/blog/atv-rental-requirements-santa-teresa) before you book, so the licence and shoes are sorted ahead of time, the same way it is worth sorting [how you are actually getting here](/blog/santa-teresa-airport-transfer) before you land.
 

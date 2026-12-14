@@ -93,7 +93,7 @@ Any of the Honda quads in the [ATV rentals in Santa Teresa](/) suits this trip, 
 
 ## Conclusion
 
-The Mal Pais tide pools are one of the quieter stops on this coast, and one of the easiest to reach on a quad. The ride down is simple. The only real decision is timing it around the tide and the swell rather than your own schedule. Get that right, leave before the water turns, and it is a nice half hour on the way to or from a longer day in [Mal País](/atv-rentals-mal-pais). The same rocks are also one of the better spots for sunset, timing allowing, covered in [my guide to the best sunset spots in Santa Teresa](/blog/sunset-spots-santa-teresa), and the pools are just one entry on a longer list of [things to do in Santa Teresa besides surfing](/blog/non-surfing-activities-santa-teresa).
+The Mal Pais tide pools are one of the quieter stops on this coast, and one of the easiest to reach on a quad. The ride down is simple. The only real decision is timing it around the tide and the swell rather than your own schedule. Get that right, leave before the water turns, and it is a nice half hour on the way to or from a longer day in [Mal País](/atv-rentals-mal-pais), or a stop on the way to [check the surf breaks further up the coast](/blog/best-surf-breaks-santa-teresa). The same rocks are also one of the better spots for sunset, timing allowing, covered in [my guide to the best sunset spots in Santa Teresa](/blog/sunset-spots-santa-teresa), and the pools are just one entry on a longer list of [things to do in Santa Teresa besides surfing](/blog/non-surfing-activities-santa-teresa).
 
 ## Frequently asked questions
 

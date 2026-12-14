@@ -40,7 +40,7 @@ Santa Teresa lies on Costa Rica's Nicoya Peninsula, where destinations are sprea
 
 ## 1. Rent ATV Santa Teresa: best for delivered ATVs, side-by-sides and tours
 
-Rent ATV Santa Teresa arranges self-drive rentals for licensed visitors staying in Santa Teresa, Playa Carmen, [Playa Hermosa](/blog/playa-hermosa-atv-santa-teresa), or Mal País. The quad comes to you, which suits travelers who need flexible transportation between accommodation, restaurants, surf spots, and shops.
+Rent ATV Santa Teresa arranges self-drive rentals for licensed visitors staying in Santa Teresa, Playa Carmen, [Playa Hermosa](/blog/playa-hermosa-atv-santa-teresa), or Mal País. The quad comes to you, which suits travelers who need flexible transportation between accommodation, restaurants, [surf spots](/blog/best-surf-breaks-santa-teresa), and shops.
 
 The fleet is all Honda: a 250cc, a 420cc, a 500cc and a 520cc, none with a clutch lever. The 500 and 520 have the most power for rough roads, muddy sections, and the steep driveways up to hillside villas. Groups can rent a 5-seat Honda Pioneer side-by-side, and there are guided ATV tours to the Montezuma waterfalls.
 

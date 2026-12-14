@@ -29,7 +29,7 @@ A two-night stay in central Playa Carmen or central Santa Teresa can work fine w
 
 ### When an ATV Makes Daily Travel Easier
 
-A quad earns its keep for hillside villas, [Mal País](/atv-rentals-mal-pais) accommodation, properties outside the central strip, or several trips a day. Think of it as transportation first. Independent exploring is a nice bonus, not the reason to rent.
+A quad earns its keep for hillside villas, [Mal País](/atv-rentals-mal-pais) accommodation, properties outside the central strip, or several trips a day [checking the surf up and down the coast](/blog/best-surf-breaks-santa-teresa). Think of it as transportation first. Independent exploring is a nice bonus, not the reason to rent.
 
 ## Map Your Accommodation and Daily Routes First
 

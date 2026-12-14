@@ -2,7 +2,7 @@
 title: "Getting Around Santa Teresa: Why Most Visitors Rent an ATV"
 description: "Santa Teresa stretches several kilometres along the Pacific coast. Here is how visitors get around and why an ATV is the most practical option."
 pubDate: 2026-08-19
-updatedDate: 2026-12-07
+updatedDate: 2026-12-14
 tags: ["santa teresa", "getting around", "atv rental", "travel tips"]
 image: "/photos/jungle-tunnel-road-1200.webp"
 imageAlt: "An unpaved jungle road near Santa Teresa, the kind of side road an ATV handles easily"
@@ -68,7 +68,7 @@ If you ride alone and mostly stick to the paved main road, a scooter is the chea
 
 **They handle the road.** A decent quad has proper ground clearance and handle the unpaved side roads, the muddy green-season sections, and the steep driveways leading to hillside villas without difficulty.
 
-**They go where you want.** You can ride to Playa Carmen for breakfast, check different surf breaks along the coast, stop wherever you want, and get back before dark. The route is yours.
+**They go where you want.** You can ride to Playa Carmen for breakfast, [check different surf breaks along the coast](/blog/best-surf-breaks-santa-teresa), stop wherever you want, and get back before dark. The route is yours.
 
 **They are easy to park.** There is no driving around looking for a spot. ATVs park anywhere.
 
@@ -147,6 +147,10 @@ A valid physical driver's licence, in practice, plus closed shoes as common sens
 ### Where can you ride to the beaches?
 
 Most people with a quad want to hop between Playa Carmen, Playa Hermosa, Manzanillo and Mal País. You can reach all of them by road, but riding on the sand itself is off limits. My guide to [exploring Santa Teresa beaches by ATV safely](/blog/exploring-santa-teresa-beaches-by-atv-safely) covers which routes suit a first-timer and where legal access ends.
+
+### Which surf break should you actually paddle out at?
+
+It depends entirely on your level and the swell that day, not the name everyone mentions first. Playa Carmen and Banana Beach are the places to learn, the main beach and Playa Hermosa suit surfers who can already read a lineup, and a handful of reef spots further down the coast are best left to watch on your first trip. My guide to [the best surf breaks in Santa Teresa](/blog/best-surf-breaks-santa-teresa) breaks it down by skill level.
 
 ### What is the easiest beach ride out of town?
 
