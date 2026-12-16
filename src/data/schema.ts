@@ -137,3 +137,33 @@ export function serviceSchema(opts: {
       : {}),
   };
 }
+
+/**
+ * Dataset schema for a page that publishes original market data (the ATV
+ * rental survey), so search engines and AI answers can cite it as a dataset.
+ */
+export function datasetSchema(opts: {
+  name: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+  temporalCoverage: string;
+  variables: string[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
+    temporalCoverage: opts.temporalCoverage,
+    spatialCoverage: { '@type': 'Place', name: 'Santa Teresa, Mal País and Montezuma, Puntarenas, Costa Rica' },
+    variableMeasured: opts.variables,
+    isAccessibleForFree: true,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creator: { '@id': `${site.url}/#business` },
+  };
+}
