@@ -26,3 +26,10 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Private marketing: backlink outreach, operator/competitor research,
+# partner pitches, contact lists. Never commit (the repo is public).
+marketing/outreach/
+marketing/competitors/
+marketing/**/*operator*
+marketing/**/*competitor*
