@@ -38,6 +38,8 @@ Santa Teresa lies on Costa Rica's Nicoya Peninsula, where destinations are sprea
 
 *Other providers' prices are as listed on their own websites in September 2026. Confirm current rates with each provider before booking.
 
+For a wider look at the market, our [Santa Teresa ATV rental survey](/santa-teresa-atv-rental-survey) shows which of 19 local shops still had quads for Christmas week, and how their quotes compared.
+
 ## 1. Rent ATV Santa Teresa: best for delivered ATVs, side-by-sides and tours
 
 Rent ATV Santa Teresa arranges self-drive rentals for licensed visitors staying in Santa Teresa, Playa Carmen, [Playa Hermosa](/blog/playa-hermosa-atv-santa-teresa), or Mal País. The quad comes to you, which suits travelers who need flexible transportation between accommodation, restaurants, [surf spots](/blog/best-surf-breaks-santa-teresa), and shops.

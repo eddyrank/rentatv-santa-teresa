@@ -1,0 +1,229 @@
+---
+/**
+ * Market survey page. Keyword focus: ATV availability in high season / Christmas,
+ * booking ahead, and how shops quote (tax, transmission, reply speed).
+ * Deliberately NOT targeting "ATV rental prices Santa Teresa": that query belongs to
+ * /pricing. Keep "prices" out of the URL, title and H1, and link to /pricing for it.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StatBand from '../components/StatBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { site, taxPercent } from '../data/site';
+import {
+  priceCheck, quotes, marketLow, marketHigh, marketMedian, quotesWithTax, shopsQuoting,
+} from '../data/marketPrices';
+import { datasetSchema, faqSchema } from '../data/schema';
+
+const pageUrl = `${site.url}/santa-teresa-atv-rental-survey`;
+const notAvailable = priceCheck.shopsAsked - priceCheck.shopsWithQuads;
+const semiAuto = quotes.filter((q) => q.transmission === 'Semi-automatic').length;
+
+const stats = [
+  { value: `${priceCheck.shopsWithQuads} of ${priceCheck.shopsAsked}`, label: 'Shops that still had quads for Christmas week' },
+  { value: `${priceCheck.repliedWithin10Min} of ${priceCheck.shopsAsked}`, label: 'Replied on WhatsApp within 10 minutes' },
+  { value: `${quotesWithTax} of ${shopsQuoting}`, label: `Quotes that included the ${taxPercent}% tax` },
+  { value: `${semiAuto} of ${shopsQuoting}`, label: 'Offered semi-automatic when we asked for automatic' },
+];
+
+const faqs = [
+  {
+    q: 'How far ahead should I book an ATV for Christmas in Santa Teresa?',
+    a: `As early as you can. On ${priceCheck.checkedOnLabel}, less than three weeks before Christmas, only ${priceCheck.shopsWithQuads} of ${priceCheck.shopsAsked} shops still had quads for the week of December 27.`,
+  },
+  {
+    q: 'Do Santa Teresa ATV shops include the 13% tax in their quotes?',
+    a: `Usually not. Only ${quotesWithTax} of the ${shopsQuoting} shops that quoted us included Costa Rica's ${taxPercent}% sales tax (IVA). Ask whether a quote is with or without tax before comparing two shops.`,
+  },
+  {
+    q: 'Will I get an automatic quad if I ask for one?',
+    a: `Not always. We asked every shop for automatic quads, and ${semiAuto} of ${shopsQuoting} offered semi-automatic ones. If you have never ridden a quad with gears, confirm the transmission in writing.`,
+  },
+  {
+    q: 'How quickly do rental shops reply on WhatsApp?',
+    a: `Fast. ${priceCheck.repliedWithin10Min} of ${priceCheck.shopsAsked} replied within 10 minutes, though some instant replies may have been automatic messages. One shop never replied, even after a follow-up.`,
+  },
+  {
+    q: 'Why do some travel guides say an ATV costs $50 a day?',
+    a: `Many were written a few years ago or quote long-term deals. For Christmas week 2026, no shop in this survey quoted under $${marketLow} a day.`,
+  },
+  {
+    q: 'Can I use this survey in my article?',
+    a: 'Yes. You are free to quote or chart these figures, as long as you link back to this page as the source.',
+  },
+];
+
+const schema = [
+  datasetSchema({
+    name: 'Santa Teresa ATV rental survey, Christmas week 2026',
+    description: `A survey of ${priceCheck.shopsAsked} ATV rental shops in Santa Teresa, Mal País and Montezuma, Costa Rica: availability for Christmas week 2026, reply times, whether quotes included the 13% tax, transmissions offered and daily rates.`,
+    url: pageUrl,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    temporalCoverage: '2026-12-27/2027-01-03',
+    variables: ['Availability for Christmas week', 'Reply time on WhatsApp', 'Whether 13% tax was included', 'Transmission offered', 'Daily rate per quad (USD)'],
+  }),
+  faqSchema(faqs),
+];
+
+const citation = `Rent ATV Santa Teresa, "Santa Teresa ATV rental survey 2026", ${pageUrl}`;
+---
+
+<BaseLayout
+  title="Santa Teresa ATV Rental Survey 2026: Who Had Quads for Christmas?"
+  description={`We asked ${priceCheck.shopsAsked} ATV rental shops in Santa Teresa for quads over Christmas week. Only ${priceCheck.shopsWithQuads} had any left. Availability, reply times, tax and transmissions, shop by shop.`}
+  schema={schema}
+  mobileBar={{ message: "Hi! I read your ATV rental survey and I'd like to check availability for my dates." }}
+>
+  <Breadcrumb items={[{ label: 'ATV rental survey 2026', href: '/santa-teresa-atv-rental-survey' }]} />
+  <PageHero
+    eyebrow="Survey · December 2026"
+    title="We asked 19 Santa Teresa rental shops for quads at Christmas"
+    subtitle={`Same request, same morning, every ATV shop we could find in Santa Teresa, Mal País and Montezuma. Only ${priceCheck.shopsWithQuads} still had quads. Here is what we learned about booking in high season, with the shops' names left out.`}
+  />
+
+  <section class="page-x section-y" aria-labelledby="headline-findings">
+    <h2 id="headline-findings" class="sr-only">Headline findings</h2>
+    <StatBand stats={stats} />
+    <p class="mt-8 max-w-3xl text-base text-muted">
+      In short: <strong class="text-ink-2">Christmas week was more than half sold out by December 9.</strong>
+      The shops that still had quads answered fast, but most quotes left out the {taxPercent}% tax, and a couple
+      swapped in semi-automatic quads. If you are coming in high season, book early and get the details in writing.
+    </p>
+  </section>
+
+  <section class="band-sand" aria-labelledby="findings">
+    <div class="page-x section-y">
+      <SectionHeading eyebrow="Findings" title="What booking in high season looks like" />
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <div>
+          <h3 class="text-h4 font-semibold text-ink-2">Christmas sells out early</h3>
+          <p class="mt-2 text-base text-muted">
+            {notAvailable} of {priceCheck.shopsAsked} shops could not help: {priceCheck.shopsFull} were fully booked,
+            {priceCheck.shopsMotorbikesOnly} only had motorbikes left, and {priceCheck.shopsNoReply} never replied.
+            That was less than three weeks before Christmas.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-h4 font-semibold text-ink-2">Shops answer fast on WhatsApp</h3>
+          <p class="mt-2 text-base text-muted">
+            {priceCheck.repliedWithin10Min} of {priceCheck.shopsAsked} replied within 10 minutes, so it is quick to
+            check availability with several shops. Some instant replies may have been automatic messages, so wait for a real answer.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-h4 font-semibold text-ink-2">Most quotes leave out the tax</h3>
+          <p class="mt-2 text-base text-muted">
+            Only {quotesWithTax} of {shopsQuoting} quotes included Costa Rica's {taxPercent}% sales tax. Two quotes
+            that look $10 apart can be the same once tax is added, so ask before you compare.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-h4 font-semibold text-ink-2">"Automatic" is not guaranteed</h3>
+          <p class="mt-2 text-base text-muted">
+            We asked everyone for automatic quads. {semiAuto} shops offered semi-automatic ones, and several never said
+            which kind they had. First-time riders should confirm the transmission in writing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-x section-y" aria-labelledby="quotes">
+    <SectionHeading
+      eyebrow="The data"
+      title="The quotes, shop by shop"
+      subtitle={`The request: ${priceCheck.request}. Daily rates are per quad, before tax unless noted. For what we charge, see our ATV rental prices page.`}
+    />
+    <div class="mt-8 overflow-x-auto">
+      <table class="w-full min-w-[40rem] border-collapse text-left text-base">
+        <caption class="sr-only">Quotes from Santa Teresa ATV rental shops for Christmas week 2026</caption>
+        <thead>
+          <tr class="border-b border-hairline">
+            <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">Shop</th>
+            <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">Quad offered</th>
+            <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">Transmission</th>
+            <th scope="col" class="py-3 pr-4 text-body font-semibold text-muted">Per day</th>
+            <th scope="col" class="py-3 text-body font-semibold text-muted">Tax</th>
+          </tr>
+        </thead>
+        <tbody>
+          {quotes.map((q) => (
+            <tr class="border-b border-hairline">
+              <th scope="row" class="py-4 pr-4 font-normal text-ink-2">{q.shop}</th>
+              <td class="py-4 pr-4 text-muted">{q.quad}</td>
+              <td class="py-4 pr-4 text-muted">{q.transmission}</td>
+              <td class="py-4 pr-4"><span class="font-semibold text-ink-2">${q.perDay}</span></td>
+              <td class="py-4 text-muted">{q.taxNote}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 max-w-3xl text-base text-muted">
+      For the same request, quotes ranged from ${marketLow} to ${marketHigh} a day (median ${marketMedian}), a gap of
+      ${marketHigh - marketLow} per quad per day. Many online guides still quote $50 to $60; nobody in this survey came in
+      under ${marketLow}. Our own rates are on the <a href="/pricing" class="link-inline">ATV rental prices</a> page.
+    </p>
+  </section>
+
+  <section class="band-sand" aria-labelledby="checklist">
+    <div class="page-x section-y">
+      <div class="max-w-3xl">
+        <SectionHeading eyebrow="Before you book" title="Four things to get in writing" />
+        <ol class="mt-6 list-decimal space-y-3 pl-5 text-base text-muted">
+          <li><strong class="text-ink-2">Your exact dates are confirmed,</strong> not just "we should have something".</li>
+          <li><strong class="text-ink-2">Whether the quote includes the {taxPercent}% tax.</strong></li>
+          <li><strong class="text-ink-2">The transmission:</strong> automatic or semi-automatic.</li>
+          <li><strong class="text-ink-2">Delivery to where you are staying,</strong> and whether it costs extra for your location.</li>
+        </ol>
+        <p class="mt-6 text-base text-muted">
+          The licence, age and shoe rules are in <a href="/blog/atv-rental-requirements-santa-teresa" class="link-inline">what you need to rent an ATV</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-x section-y" aria-labelledby="method">
+    <div class="max-w-3xl">
+      <SectionHeading eyebrow="Method" title="How we ran the survey" />
+      <ul class="mt-6 list-disc space-y-3 pl-5 text-base text-muted">
+        <li>On {priceCheck.checkedOnLabel} we messaged {priceCheck.shopsAsked} ATV and motorbike rental shops in Santa Teresa, Mal País and Montezuma on WhatsApp, between 9:24 and 11:08 am Costa Rica time.</li>
+        <li>Every shop got the same request: {priceCheck.request}.</li>
+        <li>Reply time is minutes from our message to the shop's first reply.</li>
+        <li>Daily rates are each quote's total divided by 7 days and 2 quads. Where a shop only gave a daily rate, we used it as given.</li>
+        <li>Shops are not named. We book Honda quads through local operators, so some of these shops are businesses we work with; the point is how the market behaves, not a ranking.</li>
+        <li>We will repeat the survey in the green season and add the results here.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-sand" aria-labelledby="use-data">
+    <div class="page-x section-y">
+      <div class="max-w-3xl">
+        <SectionHeading
+          eyebrow="Use this data"
+          title="Writing about Santa Teresa?"
+          subtitle="You are free to quote or chart these findings in your guide or article. Please link back to this page as the source, so readers can see the method and the latest results."
+        />
+        <p class="mt-6 rounded-lg border border-hairline bg-white p-4 text-body text-ink-2">{citation}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-x section-y" aria-labelledby="survey-faq">
+    <SectionHeading eyebrow="Questions" title="Booking in high season" />
+    <div class="mt-8 max-w-3xl">
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Check availability for your dates"
+    body="Send your dates and where you are staying. We reply on WhatsApp with what's available, tax included."
+    message="Hi! I read your ATV rental survey and I'd like to check availability for my dates."
+  />
+</BaseLayout>
