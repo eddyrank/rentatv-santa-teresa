@@ -188,6 +188,19 @@ const scriptData = {
       </select>
     </div>
 
+    <!-- Full name -->
+    <div>
+      <label for="bw-name" class={labelClass}>Full name</label>
+      <input
+        type="text"
+        id="bw-name"
+        autocomplete="name"
+        maxlength="80"
+        placeholder="e.g. Sarah Miller"
+        class:list={[fieldClass, 'placeholder:text-muted']}
+      />
+    </div>
+
     <!-- Hotel -->
     <div>
       <label for="bw-hotel" class={labelClass}>{isTour ? "Where you're staying" : 'Hotel or location (for delivery)'}</label>
@@ -257,6 +270,7 @@ const scriptData = {
     const riders  = $('bw-riders');
     const quads   = $('bw-quads');
     const hotel   = $('bw-hotel');
+    const fullName = $('bw-name');
     const estimate = $('bw-estimate');
     const priceEl  = $('bw-price');
     const rateNote = $('bw-rate-note');
@@ -344,6 +358,11 @@ const scriptData = {
         + (q.tax ? ` = $${q.total.toLocaleString()} + ${CFG.taxPercent}% tax ($${q.tax.toLocaleString()})` : '');
       estimate.classList.remove('hidden');
 
+      if (!fullName.value.trim()) {
+        btnLabel.textContent = 'Add your full name to continue';
+        return;
+      }
+
       sendBtn.disabled = false;
       btnLabel.textContent = 'Send request on WhatsApp';
     }
@@ -352,6 +371,7 @@ const scriptData = {
       const q = quote();
       const numRiders = parseInt(riders.value, 10);
       const hotelVal = hotel.value.trim();
+      const nameVal = fullName.value.trim().replace(/\s+/g, ' ');
       const when = q.days
         ? [
             `📅 Pickup: ${formatDate(pickup.value)}`,
@@ -368,6 +388,7 @@ const scriptData = {
       const lines = [
         CFG.intro,
         ``,
+        `🙋 Name: ${nameVal}`,
         ...when,
         CFG.fixed ? `🏍 ${Noun}: ${q.count}` : `🏍 ${Noun}: ${q.count} × ${q.vehicle.name}`,
         `👤 Riders: ${numRiders}`,
@@ -384,6 +405,7 @@ const scriptData = {
     }
 
     [pickup, ret, quads, model, riders].forEach(el => el.addEventListener('change', update));
+    fullName.addEventListener('input', update);
 
     sendBtn.addEventListener('click', function () {
       const msg = buildMessage();
